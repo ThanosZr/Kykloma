@@ -1,0 +1,9 @@
+[project]
+name = "marvl"
+version = "0.1.0"
+description = "Open Engineering Workspace — repository baseline"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["marvl*"]
