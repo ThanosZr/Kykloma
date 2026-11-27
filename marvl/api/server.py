@@ -14,6 +14,7 @@ from marvl.api.planner import PlannerAPI
 from marvl.api.layout import LayoutAPI
 from marvl.api.pdf_http import cancel_pdf, serve_pdf
 from marvl.api.pdf_requests import PDFRequests
+from marvl.api.pdf_raster_cache import RasterCache
 from marvl.library import RevisionConflict
 from marvl.portable import pairs, reject
 from marvl.sync import public_handlers, valid_path
@@ -45,6 +46,7 @@ class Server(ThreadingHTTPServer):
         self.layout = LayoutAPI(workspace_root)
         self.pdf_slot = threading.BoundedSemaphore(2)
         self.pdf_requests = PDFRequests()
+        self.pdf_rasters = RasterCache()
         self.slots = threading.BoundedSemaphore(8)
         self.secret = secrets.token_urlsafe(32)
         self.ready, self.stop = threading.Event(), threading.Event()
