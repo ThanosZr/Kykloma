@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from marvl import __version__
-from marvl.api.launcher import command, find_browser
+from marvl.api.launcher import command, find_browser, smoke_data_root
 from marvl.api.server import Server
 from marvl.workers.scheduler import Busy, Scheduler, TERMINAL, demo
 from tools.privacy_check import inspect
@@ -199,11 +199,36 @@ class LaunchPrivacy(unittest.TestCase):
         self.assertNotIn('--no-sandbox', args)
         self.assertIsNone(find_browser({'MARVL_BROWSER': 'nonexistent-marvl-executable'}))
 
+    def test_smoke_data_root_only_for_the_smoke_check(self):
+        """Iteration 08 review R-14: the startup benchmark gives each sample a fresh data root
+        through MARVL_SMOKE_DATA_ROOT on every platform; only --smoke-browser reads it."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            root = str(Path(temp).resolve())
+            self.assertEqual(smoke_data_root({'MARVL_SMOKE_DATA_ROOT': root}, True), Path(root))
+            self.assertIsNone(smoke_data_root({'MARVL_SMOKE_DATA_ROOT': root}, False))  # a normal launch ignores it
+            self.assertIsNone(smoke_data_root({}, True))
+            for bad in ('relative/dir', str(Path(root) / 'missing')):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    smoke_data_root({'MARVL_SMOKE_DATA_ROOT': bad}, True)
+
     def test_privacy_positive_negative(self):
         self.assertFalse(inspect('marvl/example.py', b'print(42)'))
         for path, data in [('private/x.md', b'x'), ('web/a.png', b'x'), ('../x.py', b'x'), ('docs/a.md', b'\0'),
                            ('docs/a.md', ('gh'+'p_'+'x'*36).encode()), ('docs/a.md', ('sample'+'@'+'example.invalid').encode()),
                            ('docs/a.md', ('AM'+'KA: 12345678901').encode())]:
+            with self.subTest(path=path):
+                self.assertTrue(inspect(path, data))
+
+    def test_privacy_relay_source_is_scanned_like_the_rest(self):
+        """relay/ (the R58 Worker source, D089) is an allowed root with the same rules: its source
+        passes; a key armour, a local secrets file, vendored dependencies or local Workers state are rejected."""
+        self.assertFalse(inspect('relay/marvl-submit/src/relay.js', b'export const a = 1;\n'))
+        armour = ('-' * 5 + 'BEGIN PRIVATE KEY' + '-' * 5 + '\nAAAA\n').encode()
+        for path, data in [('relay/marvl-submit/test/k.js', armour), ('relay/marvl-submit/.dev.vars', b'x'),
+                           ('relay/marvl-submit/.env', b'x'), ('relay/marvl-submit/app.pem', b'x'),
+                           ('relay/marvl-submit/node_modules/x/index.js', b'x'),
+                           ('relay/marvl-submit/.wrangler/state/a.json', b'{}')]:
             with self.subTest(path=path):
                 self.assertTrue(inspect(path, data))
 

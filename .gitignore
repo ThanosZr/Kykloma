@@ -28,3 +28,8 @@ browser-profile/
 # Explicitly installed, digest-pinned renderer and accompanying notices.
 *.wasm
 marvl/api/pdfium-notices/
+
+# Contribution relay (relay/marvl-submit, R58): dependencies, local Workers state, local secrets.
+node_modules/
+.wrangler/
+.dev.vars*
