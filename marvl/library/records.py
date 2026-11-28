@@ -5,6 +5,7 @@ from marvl import portable as p
 from marvl.core.docking import validate as validate_docking
 from marvl.core.settings import validate as validate_settings
 from marvl.core.organize import validate as validate_organize
+from marvl.core.annotations import validate as validate_annotations
 
 FIELDS = {
     'course': 'title selected identity_status sources',
@@ -32,6 +33,8 @@ FIELDS = {
     # T007 slice 4 (D122): the private organization of the exam repository's files
     # (rename, other course/year/period), applied over the public snapshot; marvl.core.organize.
     'organize': 'schema_version items',
+    # T007 slice 5 (D127): comments on the pages of one PDF; marvl.core.annotations.
+    'annotation': 'ref name course_id notes',
 }
 DOCUMENT_FORMATS = ('markdown', 'latex')
 DOCUMENT_TEMPLATES = ('solution', 'thesis', 'blank')
@@ -158,6 +161,8 @@ def encode(kind, entity_id, value):
     elif kind == 'organize':
         p.require(entity_id == 'current')
         validate_organize(v)
+    elif kind == 'annotation':
+        validate_annotations(entity_id, v)
     elif kind == 'attachment':
         ident(v['course_id']); p.require(p.match(SHA256, v['sha256'])); file_name(v['name'])
         p.require(p.integer(v['size'], 1, MAX_ATTACHMENT_SIZE) and v['media'] in ATTACHMENT_MEDIA)
