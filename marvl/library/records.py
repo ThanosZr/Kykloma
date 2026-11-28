@@ -6,6 +6,7 @@ from marvl.core.docking import validate as validate_docking
 from marvl.core.settings import validate as validate_settings
 from marvl.core.organize import validate as validate_organize
 from marvl.core.annotations import validate as validate_annotations
+from marvl.workflow.store import validate_config as validate_github, validate_outbox
 
 FIELDS = {
     'course': 'title selected identity_status sources',
@@ -35,6 +36,10 @@ FIELDS = {
     'organize': 'schema_version items',
     # T007 slice 5 (D127): comments on the pages of one PDF; marvl.core.annotations.
     'annotation': 'ref name course_id notes',
+    # T008/T009 (USER D135): the GitHub configuration (sandbox repository, the App's client ID,
+    # where GitHub pages open) and the outbox of prepared submissions; marvl.workflow.store.
+    'github': 'repo client_id window keep_signin',
+    'outbox': 'doc_id repo folder base branch license title fingerprint files created state pull sent_at previous',
 }
 DOCUMENT_FORMATS = ('markdown', 'latex')
 DOCUMENT_TEMPLATES = ('solution', 'thesis', 'blank')
@@ -163,6 +168,10 @@ def encode(kind, entity_id, value):
         validate_organize(v)
     elif kind == 'annotation':
         validate_annotations(entity_id, v)
+    elif kind == 'github':
+        validate_github(entity_id, v)
+    elif kind == 'outbox':
+        validate_outbox(entity_id, v)
     elif kind == 'attachment':
         ident(v['course_id']); p.require(p.match(SHA256, v['sha256'])); file_name(v['name'])
         p.require(p.integer(v['size'], 1, MAX_ATTACHMENT_SIZE) and v['media'] in ATTACHMENT_MEDIA)
