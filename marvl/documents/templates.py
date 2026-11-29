@@ -70,6 +70,15 @@ PREAMBLE = r"""\documentclass[a4paper,11pt]{article}
   \usepackage{polyglossia}
   \setmainlanguage{greek}
   \setotherlanguage{english}
+  % Monospaced text (\texttt, verbatim) in Greek needs a font with Greek, also for its italic.
+  \IfFontExistsTF{DejaVu Sans Mono}{\def\marvlmono{DejaVu Sans Mono}}{%
+  \IfFontExistsTF{Consolas}{\def\marvlmono{Consolas}}{%
+  \IfFontExistsTF{Menlo}{\def\marvlmono{Menlo}}{%
+  \IfFontExistsTF{Courier New}{\def\marvlmono{Courier New}}{}}}}
+  \ifdefined\marvlmono
+    \setmonofont{\marvlmono}[Scale=MatchLowercase]
+    \newfontfamily\greekfonttt{\marvlmono}[Scale=MatchLowercase]
+  \fi
 \fi
 \usepackage{amsmath,amssymb}
 \usepackage[margin=24mm]{geometry}
@@ -87,8 +96,9 @@ def preamble(lang):
 
 
 # T007 slice 8 (D144): what a Markdown solution exported to LaTeX needs beyond the solution
-# preamble: the math packages of what KaTeX accepts in MarVl's builders, a monospaced font with
-# Greek for verbatim/\texttt, struck text (~~x~~), colour for the cover page, links. Packages a
+# preamble: the math packages of what KaTeX accepts in MarVl's builders (the monospaced font with
+# Greek is in the solution preamble since D158: \texttt failed there too), struck text (~~x~~),
+# colour for the cover page, links. Packages a
 # smaller TeX may lack (ulem is not in Debian's texlive-latex-extra, found in T007 slice 8; the
 # others are optional too) are loaded only if present, with a plain fallback.
 MARKDOWN_PREAMBLE = r"""\newlength{\marvlstrikew}
@@ -100,9 +110,6 @@ MARKDOWN_PREAMBLE = r"""\newlength{\marvlstrikew}
 \IfFileExists{cancel.sty}{\usepackage{cancel}}{\let\cancel\marvlcancel}
 \usepackage{xcolor}
 \IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{\let\sout\marvlsout}
-\ifPDFTeX\else
-  \IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}{}
-\fi
 \providecommand{\R}{\mathbb{R}}
 \providecommand{\N}{\mathbb{N}}
 \providecommand{\Z}{\mathbb{Z}}
