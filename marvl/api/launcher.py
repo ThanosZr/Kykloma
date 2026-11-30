@@ -105,12 +105,13 @@ def smoke_data_root(env, smoke):
 def packaged_tls(data_root, platform=None):
     """T014-A: a packaged build's OpenSSL may not find this computer's CA roots (marvl.tls);
     a source checkout keeps its Python's own. Returns marvl.tls.ensure's note or None."""
-    if not packaged():
+    platform = platform or sys.platform
+    if not packaged() or platform == 'win32':  # Windows: Python reads the system store itself
         return None
     from marvl import tls
     from marvl.library import WorkspacePaths, default_root
     try:
-        return tls.ensure(WorkspacePaths(data_root or default_root()).public_cache, platform or sys.platform)
+        return tls.ensure(WorkspacePaths(data_root or default_root()).public_cache, platform)
     except (OSError, ValueError):
         return None  # HTTPS then fails closed on the certificate; offline use is unaffected
 
