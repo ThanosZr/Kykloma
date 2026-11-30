@@ -88,6 +88,7 @@ class Licences(unittest.TestCase):
         texts = {'Python-LICENSE.txt': 'PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2', 'a.txt': 'OpenSSL License ...'}
         self.assertEqual(b.missing_texts(['cpython', 'openssl', 'sqlite', 'zlib'], texts), ['sqlite', 'zlib'])
 
+    @unittest.skipIf(os.name == 'nt', 'Linux and macOS paths (dpkg, Homebrew)')
     def test_dpkg_and_homebrew_sources(self):
         class Result:
             def __init__(self, code, out): self.returncode, self.stdout = code, out
@@ -194,6 +195,7 @@ class Archive(unittest.TestCase):
                 self.assertIn('MarVl/_internal/web/index.html', names)
                 self.assertIn('MarVl/README.txt', names)
 
+    @unittest.skipIf(os.name == 'nt', 'the isolated check runs on Linux only')
     def test_isolation_script(self):
         script = b.isolation_script(Path('/tmp/a b/MarVl'), ['/usr/lib/python3.12'], ['/usr/bin/python3.12'], Path('/tmp/h'),
                                     Path('/tmp/c.json'), Path('/tmp/s.txt'), Path('/tmp/r'), Path('/tmp/w'))
