@@ -7,7 +7,7 @@
 ### Τι είναι
 Ένα εκτελέσιμο του MarVl για Windows, macOS ή Linux, φτιαγμένο με PyInstaller. Δεν χρειάζεται εγκατεστημένη Python ούτε Git για να τρέξει. Χρειάζεται έναν Chromium browser που υπάρχει ήδη στον υπολογιστή (Google Chrome, Microsoft Edge, Chromium ή Brave): το MarVl ανοίγει σε αυτόν ως παράθυρο εφαρμογής, με νέο προσωρινό profile σε κάθε εκκίνηση.
 
-Είναι **δοκιμαστικό build, όχι έκδοση**: δεν είναι υπογεγραμμένο, δεν έχει ακόμη renderer PDF (μένει εκτός μέχρι τον έλεγχο της άδειάς του) και δεν έχει επιλεγεί ακόμη άδεια αναδιανομής για το ίδιο το MarVl.
+Είναι **δοκιμαστικό build, όχι έκδοση**: δεν είναι υπογεγραμμένο, δεν έχει ακόμη renderer PDF (μένει εκτός μέχρι τον έλεγχο της άδειάς του) και το ίδιο το MarVl διανέμεται με την άδεια MIT (`LICENSE.txt` δίπλα στο εκτελέσιμο, USER D215).
 
 ### Έτοιμο build από το CI
 Σε κάθε push σε `lab-marvl-*` το workflow «MarVl package build» φτιάχνει ένα build για κάθε σύστημα και το κρατά 14 ημέρες ως artifact: GitHub → Actions → «MarVl package build» → το run → Artifacts → `marvl-package-windows-latest`, `marvl-package-macos-latest` ή `marvl-package-ubuntu-22.04`. Μέσα υπάρχει το `MarVl-<έκδοση>-<σύστημα>-<αρχιτεκτονική>.zip` (ή `.tar.gz` για Linux), το `.sha256` του και το `build-report.json`. Για να το κατεβάσεις χρειάζεσαι λογαριασμό GitHub.
@@ -45,7 +45,7 @@
 ### What it is
 A MarVl executable for Windows, macOS or Linux, built with PyInstaller. It needs no installed Python and no Git. It needs a Chromium browser that is already on the computer (Google Chrome, Microsoft Edge, Chromium or Brave): MarVl opens in it as an app window, with a new temporary profile at every start.
 
-It is **a test build, not a release**: unsigned, without a PDF renderer yet (left out until its licence check), and no licence for redistributing MarVl itself has been chosen yet.
+It is **a test build, not a release**: unsigned, without a PDF renderer yet (left out until its licence check), and MarVl itself is under the MIT licence (`LICENSE.txt` beside the executable, USER D215).
 
 ### A ready build from CI
 On every push to `lab-marvl-*` the "MarVl package build" workflow builds once per system and keeps the result for 14 days as an artifact: GitHub → Actions → "MarVl package build" → the run → Artifacts → `marvl-package-windows-latest`, `marvl-package-macos-latest` or `marvl-package-ubuntu-22.04`. It holds `MarVl-<version>-<system>-<arch>.zip` (`.tar.gz` for Linux), its `.sha256` and `build-report.json`. Downloading needs a GitHub account.
