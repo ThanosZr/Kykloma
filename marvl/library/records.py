@@ -6,6 +6,7 @@ from marvl.core.docking import validate as validate_docking
 from marvl.core.settings import validate as validate_settings
 from marvl.core.organize import validate as validate_organize
 from marvl.core.annotations import validate as validate_annotations
+from marvl.core.ink import validate as validate_ink
 from marvl.workflow.store import validate_config as validate_github, validate_outbox
 
 FIELDS = {
@@ -36,6 +37,8 @@ FIELDS = {
     'organize': 'schema_version items',
     # T007 slice 5 (D127): comments on the pages of one PDF; marvl.core.annotations.
     'annotation': 'ref name course_id notes',
+    # USER D231 (4): drawings on the pages of one PDF (highlighter, pen, text boxes); marvl.core.ink.
+    'ink': 'ref name items',
     # T008/T009 (USER D135): the GitHub configuration (sandbox repository, the App's client ID,
     # where GitHub pages open) and the outbox of prepared submissions; marvl.workflow.store.
     'github': 'repo client_id window keep_signin',
@@ -168,6 +171,8 @@ def encode(kind, entity_id, value):
         validate_organize(v)
     elif kind == 'annotation':
         validate_annotations(entity_id, v)
+    elif kind == 'ink':
+        validate_ink(entity_id, v)
     elif kind == 'github':
         validate_github(entity_id, v)
     elif kind == 'outbox':
