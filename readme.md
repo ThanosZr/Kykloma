@@ -1,13 +1,13 @@
-# MarVl — Open Engineering Workspace
+# Kykloma — Open Engineering Workspace
 
-Version 0.4.0 · MARVL-T004 private SQLite library candidate. Not yet a complete workspace.
+Version 0.4.0 · KYKLOMA-T004 private SQLite library candidate. Not yet a complete workspace.
 
 Offline-first engineering workspace for exam solutions, documents, tools and materials.
-Το MarVl είναι περιβάλλον ακαδημαϊκής εργασίας με προτεραιότητα στην τοπική χρήση.
+Το Kykloma είναι περιβάλλον ακαδημαϊκής εργασίας με προτεραιότητα στην τοπική χρήση.
 
 ## Run / Εκτέλεση
 
-Python 3.11+ and any web browser (Chromium-family, Firefox or Safari engines). No Python runtime dependencies or Git/GitHub CLI required to launch from a source checkout. Optional: MarVl's own window with the system web view, `python -m pip install --no-deps --require-hashes -r requirements-window.txt` (pywebview; on Linux also the system packages `python3-gi gir1.2-webkit2-4.1`).
+Python 3.11+ and any web browser (Chromium-family, Firefox or Safari engines). No Python runtime dependencies or Git/GitHub CLI required to launch from a source checkout. Optional: Kykloma's own window with the system web view, `python -m pip install --no-deps --require-hashes -r requirements-window.txt` (pywebview; on Linux also the system packages `python3-gi gir1.2-webkit2-4.1`).
 
 ```sh
 python run.py
@@ -15,37 +15,37 @@ python run.py --lang el
 python run.py --status
 python run.py --version
 python run.py --smoke-browser
-python run.py --window      # MarVl's own window (system web view), even with Chromium installed
+python run.py --window      # Kykloma's own window (system web view), even with Chromium installed
 python run.py --browser     # a tab of the default browser
 ```
 
-MarVl chooses where it opens (USER D256): a Chromium-family browser (Chrome, Edge, Chromium, Brave) as an application-mode window with a temporary isolated profile; without one, MarVl's own window with the system web view (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux) if `requirements-window.txt` is installed; otherwise a tab of the default browser (Firefox, Safari, …). The launcher says which. `--window` and `--browser` choose explicitly; MARVL_BROWSER names a trusted Chromium executable, and a name that matches nothing is an error. In the own window, separate MarVl windows are not offered (everything stays in tabs and panels); in the own window and in a tab, the Forum opens in the system browser. A failed authenticated readiness handshake exits with a nonzero status; no silent fallback. Exit via the application button or Ctrl+C; the temporary session ends. No user workspace or educational source is loaded yet by the launcher. Reload after the one-time fragment is cleared requires a new launch.
+Kykloma chooses where it opens (USER D256): a Chromium-family browser (Chrome, Edge, Chromium, Brave) as an application-mode window with a temporary isolated profile; without one, Kykloma's own window with the system web view (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux) if `requirements-window.txt` is installed; otherwise a tab of the default browser (Firefox, Safari, …). The launcher says which. `--window` and `--browser` choose explicitly; KYKLOMA_BROWSER names a trusted Chromium executable, and a name that matches nothing is an error. In the own window, separate Kykloma windows are not offered (everything stays in tabs and panels); in the own window and in a tab, the Forum opens in the system browser. A failed authenticated readiness handshake exits with a nonzero status; no silent fallback. Exit via the application button or Ctrl+C; the temporary session ends. No user workspace or educational source is loaded yet by the launcher. Reload after the one-time fragment is cleared requires a new launch.
 
 ## Executable (T014-A test build) / Εκτελέσιμο (δοκιμαστικό)
 
-`python tools/build_app.py --archive` builds MarVl for the system it runs on (PyInstaller, pinned with hashes in `tools/requirements-build.txt`); CI builds it on Ubuntu 22.04, Windows and macOS (`package.yml`, 14-day artifacts). The executable needs no Python or Git, only a Chromium-family browser. It is an unsigned test build, not a release: no PDF renderer inside (the PDF viewer says so), and unsigned. MarVl is under the MIT licence ([LICENSE](LICENSE); USER D215). Steps in Greek and English, including the SmartScreen/Gatekeeper warnings: [build and run](docs/MARVL_BUILD_APP.md); design and measurements: [T014-A](docs/MARVL_T014_A_PACKAGE.md).
+`python tools/build_app.py --archive` builds Kykloma for the system it runs on (PyInstaller, pinned with hashes in `tools/requirements-build.txt`); CI builds it on Ubuntu 22.04, Windows and macOS (`package.yml`, 14-day artifacts). The executable needs no Python or Git, only a Chromium-family browser. It is an unsigned test build, not a release: no PDF renderer inside (the PDF viewer says so), and unsigned. Kykloma is under the MIT licence ([LICENSE](LICENSE); USER D215). Steps in Greek and English, including the SmartScreen/Gatekeeper warnings: [build and run](docs/KYKLOMA_BUILD_APP.md); design and measurements: [T014-A](docs/KYKLOMA_T014_A_PACKAGE.md).
 
 ## Development / Ανάπτυξη
 
 ```sh
 python -m unittest discover -s tests -v
 node tests/test_portable_js.js
-python -m compileall -q marvl run.py tests tools
+python -m compileall -q kykloma run.py tests tools
 python tools/privacy_check.py --staged
 python tools/privacy_check.py --tracked
 python tools/benchmark_foundation.py --samples 100
 ```
 
-Read [project instructions](docs/MARVL_PROJECT_INSTRUCTIONS.md), [roadmap](docs/MARVL_NEXT_STEPS.md) and [T002 evidence](docs/MARVL_T002_FOUNDATION.md). The scheduler currently runs trusted synthetic jobs only. The catalogue adapters and portable v1 validation are implemented; see [T003 replay](docs/MARVL_T003_SOURCE_REPLAY.md). The private SQLite library API is implemented but not wired to GUI; see [T004 scope and evidence](docs/MARVL_T004_LIBRARY.md). Live sync, planner GUI and community publication remain deferred. Upstream and reference repositories are read-only. No licence for redistribution has been selected; do not bundle reference code or educational PDFs before review.
+Read [project instructions](docs/KYKLOMA_PROJECT_INSTRUCTIONS.md), [roadmap](docs/KYKLOMA_NEXT_STEPS.md) and [T002 evidence](docs/KYKLOMA_T002_FOUNDATION.md). The scheduler currently runs trusted synthetic jobs only. The catalogue adapters and portable v1 validation are implemented; see [T003 replay](docs/KYKLOMA_T003_SOURCE_REPLAY.md). The private SQLite library API is implemented but not wired to GUI; see [T004 scope and evidence](docs/KYKLOMA_T004_LIBRARY.md). Live sync, planner GUI and community publication remain deferred. Upstream and reference repositories are read-only. No licence for redistribution has been selected; do not bundle reference code or educational PDFs before review.
 
 ## Optional PDF preview (T006 candidate)
 Linux: install `python -m pip install '.[pdf]'` and system libseccomp. Windows/macOS: from a trusted source checkout, explicitly run `python -m pip install ".[pdf]"` and `python -m tools.install_pdf_wasm`. The installer verifies pinned binary bytes and retrieves pinned licence notices; the app never fetches a renderer by itself: the PDF viewer's "Install the PDF renderer" button (D181) runs the same installer only on your click. Missing or altered WASM or missing runtime fails closed; no unsandboxed fallback. Portable backend acceptance is pending CI. Do not distribute the binary until licence and packaging review.
 
 ## Documents: Markdown and LaTeX solutions, thesis template (T007 slice 1 candidate)
-Toolbar "Documents" / «Έγγραφα», or "Your solutions" on a course page. Markdown drafts work without anything else; math preview and the NTUA ECE thesis template need the pinned offline files, installed once with the button in the Documents view or `python -m tools.install_docs_assets` (KaTeX 0.19.1 from registry.npmjs.org, the template at commit 1d9012a from raw.githubusercontent.com; digest-checked; nothing is fetched at startup). LaTeX documents compile only on your click and need an installed TeX (TeX Live, MiKTeX or MacTeX; the Documents view shows what was found and how to install it). See [T007 slice 1](docs/MARVL_T007_SLICE_01.md).
+Toolbar "Documents" / «Έγγραφα», or "Your solutions" on a course page. Markdown drafts work without anything else; math preview and the NTUA ECE thesis template need the pinned offline files, installed once with the button in the Documents view or `python -m tools.install_docs_assets` (KaTeX 0.19.1 from registry.npmjs.org, the template at commit 1d9012a from raw.githubusercontent.com; digest-checked; nothing is fetched at startup). LaTeX documents compile only on your click and need an installed TeX (TeX Live, MiKTeX or MacTeX; the Documents view shows what was found and how to install it). See [T007 slice 1](docs/KYKLOMA_T007_SLICE_01.md).
 
 ## Search, Navigator, Inbox and file viewers (T007 slice 2 candidate)
-The Navigator searches the text of your documents, your files, the Inbox and your notes on this device, in Greek, without accents or in greeklish ("ψάξε συνέλιξη στις λύσεις μου", "synelixi"), and opens a document at the matching line; it lists courses by semester, year, flow and category ("ροή Λ 8ο", "υποχρεωτικά 3ου εξαμήνου", "ποιες ροές υπάρχουν;"), upcoming exams, your documents and the newest Inbox files. A PDF of the Inbox can become the statement of a solution (kept as a private copy), an image goes into a LaTeX solution's figures/, a text file becomes a new solution. Every file has a viewer (PDF, images, text, archives, info) with "⧉ New window". Nothing is sent anywhere. See [T007 slice 2](docs/MARVL_T007_SLICE_02.md).
+The Navigator searches the text of your documents, your files, the Inbox and your notes on this device, in Greek, without accents or in greeklish ("ψάξε συνέλιξη στις λύσεις μου", "synelixi"), and opens a document at the matching line; it lists courses by semester, year, flow and category ("ροή Λ 8ο", "υποχρεωτικά 3ου εξαμήνου", "ποιες ροές υπάρχουν;"), upcoming exams, your documents and the newest Inbox files. A PDF of the Inbox can become the statement of a solution (kept as a private copy), an image goes into a LaTeX solution's figures/, a text file becomes a new solution. Every file has a viewer (PDF, images, text, archives, info) with "⧉ New window". Nothing is sent anywhere. See [T007 slice 2](docs/KYKLOMA_T007_SLICE_02.md).
 
 ## Windows and layouts (T006-A iteration 04 candidate)
-Every panel has ⠿ (drag; Enter opens the placement menu), ⇱/⇲ (in-app window ↔ default position), ⧉ (separate window), ⛶ (maximize, Esc restores) and ▾ (dock left/right/bottom, second screen, tab with, side by side, close). Dragging a tab outside the MarVl window opens a separate OS window that belongs to the same session (no new browser profile or login); closing it returns its views. View → "↺ All to default positions" resets placement; saved layouts keep window placement. The earlier separate-browser window host is only enabled with `MARVL_NATIVE_WINDOWS=1`. Physical multi-monitor acceptance is pending: see `docs/MARVL_R49_MANUAL_TEST_SCRIPT.md`.
+Every panel has ⠿ (drag; Enter opens the placement menu), ⇱/⇲ (in-app window ↔ default position), ⧉ (separate window), ⛶ (maximize, Esc restores) and ▾ (dock left/right/bottom, second screen, tab with, side by side, close). Dragging a tab outside the Kykloma window opens a separate OS window that belongs to the same session (no new browser profile or login); closing it returns its views. View → "↺ All to default positions" resets placement; saved layouts keep window placement. The earlier separate-browser window host is only enabled with `KYKLOMA_NATIVE_WINDOWS=1`. Physical multi-monitor acceptance is pending: see `docs/KYKLOMA_R49_MANUAL_TEST_SCRIPT.md`.

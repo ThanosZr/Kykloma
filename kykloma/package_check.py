@@ -2,7 +2,7 @@
 
 No window, no network, no data root: it reads the bundled interface files the server serves,
 SQLite (FTS5 for search), OpenSSL's certificate authorities and the fallback of kykloma.tls, the
-PDF renderer's state, and the MarVl modules present. tools/build_app.py runs it inside every
+PDF renderer's state, and the Kykloma modules present. tools/build_app.py runs it inside every
 build; the report is redacted (counts, versions and booleans, no paths of the person)."""
 import importlib
 import json
@@ -51,7 +51,7 @@ def tls_state():
         if kind == 'file':
             fallback = {'source': 'file', 'ca_certs': tls.loaded(value)}
         else:
-            with tempfile.TemporaryDirectory(prefix='marvl-tls-check-') as directory:
+            with tempfile.TemporaryDirectory(prefix='kykloma-tls-check-') as directory:
                 fallback = {'source': kind, 'ca_certs': tls.loaded(tls.write_pem(Path(directory), value))}
     fallback['ms'] = round((time.perf_counter()-start)*1000, 1)
     state['fallback'] = fallback
@@ -84,7 +84,7 @@ def modules():
 
 
 def bundle_library_path():
-    """Whether programs MarVl starts would get the bundle's libraries (must be False)."""
+    """Whether programs Kykloma starts would get the bundle's libraries (must be False)."""
     import os
     bundle = getattr(sys, '_MEIPASS', None)
     return bool(bundle) and any(os.environ.get(n, '').split(os.pathsep)[0] == bundle for n in ('LD_LIBRARY_PATH', 'DYLD_LIBRARY_PATH'))
@@ -92,7 +92,7 @@ def bundle_library_path():
 
 def report():
     from kykloma.api.pdf_preview import renderer_missing
-    out = {'marvl': __version__, 'packaged': packaged(), 'platform': sys.platform, 'machine': platform.machine(),
+    out = {'kykloma': __version__, 'packaged': packaged(), 'platform': sys.platform, 'machine': platform.machine(),
            'python': platform.python_version(), 'web': web_files(), 'sqlite': sqlite_state(), 'tls': tls_state(),
            'pdf_renderer_missing': renderer_missing(), 'modules': modules(), 'runtime': runtime(),
            'child_library_path_is_bundle': bundle_library_path()}

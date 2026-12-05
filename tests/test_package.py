@@ -1,4 +1,4 @@
-"""T014-A: a MarVl packaged by tools/build_app.py (PyInstaller, `sys.frozen`), without building one."""
+"""T014-A: a Kykloma packaged by tools/build_app.py (PyInstaller, `sys.frozen`), without building one."""
 import io
 import json
 import os
@@ -55,13 +55,13 @@ class EntryPoint(unittest.TestCase):
                 saved = sys.stdout, sys.stderr
                 try:
                     stream = report_stream({REPORT: str(target)})
-                    print('MarVl browser readiness confirmed')
+                    print('Kykloma browser readiness confirmed')
                     print('{"launch_phases_ms": {}}', file=sys.stderr)
                     stream.close()
                 finally:
                     sys.stdout, sys.stderr = saved
             self.assertEqual(target.read_text(encoding='utf-8').splitlines(),
-                             ['MarVl browser readiness confirmed', '{"launch_phases_ms": {}}'])
+                             ['Kykloma browser readiness confirmed', '{"launch_phases_ms": {}}'])
 
     def test_programs_started_by_a_package_get_the_persons_library_path(self):
         from kykloma.__main__ import child_environment
@@ -82,7 +82,7 @@ class EntryPoint(unittest.TestCase):
         with patch.object(sys, 'stdout', out):
             code = main(['--package-check'])
         result = json.loads(out.getvalue())
-        self.assertEqual(set(result), {'marvl', 'packaged', 'platform', 'machine', 'python', 'web', 'sqlite', 'tls',
+        self.assertEqual(set(result), {'kykloma', 'packaged', 'platform', 'machine', 'python', 'web', 'sqlite', 'tls',
                                        'pdf_renderer_missing', 'modules', 'runtime', 'child_library_path_is_bundle', 'ok'})
         self.assertTrue(result['runtime']['ssl'] and result['runtime']['sqlite3'])
         self.assertFalse(result['packaged'])
@@ -124,7 +124,7 @@ class PdfInAPackage(unittest.TestCase):
         with Frozen():
             self.assertEqual(renderer_missing(), 'package')
 
-    def test_render_never_spawns_marvl_itself(self):
+    def test_render_never_spawns_kykloma_itself(self):
         from kykloma.api import pdf_preview
         with Frozen(), patch('kykloma.api.pdf_preview.supervise') as spawn:
             with self.assertRaisesRegex(OSError, 'packaged build'):

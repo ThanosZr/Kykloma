@@ -1,7 +1,7 @@
-"""KyKloMA's infrastructure, found or not (track G, G0; USER D322).
+"""Kykloma's infrastructure, found or not (track G, G0; USER D322).
 
-What needs a server (first the grade statistics of D320) runs as KyKloMA's own service on the
-School's machine (``python -m kykloma.infra``). A person's KyKloMA looks for it at the address set in
+What needs a server (first the grade statistics of D320) runs as Kykloma's own service on the
+School's machine (``python -m kykloma.infra``). A person's Kykloma looks for it at the address set in
 Settings → «Υποδομή» (empty by default) or in ``KYKLOMA_INFRA_URL``; without one, or when it cannot
 be reached, every feature that needs it says «Δεν βρέθηκε υποδομή» and everything else works.
 
@@ -28,7 +28,7 @@ from kykloma.portable import pairs, reject
 FORMAT = 'kykloma-infra-v1'
 WELL_KNOWN = '/.well-known/kykloma-infra.json'
 ENV = 'KYKLOMA_INFRA_URL'
-SERVICES = ('grades',)  # the services this KyKloMA knows; others an infrastructure lists are ignored
+SERVICES = ('grades',)  # the services this Kykloma knows; others an infrastructure lists are ignored
 STATUS_TTL = 60.0
 TIMEOUT = 4.0
 MAX_WELL_KNOWN = 64 * 1024
@@ -85,7 +85,7 @@ def _opener(url):
 
 def _read(url, limit, etag=None, opener=None):
     """GET with a timeout and a size limit; (status, bytes, etag)."""
-    req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'KyKloMA'})
+    req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'Kykloma'})
     if etag:
         req.add_header('If-None-Match', etag)
     try:
@@ -108,7 +108,7 @@ def _json(raw):
 
 
 def parse_well_known(value):
-    """The infrastructure's own description, reduced to what this KyKloMA knows."""
+    """The infrastructure's own description, reduced to what this Kykloma knows."""
     if value.get('format') != FORMAT:
         raise ValueError('unknown format')
     name, version, services = value.get('name'), value.get('version'), value.get('services')
@@ -126,7 +126,7 @@ def parse_well_known(value):
 
 
 class Infra:
-    """The infrastructure as this KyKloMA sees it; thread-safe, one check at a time."""
+    """The infrastructure as this Kykloma sees it; thread-safe, one check at a time."""
 
     def __init__(self, setting, cache_dir=None, env=None, opener=None, clock=time.monotonic):
         self._setting = setting  # a callable: the address in the person's settings ('' when unset)

@@ -1,9 +1,9 @@
 """Private study documents: Markdown or LaTeX solution drafts and LaTeX projects
 (T007 slice 1, USER D099).
 
-Each document is a MarVl-created folder ``<root>/private/documents/<id>/`` plus a private
+Each document is a Kykloma-created folder ``<root>/private/documents/<id>/`` plus a private
 Library record of kind ``document`` (title, format, template, main file, course/exam/problem
-it is for). The folder holds the person's working files; MarVl writes a file only on the
+it is for). The folder holds the person's working files; Kykloma writes a file only on the
 person's edit (autosave), each write atomic (``.part`` + fsync + rename, mode 0600) and
 guarded by the SHA-256 the editor last read, so a second window or a stale editor gets a
 conflict, never a silent overwrite. A client names a file only by its exact relative path
@@ -21,6 +21,7 @@ import threading
 import unicodedata
 from uuid import uuid4
 
+from kykloma import legacy
 from kykloma.documents import templates
 from kykloma.documents.assets import Assets
 from kykloma.library import Library, RevisionConflict, WorkspacePaths, default_root, directory
@@ -125,7 +126,7 @@ class Documents:
         except OSError:
             updated = None
         try:
-            pdf = _sha((folder / '.marvl' / 'last.pdf').read_bytes()[:MAX_PDF + 1])
+            pdf = _sha((legacy.hidden(folder) / 'last.pdf').read_bytes()[:MAX_PDF + 1])
         except OSError:
             pdf = None
         return {'id': row.entity_id, 'revision': row.revision, 'created_at': row.created_at, **self._value(row),
@@ -464,7 +465,7 @@ class Documents:
             if row.value['format'] != 'latex':
                 raise ValueError('only LaTeX documents have SyncTeX')
             folder = self._dir(request['id'])
-            path = folder / '.marvl' / ('sync-%s.gz' % request['pdf'])
+            path = legacy.hidden(folder) / ('sync-%s.gz' % request['pdf'])
             key = (request['id'], request['pdf'])
             if path.is_symlink() or not path.is_file():  # an older PDF: its map went with it
                 self._sync_cache.pop(key, None)
@@ -488,7 +489,7 @@ class Documents:
         if not SHA.fullmatch(sha):
             raise ValueError('invalid reference')
         with self.lock:
-            path = self._dir(doc_id) / '.marvl' / 'last.pdf'
+            path = legacy.hidden(self._dir(doc_id)) / 'last.pdf'
             if path.is_symlink():
                 raise KeyError('no PDF')
             try:

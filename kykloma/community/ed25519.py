@@ -1,6 +1,6 @@
 """Ed25519 signatures (RFC 8032, "PureEdDSA" on edwards25519) in plain Python, for the chat (D202).
 
-The standard library has no Ed25519 and MarVl adds no dependency for it: the chat signs a few
+The standard library has no Ed25519 and Kykloma adds no dependency for it: the chat signs a few
 small events per minute and verifies what peers send, a few milliseconds each (OPT-049). Written
 from the curve's definition: -x^2 + y^2 = 1 + d x^2 y^2 over GF(2^255 - 19), extended coordinates
 (X, Y, Z, T) with x = X/Z, y = Y/Z, T = XY/Z, the unified addition of Hisil et al. Checked

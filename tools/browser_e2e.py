@@ -31,8 +31,8 @@ def list_view(page):
 
 
 def foreign_request(url, origin):
-    """True for a request that leaves MarVl's own origin (`origin`: urlsplit of the server's).
-    A data: URL and a blob: URL of MarVl's own origin are not requests to anyone; WebKit
+    """True for a request that leaves Kykloma's own origin (`origin`: urlsplit of the server's).
+    A data: URL and a blob: URL of Kykloma's own origin are not requests to anyone; WebKit
     reports them as requests, Chromium does not (USER D257)."""
     if url.startswith('data:'):
         return False
@@ -100,7 +100,7 @@ def run_session(browser, server, first):
         assert page.evaluate("() => dockTabs().some(t=>t.kind==='course' && t.year && t.period)")
         page.locator('#left').get_by_role('button', name='Forum · guide').click()
         expect(page.locator('#guide-forum')).to_be_visible()
-        expect(page.locator('#guide-forum + p')).to_contain_text('MarVl reads and posts nothing there')  # D216: the registry's sentence
+        expect(page.locator('#guide-forum + p')).to_contain_text('Kykloma reads and posts nothing there')  # D216: the registry's sentence
         page.locator('#planner').click()
         panel = page.locator('.planner-root')
         course_card = panel.locator('.planner-card').filter(has=page.get_by_role('heading', name='Select course', exact=True))
@@ -129,8 +129,8 @@ def run_session(browser, server, first):
             with page.expect_download() as info:
                 panel.get_by_role('button', name='📱 HTML for your phone').click()
             download = info.value
-            require(re.fullmatch(r'marvl-planner-\d{4}-\d{2}-\d{2}\.html', download.suggested_filename), 'phone file name')
-            saved = Path(tempfile.mkdtemp(prefix='marvl-phone-')) / download.suggested_filename
+            require(re.fullmatch(r'kykloma-planner-\d{4}-\d{2}-\d{2}\.html', download.suggested_filename), 'phone file name')
+            saved = Path(tempfile.mkdtemp(prefix='kykloma-phone-')) / download.suggested_filename
             download.save_as(saved)
             html = saved.read_text(encoding='utf-8')
             require('Synthetic browser acceptance note' in html and evidence['date'][-2:].lstrip('0') in html, 'phone file content')
@@ -187,7 +187,7 @@ def main():
     from tools.docking_e2e import run_docking
     from tools.pdf_e2e import run_pdf
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-e2e-') as root, sync_playwright() as playwright, offline_public_sources() as offline:
+    with tempfile.TemporaryDirectory(prefix='kykloma-e2e-') as root, sync_playwright() as playwright, offline_public_sources() as offline:
         refs = seed(root)
         start = time.perf_counter()
         browser = launch_engine(playwright)

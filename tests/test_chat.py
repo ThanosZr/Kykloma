@@ -1,4 +1,4 @@
-"""USER D186: the MarVl chat (Discord-like categories and channels), its log and HTTP routes.
+"""USER D186: the Kykloma chat (Discord-like categories and channels), its log and HTTP routes.
 
 Local only: no network code exists to test (S004 P2). A second author is simulated by writing
 signed-less events of another key straight into the log, as a later transport would.
@@ -122,7 +122,7 @@ class Model(unittest.TestCase):
         self.assertEqual([(m['id'], m['text'], m['edited']) for m in page['messages']], [(m1, 'Πρώτο (διόρθωση)', 2000), (m2, 'Απάντηση', None)])
         self.assertEqual(page['messages'][0]['reactions'], [{'emoji': '👍', 'by': [OTHER, ME]}])
         self.assertEqual(page['messages'][1]['reply'], {'id': m1, 'author': ME, 'text': 'Πρώτο (διόρθωση)', 'deleted': False})
-        # Only the author edits or deletes (moderation is a later design, MARVL_CHAT.md).
+        # Only the author edits or deletes (moderation is a later design, KYKLOMA_CHAT.md).
         for kind, body in [('msg.edit', {'msg': m2, 'text': 'x'}), ('msg.delete', {'msg': m2})]:
             with self.assertRaises(model.Inapplicable):
                 c.apply(*ev(kind, body, lamport=8))
@@ -297,7 +297,7 @@ class Store(unittest.TestCase):
         self.assertEqual(api.state()['events'], 3)
 
     def test_fold_benchmark_bound(self):
-        """OPT-047: folding 20 000 messages stays well under a second here (measured in MARVL_OPTIMIZATION.md)."""
+        """OPT-047: folding 20 000 messages stays well under a second here (measured in KYKLOMA_OPTIMIZATION.md)."""
         import time
         c = model.Chat()
         events = [ev('msg.post', {'ch': 'ch:general', 'text': 'μήνυμα αριθμός %d με λίγο κείμενο' % i, 'reply': None}, lamport=i + 1, at=i) for i in range(20000)]
@@ -314,7 +314,7 @@ class HTTP(unittest.TestCase):
         self.server = Server(self.temp.name)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
-        self.write = {'X-Marvl-Session': self.server.secret, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
+        self.write = {'X-Kykloma-Session': self.server.secret, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
 
     def tearDown(self):
         self.server.shutdown()
@@ -357,9 +357,9 @@ class HTTP(unittest.TestCase):
         self.assertEqual(self.req('/api/chat/messages', {'ch': 'f' * 64, 'before': None, 'limit': 5})[0], 409)
         # Session and Origin like every private route; GET is not a chat route.
         self.assertEqual(self.req('/api/chat/state', {}, {**self.write, 'Origin': 'https://discord.com'})[0], 403)
-        self.assertEqual(self.req('/api/chat/state', {}, {**self.write, 'X-Marvl-Session': 'x'})[0], 403)
+        self.assertEqual(self.req('/api/chat/state', {}, {**self.write, 'X-Kykloma-Session': 'x'})[0], 403)
         conn = http.client.HTTPConnection('127.0.0.1', self.server.server_port, timeout=5)
-        conn.request('GET', '/api/chat/state', headers={'X-Marvl-Session': self.server.secret})
+        conn.request('GET', '/api/chat/state', headers={'X-Kykloma-Session': self.server.secret})
         self.assertEqual(conn.getresponse().status, 404)
         conn.close()
         self.assertEqual(self.req('/api/chat/op', b'{"kind":"msg.post","body":{"ch":"ch:general","text":"' + b'x' * 40000 + b'","reply":null}}')[0], 400)

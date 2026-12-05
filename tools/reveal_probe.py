@@ -1,12 +1,12 @@
-"""Measure, on a real Windows, what MarVl's «open the folder» does (D266, S0).
+"""Measure, on a real Windows, what Kykloma's «open the folder» does (D266, S0).
 
-Opens a new, empty, uniquely named folder the way MarVl does (kykloma.api.reveal, the same code)
+Opens a new, empty, uniquely named folder the way Kykloma does (kykloma.api.reveal, the same code)
 and reports whether its File Explorer window was found, how, how fast, and whether it ended up
 maximized and in the foreground; then closes that window and removes the folder.
 
 Run from a terminal, this process is not the one that received the last input (the terminal
-is), which is MarVl's server's situation after a click in its window. The owner's measurement
-inside MarVl itself (a click in the Chromium window and in the own window) is a person's
+is), which is Kykloma's server's situation after a click in its window. The owner's measurement
+inside Kykloma itself (a click in the Chromium window and in the own window) is a person's
 observation, recorded in the decisions.
 
     python tools/reveal_probe.py              # report as JSON, exit 0
@@ -50,7 +50,7 @@ def main(argv=None):
     api = Win32()
     w = api.wintypes
     api.user32.PostMessageW.argtypes = [w.HWND, w.UINT, w.WPARAM, w.LPARAM]
-    folder =Path(tempfile.gettempdir()) / ('MarVl reveal probe ' + secrets.token_hex(3))
+    folder =Path(tempfile.gettempdir()) / ('Kykloma reveal probe ' + secrets.token_hex(3))
     folder.mkdir()
     report = {'platform': sys.platform, 'windows': sys.getwindowsversion().build,
               'foreground_before': describe(api, api.foreground())}

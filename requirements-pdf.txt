@@ -3,7 +3,7 @@
 # (python -m tools.pdf_runtime_pin). Wheels only: installing builds and runs nothing.
 #
 # The PDF viewer's "Install the PDF renderer" button installs these with the Python that runs
-# MarVl, into MarVl's own folder (marvl/api/pdf-runtime). By hand, with the same Python:
+# Kykloma, into Kykloma's own folder (kykloma/api/pdf-runtime). By hand, with the same Python:
 #     python -m pip install -r requirements-pdf.txt
 # Windows and macOS also need the pinned pdfium.wasm (the same button, or
 # python -m tools.install_pdf_wasm); Linux also needs the system library libseccomp.

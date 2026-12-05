@@ -1,5 +1,5 @@
 "use strict";
-// MarVl placement model (layout schema v4, R41/R49). Three docked areas (left, right,
+// Kykloma placement model (layout schema v4, R41/R49). Three docked areas (left, right,
 // bottom) are always groups 0-2; extra tab groups are in-app floating windows or separate
 // OS windows. Separate windows are auxiliary documents of this same realm (D064,
 // windows.js): a view is moved, never copied, so its state and listeners stay here.
@@ -2239,7 +2239,7 @@ function dockHomeOf(key, mode) {
   if (!ok(g) || !g.tabs.some((t) => t.id === last && !t.detached)) g = groups.find((x) => ok(x) && x.tabs.some((t) => !t.detached && dockKeyOf(t, mode) === key));
   return ok(g) ? g : null;
 }
-// The view whose panel holds the focused element (the button just clicked), in any MarVl window.
+// The view whose panel holds the focused element (the button just clicked), in any Kykloma window.
 function dockSourceView() {
   for (const doc of typeof windowsDocs === "function" ? windowsDocs() : [document]) {
     if (doc !== document && doc.hasFocus && !doc.hasFocus()) continue;
@@ -2428,7 +2428,7 @@ function dockGroupingRefresh() {
   render();
   if (groups.map((g) => g.tabs.map((t) => t.id).join(",")).join("|") !== before) dockChanged();
 }
-// "What MarVl does" → Open: the View menu with the grouping choice focused.
+// "What Kykloma does" → Open: the View menu with the grouping choice focused.
 function dockGroupingMenu() {
   const menu = $("view-menu");
   if (!menu) return;
@@ -2528,7 +2528,7 @@ function dockOpenList() {
 }
 // ---------------------------------------------------------------- boot
 function dockNativeDropTarget(section, gid) {
-  // Legacy separate-Chromium windows (MARVL_NATIVE_WINDOWS=1) return by OS drag and drop.
+  // Legacy separate-Chromium windows (KYKLOMA_NATIVE_WINDOWS=1) return by OS drag and drop.
   section.ondragover = (e) => {
     if (nativeDropType(e)) {
       e.preventDefault();

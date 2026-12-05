@@ -1,12 +1,12 @@
 """The runtime of the optional local models (USER D240): onnxruntime, tokenizers and numpy, for the
-Navigator's models (D222) and image → LaTeX (D243), installed from inside MarVl like the PDF
-renderer's packages (D232): on the person's click, with the Python that runs MarVl,
+Navigator's models (D222) and image → LaTeX (D243), installed from inside Kykloma like the PDF
+renderer's packages (D232): on the person's click, with the Python that runs Kykloma,
 `pip --require-hashes --only-binary=:all: --no-deps --target` from `requirements-models.txt`
 (every wheel pinned by SHA-256, `python -m tools.pdf_runtime_pin`), into `kykloma/model-runtime/<tag>`
 (git-ignored, never in a package). The packages' own dependencies (sympy, protobuf, coloredlogs,
 flatbuffers, huggingface-hub …) are not needed to run a model and are not installed.
 
-The models run in MarVl's own process, so the folder is added to `sys.path` (`activate`), at the
+The models run in Kykloma's own process, so the folder is added to `sys.path` (`activate`), at the
 start and after an install; a runtime installed with pip in the environment works as before."""
 import importlib
 import sys
@@ -30,7 +30,7 @@ def ready(base=None):
 
 
 def activate(base=None, path=None):
-    """MarVl's folder on the import path when it holds the pinned runtime; True if it does."""
+    """Kykloma's folder on the import path when it holds the pinned runtime; True if it does."""
     path = sys.path if path is None else path
     if not ready(base):
         return False
@@ -42,7 +42,7 @@ def activate(base=None, path=None):
 
 
 def install(checkpoint=lambda progress=None: None, base=None, **kwargs):
-    """pip with the pinned hashes into MarVl's folder, then on the import path; RuntimeError(category)."""
+    """pip with the pinned hashes into Kykloma's folder, then on the import path; RuntimeError(category)."""
     name = pdf_runtime.install(checkpoint, base=BASE if base is None else base, requirements=REQUIREMENTS, want=PINS, **kwargs)
     activate(base)
     return name

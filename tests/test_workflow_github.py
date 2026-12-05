@@ -27,25 +27,25 @@ PDF = b'%PDF-1.7\n% synthetic solution\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'
 class Workflow(unittest.TestCase):
     def setUp(self):
         self.fake = FakeGitHub().start()
-        os.environ['MARVL_GITHUB_TEST_BASE'] = self.fake.base
+        os.environ['KYKLOMA_GITHUB_TEST_BASE'] = self.fake.base
         repo = self.fake.add_repo(REPO, 'Owner')
         for login in ('Solver', 'RevA', 'RevB', 'Coord'):
             repo.permissions[login.lower()] = 'write'
         repo.code_owners = {'coord'}
         roles = sandbox.roles_file(['Coord'], ['RevA', 'RevB'], maintainers=['Owner'])
-        self.fake.put_file(REPO, '.marvl/roles.json', json.dumps(roles).encode(), 'Owner')
+        self.fake.put_file(REPO, '.kykloma/roles.json', json.dumps(roles).encode(), 'Owner')
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.docs = Documents(self.root)
         self.apis = {}
 
     def tearDown(self):
-        os.environ.pop('MARVL_GITHUB_TEST_BASE', None)
+        os.environ.pop('KYKLOMA_GITHUB_TEST_BASE', None)
         self.fake.stop()
         self.tmp.cleanup()
 
     def api(self, login):
-        """MarVl of one person (same documents folder for the solver; the others only review)."""
+        """Kykloma of one person (same documents folder for the solver; the others only review)."""
         if login not in self.apis:
             a = WorkflowAPI(self.root / login if login != 'Solver' else self.root, self.docs if login == 'Solver' else Documents(self.root / login),
                             credentials=Credentials(MemoryStore()))
@@ -138,7 +138,7 @@ class Workflow(unittest.TestCase):
         coord_review = [r for r in d['reviews'] if r['user'] == 'Coord'][-1]
         self.assertIn(d['key']['line'], coord_review['body'])  # the key is on GitHub, in the coordinator's own approval
         with self.assertRaises(Problem) as c:
-            reva.merge({'number': number, 'head': head2})  # only a coordinator publishes (MarVl's rule)
+            reva.merge({'number': number, 'head': head2})  # only a coordinator publishes (Kykloma's rule)
         self.assertEqual(c.exception.status, 403)
         merged = coord.merge({'number': number, 'head': head2})
         self.assertEqual(merged['evaluation']['state'], 'PUBLISHED')
@@ -178,7 +178,7 @@ class Workflow(unittest.TestCase):
         with self.assertRaises(Problem) as c:
             solver.send({'id': prep['id'], 'fingerprint': pv['fingerprint']})
         self.assertEqual(c.exception.status, 409)
-        # Without write access (an invitation not accepted yet) GitHub refuses; MarVl says so.
+        # Without write access (an invitation not accepted yet) GitHub refuses; Kykloma says so.
         self.fake.repos['org/sandbox'].permissions.pop('solver')
         pv = solver.preview({'doc': doc, 'folder': folder, 'license': 'CC0-1.0'})
         prep = solver.prepare({'doc': doc, 'folder': folder, 'license': 'CC0-1.0', 'fingerprint': pv['fingerprint']})
@@ -256,7 +256,7 @@ class Workflow(unittest.TestCase):
         a.open_link = opened.append
         kit = a.kit({'maintainer': 'Owner', 'coordinators': ['Coord'], 'reviewers': ['RevA', 'RevB']})
         self.assertIn('.github/CODEOWNERS', kit['files'])
-        self.assertTrue((Path(kit['folder']) / '.marvl' / 'roles.json').is_file())
+        self.assertTrue((Path(kit['folder']) / '.kykloma' / 'roles.json').is_file())
         with self.assertRaises(Problem) as c:  # the maintainer is a person, never the repository's owner by default (D143)
             a.kit({'coordinators': ['Coord'], 'reviewers': ['RevA', 'RevB']})
         self.assertEqual((c.exception.status, c.exception.reason), (400, 'invalid maintainer'))
@@ -278,29 +278,29 @@ class Workflow(unittest.TestCase):
     def test_setup_pages(self):
         from urllib.parse import parse_qs, urlsplit
         from kykloma.api.workflow import SETUP_PAGES, setup_page
-        web, repo = 'https://github.com', 'marvl-sandbox/marvl-solutions-sandbox'
+        web, repo = 'https://github.com', 'kykloma-sandbox/kykloma-solutions-sandbox'
         app = urlsplit(setup_page(web, 'new-app', repo))
-        self.assertEqual(app.path, '/organizations/marvl-sandbox/settings/apps/new')
+        self.assertEqual(app.path, '/organizations/kykloma-sandbox/settings/apps/new')
         q = parse_qs(app.query)
         self.assertEqual({k: v[0] for k, v in q.items()}, {
-            'name': 'MarVl Sandbox (marvl-sandbox)', 'url': 'https://github.com/ThanosZr/marvl', 'public': 'false',
+            'name': 'Kykloma Sandbox (kykloma-sandbox)', 'url': 'https://github.com/ThanosZr/M-KyKloMA', 'public': 'false',
             'webhook_active': 'false', 'contents': 'write', 'pull_requests': 'write'})
         self.assertNotIn('secret', app.query)
         personal = urlsplit(setup_page(web, 'new-app-personal', repo))
         self.assertEqual(personal.path, '/settings/apps/new')
         self.assertEqual(setup_page(web, 'new-app-personal', '').split('?')[0], web + '/settings/apps/new')
         long = urlsplit(setup_page(web, 'new-app', 'a-very-long-organization-name/x'))
-        self.assertEqual(parse_qs(long.query)['name'], ['MarVl Sandbox'])  # GitHub App names: at most 34 characters
+        self.assertEqual(parse_qs(long.query)['name'], ['Kykloma Sandbox'])  # GitHub App names: at most 34 characters
         repo_new = urlsplit(setup_page(web, 'new-repo', repo))
         self.assertEqual((repo_new.path, {k: v[0] for k, v in parse_qs(repo_new.query).items()}),
-                         ('/new', {'name': 'marvl-solutions-sandbox', 'owner': 'marvl-sandbox', 'visibility': 'public'}))
-        self.assertEqual(setup_page(web, 'new-repo', ''), web + '/new?name=marvl-solutions-sandbox&visibility=public')
+                         ('/new', {'name': 'kykloma-solutions-sandbox', 'owner': 'kykloma-sandbox', 'visibility': 'public'}))
+        self.assertEqual(setup_page(web, 'new-repo', ''), web + '/new?name=kykloma-solutions-sandbox&visibility=public')
         self.assertEqual(setup_page(web, 'new-org', ''), web + '/account/organizations/new?plan=free')
         self.assertEqual(setup_page(web, 'upload', repo), web + '/' + repo + '/upload/main')
         self.assertEqual(setup_page(web, 'rulesets', repo), web + '/' + repo + '/settings/rules')
         self.assertEqual(setup_page(web, 'collaborators', repo), web + '/' + repo + '/settings/access')
-        self.assertEqual(setup_page(web, 'people', repo), web + '/orgs/marvl-sandbox/people')
-        self.assertEqual(setup_page(web, 'apps', repo), web + '/organizations/marvl-sandbox/settings/apps')
+        self.assertEqual(setup_page(web, 'people', repo), web + '/orgs/kykloma-sandbox/people')
+        self.assertEqual(setup_page(web, 'apps', repo), web + '/organizations/kykloma-sandbox/settings/apps')
         for what in ('upload', 'rulesets', 'collaborators', 'people', 'apps', 'repo', 'new-app'):
             self.assertIsNone(setup_page(web, what, ''), what)
         self.assertEqual(set(SETUP_PAGES), {'new-org', 'new-repo', 'upload', 'rulesets', 'new-app', 'new-app-personal', 'apps',
@@ -311,7 +311,7 @@ class Workflow(unittest.TestCase):
         with self.assertRaises(Problem) as c:
             a.open({'what': 'upload'})
         self.assertEqual(c.exception.status, 409)
-        # The MarVl GitHub window when chosen and a Chromium is known; else the system browser.
+        # The Kykloma GitHub window when chosen and a Chromium is known; else the system browser.
         a.set_config({'value': {**a.config()[0], 'window': 'app', 'keep_signin': False}, 'expected': a.config()[1]})
         windows = []
         a.open_window = lambda url, keep: windows.append((url, keep)) or 'started'
@@ -321,7 +321,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(a.open({'what': 'device'})['where'], 'browser')
         from kykloma.api.forum_window import ForumWindow, GitHubWindow
         w = GitHubWindow(self.root)
-        self.assertEqual((w.kept_profile.name, w.PREFIX), ('github-profile', 'marvl-github-'))
+        self.assertEqual((w.kept_profile.name, w.PREFIX), ('github-profile', 'kykloma-github-'))
         self.assertEqual(ForumWindow(self.root).kept_profile.name, 'forum-profile')
 
 

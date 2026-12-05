@@ -1,10 +1,10 @@
-"""The chat through the internet: MarVl and the owner's Cloudflare Worker (USER D204, threat
-model D205, MARVL_CHAT.md "Through the internet"). Started only when the person turns it on.
+"""The chat through the internet: Kykloma and the owner's Cloudflare Worker (USER D204, threat
+model D205, KYKLOMA_CHAT.md "Through the internet"). Started only when the person turns it on.
 
-The relay is `relay/marvl-chat/` deployed on the owner's account (D210, by
+The relay is `relay/kykloma-chat/` deployed on the owner's account (D210, by
 `.github/workflows/relay-chat-deploy.yml`); its address is built in as DEFAULT_URL, so the option
-is offered with nothing to set up. A developer can point MarVl at another deployment, or at the
-local stand-in of the tests, with MARVL_CHAT_RELAY (an empty DEFAULT_URL hides the option). HTTPS only (plain http is accepted for 127.0.0.1 only, for tests).
+is offered with nothing to set up. A developer can point Kykloma at another deployment, or at the
+local stand-in of the tests, with KYKLOMA_CHAT_RELAY (an empty DEFAULT_URL hides the option). HTTPS only (plain http is accepted for 127.0.0.1 only, for tests).
 
 Every round is `kykloma.community.lan.exchange` with push: what this copy lacks is pulled and
 checked before it is stored; the person's signed events that the relay lacks are pushed. Nothing
@@ -19,12 +19,12 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from kykloma import __version__
+from kykloma import __version__, legacy
 from kykloma.community.lan import MAX_RESPONSE, PeerError, exchange
 from kykloma.portable import pairs, reject
 
-DEFAULT_URL = 'https://marvl-chat.marvl-ntua.workers.dev'  # the owner's Worker (D204, deployed D210)
-ENV = 'MARVL_CHAT_RELAY'
+DEFAULT_URL = legacy.RELAY_URL  # the owner's Worker (D204, deployed D210); the new name's address once deployed (D330)
+ENV = 'KYKLOMA_CHAT_RELAY'
 INTERVAL = 20.0
 TIMEOUT = 10.0
 
@@ -60,7 +60,7 @@ class RelayClient:
         self.error = None
 
     def start(self):
-        self.thread = threading.Thread(target=self._loop, daemon=True, name='marvl-relay')
+        self.thread = threading.Thread(target=self._loop, daemon=True, name='kykloma-relay')
         self.thread.start()
 
     def stop(self):
@@ -85,7 +85,7 @@ class RelayClient:
 
     def request(self, method, path, body=None):
         data = None if body is None else json.dumps(body, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-        headers = {'Accept': 'application/json', 'User-Agent': 'MarVl/' + __version__}
+        headers = {'Accept': 'application/json', 'User-Agent': 'Kykloma/' + __version__}
         if data is not None:
             headers['Content-Type'] = 'application/json'
         with urlopen(Request(self.url + path, data=data, headers=headers, method=method), timeout=self.timeout) as response:

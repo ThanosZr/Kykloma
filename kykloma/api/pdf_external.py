@@ -1,11 +1,11 @@
 """A PDF handed to Chromium's own viewer, on the person's click (USER D230 (2), D231 (3)).
 
-Offered only when MarVl's sandboxed renderer is missing. The page asks
+Offered only when Kykloma's sandboxed renderer is missing. The page asks
 `POST /api/pdf-external {ref}` (session, the same refs as the preview); the server keeps the
 PDF's bytes under a random ticket for a short time and answers its URL, which the page opens in
 a window of its own (`GET /pdf-external/<ticket>`: a navigation carries no session header).
-Chromium's viewer then parses the PDF inside Chromium's own sandbox, not MarVl's (D176's rule
-holds for MarVl's renderer); private comments and SyncTeX are not shown there.
+Chromium's viewer then parses the PDF inside Chromium's own sandbox, not Kykloma's (D176's rule
+holds for Kykloma's renderer); private comments and SyncTeX are not shown there.
 
 Bounds: at most 4 tickets, each for 5 minutes and at most 4 requests; the newest replace the
 oldest. The bytes are the cached, checked PDF (no path, no other file)."""

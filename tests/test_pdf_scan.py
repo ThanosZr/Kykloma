@@ -118,7 +118,7 @@ class Structure(unittest.TestCase):
     def test_cid_keyed_cff_starts_with_ros(self):
         cff = fx.cid_cff()
         self.assertEqual(cff[:4], b'\x01\x00\x04\x04')
-        name_end = 4 + 2 + 1 + 2 + len(b'MarVlCID')
+        name_end = 4 + 2 + 1 + 2 + len(b'KyklomaCID')
         count, size = struct.unpack('>HB', cff[name_end:name_end + 3])
         self.assertEqual(count, 1)
         top = cff[name_end + 3 + 2 * size:]

@@ -123,7 +123,7 @@ class Keys(unittest.TestCase):
         self.assertNotEqual(k, keys.compute('Org/Sandbox', 8, H1, content, 'Coord'))
         # A fixed vector: the key format must not change silently (old Forum posts must still check).
         self.assertEqual(keys.compute('Org/Sandbox', 7, H1, 'e' * 64, 'Coord'), keys.compute('Org/Sandbox', 7, H1, 'e' * 64, 'Coord'))
-        self.assertEqual(keys.compute('ThanosZr/marvl-solutions-sandbox', 1, '0' * 40, '0' * 64, 'Coord'), 'MVK1-%s' % KEY_VECTOR)
+        self.assertEqual(keys.compute('ThanosZr/kykloma-solutions-sandbox', 1, '0' * 40, '0' * 64, 'Coord'), 'MVK1-%s' % KEY_VECTOR)
 
     def test_parse_line(self):
         k = keys.compute('Org/Sandbox', 7, H1, keys.content_hash(self.FILES), 'Coord')
@@ -155,7 +155,7 @@ class Keys(unittest.TestCase):
 # The key of a fixed input, computed once with kykloma.workflow.key.compute (its first 8 characters
 # also worked out by hand from the SHA-256 65406877fc… in Crockford base32) and kept so a change of
 # the algorithm cannot pass unnoticed: Forum posts keep their keys.
-KEY_VECTOR = 'CN06-GXZW-JT3W-H0SE'
+KEY_VECTOR = '6096-W6ZV-D695-D3J4'  # D330: computed before the rename, so the key's text did not change
 
 
 class Package(unittest.TestCase):
@@ -173,9 +173,9 @@ class Package(unittest.TestCase):
     def test_layout(self):
         p = self.build()
         self.assertEqual([f['path'] for f in p['files']], ['3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi.pdf', '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi/figures/plot 1.png',
-                                                           '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi/main.md', '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi/marvl.json'])
+                                                           '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi/main.md', '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi/kykloma.json'])
         manifest = json.loads(p['files'][-1]['data'])
-        self.assertEqual((manifest['schema'], manifest['license'], manifest['ai_unchecked']), ('marvl-solution-v1', 'CC-BY-SA-4.0', False))
+        self.assertEqual((manifest['schema'], manifest['license'], manifest['ai_unchecked']), ('kykloma-solution-v1', 'CC-BY-SA-4.0', False))
         self.assertNotIn('doc', json.dumps(manifest).replace('docs', ''))  # no private document id
         self.assertEqual(p['files'][0]['blob'], keys.git_blob_sha(self.PDF))
         pv = package.preview(p)
@@ -228,27 +228,27 @@ class ForumPost(unittest.TestCase):
                 'title': 'Λύση', 'course': 'Σήματα', 'year': '2025', 'period': 'ΚΑΝ', 'problem': None, 'license': 'CC-BY-SA-4.0',
                 'pdf_path': '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi.pdf', 'source_path': '3ο_Εξάμηνο/Σήματα/2025/ΚΑΝ/lysi'}
         p = forum.post(info)
-        self.assertIn('MarVl MVK1-AAAA-BBBB-CCCC-DDDD · Org/Sandbox#3 @ aaaaaaa', p['text'])
+        self.assertIn('Kykloma MVK1-AAAA-BBBB-CCCC-DDDD · Org/Sandbox#3 @ aaaaaaa', p['text'])
         self.assertIn('/blob/%s/3%%CE%%BF_' % H2, p['pdf_url'])  # merged: the merge commit, path percent-encoded
         self.assertIn('@RevA, @RevB', p['text'])
-        self.assertIn('[code]MarVl MVK1-', p['bbcode'])
+        self.assertIn('[code]Kykloma MVK1-', p['bbcode'])
         self.assertEqual(keys.parse(p['text'])['repo'], 'Org/Sandbox')
 
 
 class Sandbox(unittest.TestCase):
     def test_kit(self):
         files = sandbox.kit('Org/Sandbox', 'Owner', ['Coord'], ['RevA', 'RevB'])
-        r = model.validate_roles(json.loads(files['.marvl/roles.json']))
+        r = model.validate_roles(json.loads(files['.kykloma/roles.json']))
         self.assertEqual(r['maintainers'], ['Owner'])
         owners = files['.github/CODEOWNERS']
         self.assertRegex(owners, r'(?m)^\*\s+@Coord$')
-        self.assertRegex(owners, r'(?m)^/\.marvl/\s+@Owner$')
-        rule = json.loads(files['rulesets/marvl-default-branch.json'])
+        self.assertRegex(owners, r'(?m)^/\.kykloma/\s+@Owner$')
+        rule = json.loads(files['rulesets/kykloma-default-branch.json'])
         params = rule['rules'][2]['parameters']
         self.assertEqual((params['required_approving_review_count'], params['require_code_owner_review'], params['dismiss_stale_reviews_on_push'],
                           params['require_last_push_approval']), (3, True, True, True))
         self.assertEqual(rule['conditions']['ref_name']['include'], ['~DEFAULT_BRANCH'])
-        self.assertEqual(json.loads(files['rulesets/marvl-submission-branches.json'])['conditions']['ref_name']['exclude'], ['refs/heads/submissions/**'])
+        self.assertEqual(json.loads(files['rulesets/kykloma-submission-branches.json'])['conditions']['ref_name']['exclude'], ['refs/heads/submissions/**'])
         with self.assertRaises(ValueError):
             sandbox.kit('Org/Sandbox', 'Owner', [], ['RevA', 'RevB'])
 
@@ -266,7 +266,7 @@ class Sandbox(unittest.TestCase):
             sandbox.kit('Org/Sandbox', 'Owner', ['Owner'], ['RevB'])
         # Two coordinators, one of them also a reviewer: the other approves as the coordinator, so it can be ready.
         files = sandbox.kit('Org/Sandbox', 'Owner', ['Coord', 'Other'], ['Coord', 'RevB'])
-        two = model.validate_roles(json.loads(files['.marvl/roles.json']))
+        two = model.validate_roles(json.loads(files['.kykloma/roles.json']))
         self.assertTrue(model.evaluate(pr(), approvals('Coord', 'Other', 'RevB'), two)['ready'])
 
 
@@ -312,8 +312,9 @@ class Auth(unittest.TestCase):
 class QR(unittest.TestCase):
     """The PR link's QR code (kykloma.workflow.qr). The fixed matrices were decoded back to their text
     with OpenCV's QRCodeDetector (and QRCodeDetectorAruco) when they were fixed: 180 codes, versions
-    1–10, every mask, all decoded exactly (local check, 28/11/2026; OpenCV is not needed here)."""
-    FIXED = {'https://github.com/ThanosZr/marvl-solutions-sandbox/pull/1': (33, '51f71184924a3fc91c4b23113be15f1a4d3d8f0ce3265308c9415a027d7548ca'),
+    1–10, every mask, all decoded exactly (local check, 28/11/2026; OpenCV is not needed here). The
+    first link changed with D330 and was decoded the same way (OpenCV 5.0.0, 05/12/2026)."""
+    FIXED = {'https://github.com/ThanosZr/kykloma-solutions-sandbox/pull/1': (33, '16e7a3e04862486af145ef0690a79bf13ec9b45eda02cd47a55fec36d1e02d8f'),
              'a': (21, 'e8ab680854e4019c4ac89bd0e19dfe1f7e967f3cafd048091b3e3ec474b6f431'),
              'https://github.com/Org/Sandbox/pull/123456789': (33, '310898d6e76ec2950ca29d498526fd03ee5c04b759c50928d40b2e3f94b64843')}
 
@@ -385,7 +386,7 @@ class Stores(unittest.TestCase):
     @unittest.skipUnless(sys.platform == 'win32', 'Windows Credential Manager')
     def test_windows_credential_manager(self):
         from kykloma.workflow.auth import WindowsStore
-        store = WindowsStore('MarVl/test-' + secrets.token_hex(6))
+        store = WindowsStore('Kykloma/test-' + secrets.token_hex(6))
         try:
             store.save('probe')
         except OSError as e:

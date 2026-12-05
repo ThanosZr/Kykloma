@@ -269,7 +269,7 @@ def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
     report = {'search_e2e': 'passed', 'source': 'synthetic seeded snapshot', 'network': 'controlled offline'}
-    with tempfile.TemporaryDirectory(prefix='marvl-search-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-search-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

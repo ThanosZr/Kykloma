@@ -1,10 +1,10 @@
 """The browser engine the e2e tools drive (USER D256, D257).
 
-Every browser is one of three engines, so MarVl is checked on those three rather than on
+Every browser is one of three engines, so Kykloma is checked on those three rather than on
 browsers one by one: Chromium (Chrome, Edge, Brave, Opera, Vivaldi), Firefox (Gecko) and
-WebKit (Safari, and the system web view of macOS and Linux that MarVl's own window uses).
+WebKit (Safari, and the system web view of macOS and Linux that Kykloma's own window uses).
 
-    MARVL_E2E_ENGINE=chromium|firefox|webkit python -m tools.<name>_e2e      (default chromium)
+    KYKLOMA_E2E_ENGINE=chromium|firefox|webkit python -m tools.<name>_e2e      (default chromium)
 
 Chromium's own instruments stay Chromium-only and are skipped elsewhere, never faked: the
 DevTools protocol (heap and DOM counters, its accessibility tree), long-task timing, the
@@ -17,9 +17,9 @@ ENGINES = ('chromium', 'firefox', 'webkit')
 
 
 def engine(env=None):
-    name = (os.environ if env is None else env).get('MARVL_E2E_ENGINE', 'chromium')
+    name = (os.environ if env is None else env).get('KYKLOMA_E2E_ENGINE', 'chromium')
     if name not in ENGINES:
-        raise ValueError('MARVL_E2E_ENGINE must be one of ' + ', '.join(ENGINES))
+        raise ValueError('KYKLOMA_E2E_ENGINE must be one of ' + ', '.join(ENGINES))
     return name
 
 

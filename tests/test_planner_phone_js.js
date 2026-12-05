@@ -69,5 +69,5 @@ ok(events.find((e) => e.includes('UID:plan-p2@')).includes('DTEND;VALUE=DATE:202
 ok(events.find((e) => e.includes('UID:task-t2@')).includes('SUMMARY:Εργασία · Λύσεις 2024 (Σήματα και Συστήματα)') && !unfolded.some((l) => /UID:task-t[134]@/.test(l)), 'tasks: open and dated only, a real date only');
 ok(!cal.includes('<script>') || unfolded.some((l) => l.startsWith('SUMMARY:Εξέταση · <script>alert(1)</script>')), 'text is data in a calendar file (no markup is run there)');
 const calEn = ics({ schedule: [{ id: 'n', course_id: 'c1', date: '2027-01-18', time: '' }], language: 'en', courses: { c1: 'Signals' }, now });
-ok(calEn.includes('X-WR-CALNAME:KyKloMA · My plan') && calEn.includes('SUMMARY:Exam · Signals') && calEn.includes('DTSTART;VALUE=DATE:20270118') && calEn.includes('DTEND;VALUE=DATE:20270119'), 'English; an unknown time is the whole day');
+ok(calEn.includes('X-WR-CALNAME:Kykloma · My plan') && calEn.includes('SUMMARY:Exam · Signals') && calEn.includes('DTSTART;VALUE=DATE:20270118') && calEn.includes('DTEND;VALUE=DATE:20270119'), 'English; an unknown time is the whole day');
 console.log(JSON.stringify({ planner_phone_js: 'passed', checks }));

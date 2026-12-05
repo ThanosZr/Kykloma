@@ -1,6 +1,6 @@
 """Image → LaTeX, an optional local model (USER D179 (b), D240; D243).
 
-Markdown Studio did this with pix2tex 0.1.4 on PyTorch (D238). MarVl uses Pix2Text-MFR
+Markdown Studio did this with pix2tex 0.1.4 on PyTorch (D238). Kykloma uses Pix2Text-MFR
 (``breezedeus/pix2text-mfr`` on Hugging Face: MIT; Microsoft's TrOCR architecture retrained on
 formula images), in its ONNX form (an encoder and a decoder), run by the runtime that the
 Navigator's models use (onnxruntime, tokenizers, numpy; kykloma.model_runtime installs it on a
@@ -14,7 +14,7 @@ Use: the page sends the pixels of a region the person chose, already resized to 
 (RGB bytes, 384 × 384 for TrOCR); the server normalises them, runs the encoder once and the decoder
 greedily, and answers the LaTeX for review. It is never claimed correct, never inserted by itself,
 and nothing leaves the computer. One recognition at a time; the model is unloaded after 10 idle
-minutes. ``MARVL_OCR_FAKE_MODEL=1`` adds a model ``test-fake`` (MOCK, no weights) for tests only.
+minutes. ``KYKLOMA_OCR_FAKE_MODEL=1`` adds a model ``test-fake`` (MOCK, no weights) for tests only.
 """
 import json
 import os
@@ -48,7 +48,7 @@ SIZE = 384
 
 
 def fake_enabled():
-    return os.environ.get('MARVL_OCR_FAKE_MODEL') == '1'
+    return os.environ.get('KYKLOMA_OCR_FAKE_MODEL') == '1'
 
 
 def models():
@@ -248,7 +248,7 @@ class OcrModels:
                 job['state'], job['error'] = 'failed', 'runtime:' + str(error)[:40]
             except (OSError, ValueError, KeyError, PermissionError) as error:
                 job['state'], job['error'] = 'failed', type(error).__name__
-        threading.Thread(target=run, name='marvl-ocr-install', daemon=True).start()
+        threading.Thread(target=run, name='kykloma-ocr-install', daemon=True).start()
         return self.job_state()
 
     def cancel_install(self):

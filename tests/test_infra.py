@@ -1,7 +1,7 @@
-"""Track G (USER D320–D322): KyKloMA's infrastructure, found or not, and its grade-statistics service.
+"""Track G (USER D320–D322): Kykloma's infrastructure, found or not, and its grade-statistics service.
 
-Real loopback: the infrastructure's own HTTP service (kykloma.infra) on a free port, KyKloMA's client
-(kykloma.core.infra) and KyKloMA's routes (kykloma.api.infra_http) against it; nothing leaves this computer.
+Real loopback: the infrastructure's own HTTP service (kykloma.infra) on a free port, Kykloma's client
+(kykloma.core.infra) and Kykloma's routes (kykloma.api.infra_http) against it; nothing leaves this computer.
 """
 import http.client
 import json
@@ -134,7 +134,7 @@ class Client(unittest.TestCase):
             client = infra.Infra(lambda: base, cache, env={})
             try:
                 st = client.status()
-                self.assertEqual((st['state'], st['name'], st['services']), ('found', 'KyKloMA', {'grades': {'path': '/grades/v1/', 'format': gradestats.FORMAT}}))
+                self.assertEqual((st['state'], st['name'], st['services']), ('found', 'Kykloma', {'grades': {'path': '/grades/v1/', 'format': gradestats.FORMAT}}))
                 r = client.grades('ntua-ece:course:3173')
                 self.assertEqual((r['state'], r['offline'], r['course']), ('found', False, '3173'))
                 regular = next(e for e in r['exams'] if e['period'] == 'regular')
@@ -203,7 +203,7 @@ class Routes(unittest.TestCase):
             threading.Thread(target=server.serve_forever, daemon=True).start()
             old = os.environ.pop(infra.ENV, None)
             try:
-                headers = {'X-Marvl-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
+                headers = {'X-Kykloma-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
                 def call(method, path, body=None, h=headers):
                     conn = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=10)
                     try:

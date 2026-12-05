@@ -23,14 +23,14 @@ def well_known(data):
     p = Path(data) / 'infra.json'
     if p.exists():
         meta = json.loads(p.read_text('utf-8'))
-    value = {'format': infra.FORMAT, 'name': str(meta.get('name') or 'KyKloMA')[:80], 'version': str(meta.get('version') or __version__)[:40],
+    value = {'format': infra.FORMAT, 'name': str(meta.get('name') or 'Kykloma')[:80], 'version': str(meta.get('version') or __version__)[:40],
              'services': {'grades': {'path': '/grades/v1/', 'format': gradestats.FORMAT}}}
     infra.parse_well_known(value)  # the service checks what it publishes as clients will
     return value
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = 'KyKloMA-infra'
+    server_version = 'Kykloma-infra'
     sys_version = ''
 
     def log_message(self, *args):  # no request log with people's addresses

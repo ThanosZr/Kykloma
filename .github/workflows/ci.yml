@@ -1,11 +1,11 @@
-name: MarVl foundation CI
+name: Kykloma foundation CI
 # USER D129 (28/11/2026): the repository is public, so GitHub-hosted runners cost nothing and
-# CI runs again on every push to a lab-marvl-* branch (D079's manual-only rule was for the
+# CI runs again on every push to a lab-kykloma-* branch (D079's manual-only rule was for the
 # private repository's allowance); a manual run (Actions > Run workflow) stays possible.
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
+    branches: ['lab-kykloma-*']  # USER D302, D310: the lab branches under the app's name
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -34,7 +34,7 @@ jobs:
       - name: Privacy gate (committed blobs)
         run: python tools/privacy_check.py --tracked
       - name: Syntax
-        run: python -m compileall -q kykloma marvl run.py tests tools
+        run: python -m compileall -q kykloma run.py tests tools
       - name: JavaScript syntax
         run: |
           node --check web/app.js
@@ -89,10 +89,10 @@ jobs:
       - name: Portable contract parity fixtures
         run: node tests/test_portable_js.js
       - name: Contribution relay unit tests (R58; no network, no Cloudflare account, no npm install)
-        working-directory: relay/marvl-submit
+        working-directory: relay/kykloma-submit
         run: node --test
       - name: Chat relay unit tests (D204; no network, no Cloudflare account, no npm install)
-        working-directory: relay/marvl-chat
+        working-directory: relay/kykloma-chat
         run: node --test
       - name: Unit and real loopback tests
         run: python -m unittest discover -s tests -v
@@ -111,7 +111,7 @@ jobs:
       # USER D257 / OPT-001: on a freshly provisioned runner the first read of the system
       # Chrome's ~350 MiB comes from the disk image at ~20 MiB/s (measured, run 45998951486), which
       # took this smoke to 19 s at e3f0856 and past the 20 s readiness limit at 08c167c. That cost
-      # belongs to the runner's storage, not to MarVl, so it is paid (and printed) here, before the
+      # belongs to the runner's storage, not to Kykloma, so it is paid (and printed) here, before the
       # smoke; the limit, the launcher and the first-start probe (OPT-001) are unchanged.
       - name: Read the system Chrome's files once (runner disk, OPT-001)
         if: runner.os == 'Linux'

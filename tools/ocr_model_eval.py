@@ -1,7 +1,7 @@
 """Developer-only (USER D240): measure image → LaTeX on GitHub's runners (the ocr-model workflow).
 
 With the pins read from Hugging Face (tools/ocr_model_pin.py; a developer override of MODELS),
-MarVl's own installer downloads and checks every file; MarVl's engine (kykloma/ocr_model.py) loads
+Kykloma's own installer downloads and checks every file; Kykloma's engine (kykloma/ocr_model.py) loads
 the model on the CPU (2 threads) and reads the synthetic formulas of fixtures/ocr_formulas.json,
 rendered by matplotlib's mathtext and cropped and resized as the page does (the region's box with a
 margin, bilinear to the model's input). Reported: download size, install, load, time per formula
@@ -82,7 +82,7 @@ def main(argv=None):
         table = {model: spec}
         committed = ocr_model.MODELS[model]
         out = {'revision': pin['revision'], 'license': pin.get('license'), 'complete': ocr_model.complete(spec),
-               # the pins recorded in MODELS are those of the Hub now (the files MarVl would install)
+               # the pins recorded in MODELS are those of the Hub now (the files Kykloma would install)
                'pins_match': committed['revision'] == pin['revision'] and all(tuple(pin['files'].get(k, ())) == tuple(v) for k, v in committed['files'].items()),
                'download_mb': round(store.download_bytes(spec) / 1e6, 1)}
         started = time.perf_counter()

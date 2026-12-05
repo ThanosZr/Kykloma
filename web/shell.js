@@ -1,9 +1,9 @@
 'use strict';
 // D3b–D3e (USER D318, D319): the approved D1 mockup's screens in «Νέα» (Settings → «Διάταξη»), light and dark,
-// with KyKloMA and an explanation on every symbol, over MarVl's own views and data. «Κλασική» is unchanged and stays
+// with Kykloma and an explanation on every symbol, over the same views and data. «Κλασική» is unchanged and stays
 // the default until the owner approves «Νέα» (D285 (2)). Every function there is stays reachable (D299): what the
 // drawing has no place for goes into a tab of the course page or the «⋯ Φίλτρα» of the sidebar.
-// G3 (track G, USER D320–D322): the course page's «Στατιστικά» from KyKloMA's infrastructure, «Δεν βρέθηκε υποδομή»
+// G3 (track G, USER D320–D322): the course page's «Στατιστικά» from Kykloma's infrastructure, «Δεν βρέθηκε υποδομή»
 // without one. web/shell.css draws all of it; its colours are literals turned into theme variables by tools/theme_build.py.
 
 const shellWords = {
@@ -19,10 +19,10 @@ const shellWords = {
     semN: '{n}th semester', year: 'Year', pdf: 'PDF', yours: 'your solution', yoursTitle: 'Your document: {t}',
     gridNote: 'Each cell is an exam session: its papers (📄) and your solutions (✎). Drop a file on a cell to file it there. Everyone’s solutions, with their three states (proposal, in review k/n, approved with the stamp), come with the solutions’ index (S5).',
     dates: 'Exam dates', none: 'Nothing yet.',
-    channelP: 'The course’s channel in KyKloMA’s chat: questions, threads per exam and the solutions’ discussion.',
-    forumP: 'The ΣΗΜΜΥ Forum’s thread of the course opens in KyKloMA’s Forum window; KyKloMA never reads or posts there.',
+    channelP: 'The course’s channel in Kykloma’s chat: questions, threads per exam and the solutions’ discussion.',
+    forumP: 'The ΣΗΜΜΥ Forum’s thread of the course opens in Kykloma’s Forum window; Kykloma never reads or posts there.',
     statsTitle: 'Grade statistics', statsLoading: 'Asking the infrastructure…', statsMain: 'The statistics open in the main window.',
-    noInfra: 'Infrastructure not found', noInfraP: 'Grade statistics come from KyKloMA’s infrastructure at the School (official aggregates, no person’s grade). Set its address in Settings → «Infrastructure».',
+    noInfra: 'Infrastructure not found', noInfraP: 'Grade statistics come from Kykloma’s infrastructure at the School (official aggregates, no person’s grade). Set its address in Settings → «Infrastructure».',
     toSettings: '⚙ Settings → Infrastructure', noData: 'No statistics for this course yet.', offlineAt: 'Offline: the figures read on {d}.',
     allPeriods: 'All', p_regular: 'Regular', p_resit: 'Resit', p_degree: 'Degree', month: ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     n: 'Took part', pass: 'Passed', mean: 'Mean', median: 'Median', sd: 'σ', est: '≈ estimated from ranges', few: 'few participants (<10): not shown',
@@ -45,10 +45,10 @@ const shellWords = {
     semN: '{n}ο εξάμηνο', year: 'Έτος', pdf: 'PDF', yours: 'η λύση σου', yoursTitle: 'Δικό σου έγγραφο: {t}',
     gridNote: 'Κάθε κελί είναι μια εξεταστική: τα θέματά της (📄) και οι λύσεις σου (✎). Ρίξε ένα αρχείο σε ένα κελί για να μπει εκεί. Οι λύσεις όλων, με τις τρεις καταστάσεις τους (πρόταση, υπό έλεγχο k/n, εγκεκριμένη με τη σφραγίδα), έρχονται με τον δείκτη των λύσεων (S5).',
     dates: 'Ημερομηνίες εξετάσεων', none: 'Τίποτα ακόμη.',
-    channelP: 'Το κανάλι του μαθήματος στο chat του KyKloMA: απορίες, νήματα ανά εξεταστική και η συζήτηση των λύσεων.',
-    forumP: 'Το νήμα του μαθήματος στο Forum της ΣΗΜΜΥ ανοίγει στο παράθυρο Forum του KyKloMA· το KyKloMA δεν διαβάζει ούτε δημοσιεύει εκεί.',
+    channelP: 'Το κανάλι του μαθήματος στο chat του Kykloma: απορίες, νήματα ανά εξεταστική και η συζήτηση των λύσεων.',
+    forumP: 'Το νήμα του μαθήματος στο Forum της ΣΗΜΜΥ ανοίγει στο παράθυρο Forum του Kykloma· το Kykloma δεν διαβάζει ούτε δημοσιεύει εκεί.',
     statsTitle: 'Στατιστικά βαθμολογιών', statsLoading: 'Ρωτάω την υποδομή…', statsMain: 'Τα στατιστικά ανοίγουν στο κύριο παράθυρο.',
-    noInfra: 'Δεν βρέθηκε υποδομή', noInfraP: 'Τα στατιστικά βαθμολογιών έρχονται από την υποδομή του KyKloMA στη Σχολή (επίσημα συγκεντρωτικά, κανενός ο βαθμός). Όρισε τη διεύθυνσή της στις Ρυθμίσεις → «Υποδομή».',
+    noInfra: 'Δεν βρέθηκε υποδομή', noInfraP: 'Τα στατιστικά βαθμολογιών έρχονται από την υποδομή του Kykloma στη Σχολή (επίσημα συγκεντρωτικά, κανενός ο βαθμός). Όρισε τη διεύθυνσή της στις Ρυθμίσεις → «Υποδομή».',
     toSettings: '⚙ Ρυθμίσεις → Υποδομή', noData: 'Δεν υπάρχουν ακόμη στατιστικά για αυτό το μάθημα.', offlineAt: 'Εκτός σύνδεσης: τα στοιχεία της {d}.',
     allPeriods: 'Όλες', p_regular: 'Κανονική', p_resit: 'Επαναληπτική', p_degree: 'Επί πτυχίω', month: ['', 'Ιαν', 'Φεβ', 'Μαρ', 'Απρ', 'Μάι', 'Ιούν', 'Ιούλ', 'Αύγ', 'Σεπ', 'Οκτ', 'Νοέ', 'Δεκ'],
     n: 'Συμμετείχαν', pass: 'Πέρασαν', mean: 'Μέσος όρος', median: 'Διάμεσος', sd: 'σ', est: '≈ εκτίμηση από διαστήματα', few: 'λίγοι συμμετέχοντες (<10): δεν εμφανίζεται',
@@ -72,8 +72,8 @@ const shellNum = (v, d = 2) => Number(v).toLocaleString(typeof lang === 'string'
 // Each symbol's name and one line on what it does, in Greek and English (keys: the element's id, or data-tip).
 const SHELL_TIPS = {
   home: [['Αρχική', 'Η αρχική σελίδα: τα πρόσφατα, τα αγαπημένα και από πού να ξεκινήσεις.'], ['Home', 'The home page: what is recent, your favourites and where to start.']],
-  help: [['Βοήθεια', 'Οδηγοί για κάθε μέρος του KyKloMA, και χωρίς σύνδεση.'], ['Help', 'Guides to every part of KyKloMA, offline too.']],
-  features: [['Τι κάνει το KyKloMA', 'Όλες οι λειτουργίες και τι δουλεύει σε αυτόν τον υπολογιστή.'], ['What KyKloMA does', 'Every feature and what works on this computer.']],
+  help: [['Βοήθεια', 'Οδηγοί για κάθε μέρος του Kykloma, και χωρίς σύνδεση.'], ['Help', 'Guides to every part of Kykloma, offline too.']],
+  features: [['Τι κάνει το Kykloma', 'Όλες οι λειτουργίες και τι δουλεύει σε αυτόν τον υπολογιστή.'], ['What Kykloma does', 'Every feature and what works on this computer.']],
   reload: [['Τοπική cache', 'Ξαναδιαβάζει τα θέματα και τα αρχεία που έχουν ήδη κατέβει.'], ['Local cache', 'Reads again the exams and files already downloaded.']],
   sync: [['Ανανέωση πηγών', 'Φέρνει τα νέα θέματα από τις δημόσιες πηγές· τίποτα δικό σου δεν στέλνεται.'], ['Refresh sources', 'Fetches new exams from the public sources; nothing of yours is sent.']],
   cancel: [['Ακύρωση', 'Σταματά την ανανέωση που τρέχει.'], ['Cancel', 'Stops the refresh that is running.']],
@@ -81,7 +81,7 @@ const SHELL_TIPS = {
   navigator: [['Navigator', 'Ρώτα με δικά σου λόγια και σε πηγαίνει εκεί που χρειάζεσαι (Ctrl+K).'], ['Navigator', 'Ask in your own words and it takes you where you need (Ctrl+K).']],
   forum: [['Forum', 'Το Forum της ΣΗΜΜΥ στο δικό του παράθυρο· οι λήψεις στα Εισερχόμενα.'], ['Forum', 'The ΣΗΜΜΥ Forum in its own window; downloads go to the Inbox.']],
   discord: [['Discord', 'Το Discord της ΣΗΜΜΥ και τα φωνητικά του κανάλια.'], ['Discord', 'The ΣΗΜΜΥ Discord and its voice channels.']],
-  chat: [['Chat', 'Κανάλια ανά μάθημα και μηνύματα, μέσα στο KyKloMA.'], ['Chat', 'Channels per course and messages, inside KyKloMA.']],
+  chat: [['Chat', 'Κανάλια ανά μάθημα και μηνύματα, μέσα στο Kykloma.'], ['Chat', 'Channels per course and messages, inside Kykloma.']],
   inbox: [['Εισερχόμενα', 'Ό,τι κατέβασες ή έριξες εδώ, για να το βάλεις σε ένα μάθημα.'], ['Inbox', 'What you downloaded or dropped here, to file it under a course.']],
   docs: [['Έγγραφα · Editor', 'Οι λύσεις και οι σημειώσεις σου σε Markdown ή LaTeX, με προεπισκόπηση.'], ['Documents · Editor', 'Your solutions and notes in Markdown or LaTeX, with a preview.']],
   organize: [['Οργάνωση', 'Μετονομασίες και μετακινήσεις αρχείων ανάμεσα σε μαθήματα και εξεταστικές.'], ['Organize', 'Rename and move files between courses and exam sessions.']],
@@ -90,11 +90,11 @@ const SHELL_TIPS = {
   'cm-large': [['Χάρτης μαθημάτων', 'Όλα τα μαθήματα ανά ροή και εξάμηνο, σε δική του προβολή.'], ['Course map', 'Every course by row and semester, in a view of its own.']],
   'settings-open': [['Ρυθμίσεις', 'Θέμα, διάταξη, μενού, Forum, υποδομή· ιδιωτικές, σε αυτή τη συσκευή.'], ['Settings', 'Theme, layout, menu, Forum, infrastructure; private, on this device.']],
   lang: [['Γλώσσα', 'Ελληνικά ή English, σε όλη την εφαρμογή.'], ['Language', 'Greek or English, in the whole application.']],
-  exit: [['Έξοδος', 'Κλείνει το KyKloMA· ό,τι αποθήκευσες μένει.'], ['Exit', 'Closes KyKloMA; what you saved stays.']],
+  exit: [['Έξοδος', 'Κλείνει το Kykloma· ό,τι αποθήκευσες μένει.'], ['Exit', 'Closes Kykloma; what you saved stays.']],
   static: [['Στατική αρχική', 'Η αρχική χωρίς κινούμενα στοιχεία.'], ['Static home', 'The home page without moving parts.']],
   split: [['Χώρισμα', 'Πόσο πλάτος παίρνει το αριστερό και το δεξί πάνελ.'], ['Panel split', 'How wide the left and right panels are.']],
   'k-search': [['Αναζήτηση ή εντολή', 'Μαθήματα, θέματα, έγγραφα και εντολές, από οπουδήποτε (Ctrl+K).'], ['Search or command', 'Courses, exams, documents and commands, from anywhere (Ctrl+K).']],
-  'k-nav': [['Navigator', 'Ο βοηθός του KyKloMA: βρίσκει και προτείνει, ποτέ δεν πράττει μόνος του.'], ['Navigator', 'KyKloMA’s helper: it finds and suggests, never acts by itself.']],
+  'k-nav': [['Navigator', 'Ο βοηθός του Kykloma: βρίσκει και προτείνει, ποτέ δεν πράττει μόνος του.'], ['Navigator', 'Kykloma’s helper: it finds and suggests, never acts by itself.']],
   'k-inbox': [['Εισερχόμενα', 'Τα αρχεία που περιμένουν να μπουν σε μάθημα.'], ['Inbox', 'The files waiting to be filed under a course.']],
   'k-me-who': [['Εσύ', 'Το ψευδώνυμό σου στο chat· κλικ για τα κανάλια και τα μηνύματα.'], ['You', 'Your chat pseudonym; click for the channels and messages.']],
   'k-me-theme': [['Θέμα', 'Γρήγορη αλλαγή: του συστήματος → φωτεινό → σκοτεινό.'], ['Theme', 'Quick switch: the system’s → light → dark.']],
@@ -299,7 +299,7 @@ async function shellThemeNext() {
 function shellInfraChanged() { shellMe(); }
 
 // ---------------------------------------------------------------- D3e: the header's search field and icons
-// The rail's home tile shows KyKloMA's own mark (the header's, copied without its ids) in «Νέα».
+// The rail's home tile shows Kykloma's own mark (the header's, copied without its ids) in «Νέα».
 function shellHomeMark() {
   const home = $('home'), mark = document.querySelector('header .brand-k .mk');
   if (!home || !mark || home.querySelector('.k-home-mark')) return;
@@ -386,7 +386,7 @@ function shellMoreMenu() {
   $('k-more').setAttribute('aria-label', SHELL_TIPS['k-more'][typeof lang === 'string' && lang === 'el' ? 0 : 1][0]);
 }
 let shellLast = null;
-// Called by settingsShellApply (D3) and on the first paint: the parts «Νέα» adds, its explanations in every MarVl
+// Called by settingsShellApply (D3) and on the first paint: the parts «Νέα» adds, its explanations in every Kykloma
 // window, and a redraw of the list and the open course pages when the layout changed.
 function shellApply() {
   if (typeof document === 'undefined' || !document.body) return;
@@ -799,7 +799,7 @@ function shellXlsx(c, r) {
 }
 
 // ---------------------------------------------------------------- D324 (USER 19:39, 19:40, 19:51): the Navigator takes you
-// to a course's statistics in KyKloMA (not to another application) and to its chat channel.
+// to a course's statistics in Kykloma (not to another application) and to its chat channel.
 function shellOpenCourse(id, tab) {
   if (SHELL_TABS.includes(tab)) shellCourseTab.set(id, tab);
   workspaceOpen('course', id);

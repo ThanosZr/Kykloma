@@ -1,19 +1,19 @@
-"""Build MarVl as an executable for this computer's operating system (T014-A, USER D179 (d), D195).
+"""Build Kykloma as an executable for this computer's operating system (T014-A, USER D179 (d), D195).
 
     python -m pip install --only-binary=:all: --require-hashes -r tools/requirements-build.txt
-    python tools/build_app.py              # build into dist/MarVl/
+    python tools/build_app.py              # build into dist/Kykloma/
     python tools/build_app.py --measure    # and measure its start-up (a browser and a display)
-    python tools/build_app.py --archive    # and write dist/MarVl-<version>-<os>-<arch>.zip or .tar.gz
-    python tools/build_app.py --isolated dist/MarVl-<version>-linux-x64.tar.gz   # Linux: run it with no Python
+    python tools/build_app.py --archive    # and write dist/Kykloma-<version>-<os>-<arch>.zip or .tar.gz
+    python tools/build_app.py --isolated dist/Kykloma-<version>-linux-x64.tar.gz   # Linux: run it with no Python
 
 Run it in the source folder, on each operating system for that system: PyInstaller does not
 cross-build. Windows builds for Windows x64, macOS for the Mac's own architecture, Linux for
 Linux x86_64 with the glibc of the build machine or newer. The result is one folder ("onedir":
-nothing is unpacked at each start): dist/MarVl/ holds MarVl.exe (Windows), MarVl (Linux) or
-MarVl.app (macOS), next to README.txt, LICENSE.txt (MarVl's MIT licence), THIRD_PARTY_NOTICES.txt, licenses/ and BUILD-INFO.json.
+nothing is unpacked at each start): dist/Kykloma/ holds Kykloma.exe (Windows), Kykloma (Linux) or
+Kykloma.app (macOS), next to README.txt, LICENSE.txt (Kykloma's MIT licence), THIRD_PARTY_NOTICES.txt, licenses/ and BUILD-INFO.json.
 
-In the package: MarVl's code (kykloma/), its interface files (web/), and the Python of the build
-machine with the standard-library modules MarVl uses. Not in it: the PDF renderer (no PDF WASM
+In the package: Kykloma's code (kykloma/), its interface files (web/), and the Python of the build
+machine with the standard-library modules Kykloma uses. Not in it: the PDF renderer (no PDF WASM
 and no PDF Python package before a licence check; the packaged PDF viewer says so, and nothing
 is installed into the package), tests, docs, fixtures, tools, and no data of anyone: the data
 root stays in the account's application-data folder, as for a source checkout. Every native
@@ -43,10 +43,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PYINSTALLER = '6.22.3'
-NAME = 'MarVl'
-BUNDLE_ID = 'io.github.thanoszr.marvl'
-READY = 'MarVl browser readiness confirmed'
-# Not needed by MarVl; some are GPL (readline, gdbm) or LGPL (crypt, nis) libraries on Linux.
+NAME = 'Kykloma'
+BUNDLE_ID = 'io.github.thanoszr.kykloma'
+READY = 'Kykloma browser readiness confirmed'
+# Not needed by Kykloma; some are GPL (readline, gdbm) or LGPL (crypt, nis) libraries on Linux.
 # The PDF packages stay out even when the build machine has them (T014-A: no PDF renderer).
 EXCLUDES = ('tkinter', '_tkinter', 'turtle', 'turtledemo', 'idlelib', 'readline', 'curses', '_curses', '_curses_panel',
             'dbm', '_dbm', '_gdbm', 'crypt', '_crypt', 'nis', '_nis', 'spwd', 'ossaudiodev', 'unittest', 'test',
@@ -73,7 +73,7 @@ COMPONENTS = {
 }
 PATTERNS = (  # matched against the lower-case file name; first match wins
     ('refused', r'^lib(readline|history|gdbm(_compat)?)[.-]'),
-    ('pyinstaller', r'^marvl(\.exe)?$'),
+    ('pyinstaller', r'^kykloma(\.exe)?$'),
     ('cpython', r'^(python3\d*\.dll|libpython3\.\d+.*|python3?|.*\.pyd|[a-z0-9_]+\.cpython-3\d+[a-z]*-.*\.so|[a-z0-9_]+\.abi3\.so)$'),
     ('openssl', r'^lib(crypto|ssl)([-.].*)?\.(so(\.\d+)*|dll|dylib)$'),
     ('sqlite', r'^(lib)?sqlite3.*\.(so(\.\d+)*|dll|dylib)$'),
@@ -128,7 +128,7 @@ def system(platform_name=None):
         return 'macos'
     if platform_name.startswith('linux'):
         return 'linux'
-    raise BuildError('MarVl is built on Windows, macOS or Linux only (this is %s)' % platform_name)
+    raise BuildError('Kykloma is built on Windows, macOS or Linux only (this is %s)' % platform_name)
 
 
 def arch(machine=None):
@@ -149,7 +149,7 @@ def preflight(get_version=importlib.metadata.version):
         raise BuildError('Python 3.11 or newer is needed (pyproject.toml)')
     for part in ('run.py', 'kykloma', 'web'):
         if not (ROOT / part).exists():
-            raise BuildError('run this from a MarVl source folder (%s is missing)' % part)
+            raise BuildError('run this from a Kykloma source folder (%s is missing)' % part)
     try:
         found = get_version('pyinstaller')
     except importlib.metadata.PackageNotFoundError:
@@ -160,7 +160,7 @@ def preflight(get_version=importlib.metadata.version):
                          % (PYINSTALLER, found or 'none'))
 
 
-# Scripts that MarVl runs with its own Python, never imports; a package has no Python to run
+# Scripts that Kykloma runs with its own Python, never imports; a package has no Python to run
 # them with (kykloma.packaged), and the Linux worker would bring libseccomp (LGPL-2.1) along.
 WORKERS = ('kykloma.api.pdf_worker', 'kykloma.api.pdf_wasm_worker')
 
@@ -193,7 +193,7 @@ def run_pyinstaller(work, os_name):
 
 
 def assemble(work, dist, os_name):
-    """dist/MarVl/ with the onedir folder (Windows, Linux) or MarVl.app (macOS) in it."""
+    """dist/Kykloma/ with the onedir folder (Windows, Linux) or Kykloma.app (macOS) in it."""
     target = dist / NAME
     if target.exists():
         shutil.rmtree(target)
@@ -301,7 +301,7 @@ def ported_notice():
     doc = ast.get_docstring(ast.parse((ROOT / 'kykloma' / 'documents' / 'latex.py').read_text(encoding='utf-8')))
     start = doc.index('MIT License.')
     end = doc.index('THE SOFTWARE.', start) + len('THE SOFTWARE.')
-    return ('kykloma/documents/latex.py of MarVl contains a ported, changed subset of compile.py of\n'
+    return ('kykloma/documents/latex.py of Kykloma contains a ported, changed subset of compile.py of\n'
             'ThanosZr/ntua-ece-thesis-template at commit 1d9012af5b38a74912de7bbb457df0c6ead85eb9.\n'
             'Original notice of that repository:\n\n' + ' '.join(doc[start:end].split()) + '\n')
 
@@ -369,8 +369,8 @@ def missing_texts(components, texts):
 
 
 def notices(components, runtime, texts, missing):
-    lines = ['MarVl %s - notices for the software in this package' % version(), '=' * 60, '',
-             'MarVl itself: the MIT licence (LICENSE.txt in this folder; USER D215). This build is',
+    lines = ['Kykloma %s - notices for the software in this package' % version(), '=' * 60, '',
+             'Kykloma itself: the MIT licence (LICENSE.txt in this folder; USER D215). This build is',
              'for testing and is not a release (unsigned).', '',
              'Native files in this package, by component, with their licences:', '']
     for key, names in components.items():
@@ -390,7 +390,7 @@ def notices(components, runtime, texts, missing):
         lines += ['', 'No licence text was found on the build machine for: ' + ', '.join(COMPONENTS[k][0] for k in missing) + '.',
                   'Their licence is named above; the texts must be added before any release.']
     lines += ['', 'Not in this package: the PDF renderer (pdfium.wasm, wasmtime, pypdfium2), KaTeX and the',
-              'NTUA ECE thesis template. MarVl fetches KaTeX and the template only when you press their',
+              'NTUA ECE thesis template. Kykloma fetches KaTeX and the template only when you press their',
               '"Install" button, into your own data folder.', '']
     return '\n'.join(lines)
 
@@ -451,10 +451,10 @@ def start_once(command, scratch, packaged):
     (scratch / 'root').mkdir()
     report = scratch / 'report.txt'
     report.write_text('', encoding='utf-8')
-    env = dict(os.environ, MARVL_SMOKE_DATA_ROOT=str(scratch / 'root'), MARVL_STARTUP_PROFILE='1')
+    env = dict(os.environ, KYKLOMA_SMOKE_DATA_ROOT=str(scratch / 'root'), KYKLOMA_STARTUP_PROFILE='1')
     env.pop('PYTHONPATH', None)
     if packaged:
-        env['MARVL_REPORT_FILE'] = str(report)
+        env['KYKLOMA_REPORT_FILE'] = str(report)
         stdout = subprocess.DEVNULL
     else:
         stdout = report.open('w', encoding='utf-8')
@@ -481,7 +481,7 @@ def start_once(command, scratch, packaged):
         elif line.strip():
             lines.append(line[:200])
     if ready is None or code != 0:
-        # MarVl's own lines only (a fresh, empty data root): the launcher's message and the
+        # Kykloma's own lines only (a fresh, empty data root): the launcher's message and the
         # redacted failure category of its startup profile.
         return {'ok': False, 'exit': code, 'ready_seen': ready is not None, 'failure': profile.get('failure'),
                 'bootstrap': profile.get('bootstrap'), 'lines': lines[-5:], 'phases_ms': phases}
@@ -514,7 +514,7 @@ def measure_start(exe, samples, scratch):
 def package_check(exe, scratch):
     scratch.mkdir(parents=True, exist_ok=True)
     report = scratch / 'package-check.json'
-    env = dict(os.environ, MARVL_REPORT_FILE=str(report))
+    env = dict(os.environ, KYKLOMA_REPORT_FILE=str(report))
     start = time.perf_counter()
     code = subprocess.run([str(exe), '--package-check'], cwd=str(scratch), env=env, stdin=subprocess.DEVNULL,
                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120).returncode
@@ -576,9 +576,9 @@ def isolation_script(app_dir, hide_dirs, hide_files, home, check_report, smoke_r
               'echo "a Python still runs: $p" >&2; exit 3; fi; done',
               'cd %s' % q(str(app_dir))]
     base = 'env -i HOME=%s PATH=/usr/bin:/bin DISPLAY="${DISPLAY:-}" XAUTHORITY="${XAUTHORITY:-}"' % q(str(home))
-    lines.append('%s MARVL_REPORT_FILE=%s ./%s --package-check' % (base, q(str(check_report)), NAME))
+    lines.append('%s KYKLOMA_REPORT_FILE=%s ./%s --package-check' % (base, q(str(check_report)), NAME))
     if smoke_report is not None:
-        lines.append('%s MARVL_REPORT_FILE=%s MARVL_SMOKE_DATA_ROOT=%s MARVL_BROWSER=%s ./%s --smoke-browser'
+        lines.append('%s KYKLOMA_REPORT_FILE=%s KYKLOMA_SMOKE_DATA_ROOT=%s KYKLOMA_BROWSER=%s ./%s --smoke-browser'
                      % (base, q(str(smoke_report)), q(str(smoke_root)), q(str(browser)), NAME))
     return '\n'.join(lines) + '\n'
 
@@ -592,7 +592,7 @@ def isolated_check(archive_path, smoke=True):
     browser = shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
     if smoke and not browser:
         raise BuildError('no Chromium browser for the isolated start')
-    with tempfile.TemporaryDirectory(prefix='marvl-isolated-') as scratch:
+    with tempfile.TemporaryDirectory(prefix='kykloma-isolated-') as scratch:
         scratch = Path(scratch)
         with tarfile.open(archive_path) as tar:
             tar.extractall(scratch / 'x', filter='data')
@@ -646,8 +646,8 @@ def build(dist, measure=False, do_archive=False, samples=5):
     components = audit(target)
     exe = executable(target, os_name)
     # Resolved scratch paths: on macOS the temporary folder is under /var, a symbolic link, and
-    # MarVl refuses a data root with a linked parent (kykloma.sync.PublicCache, by design; D197).
-    with tempfile.TemporaryDirectory(prefix='marvl-package-check-') as scratch:
+    # Kykloma refuses a data root with a linked parent (kykloma.sync.PublicCache, by design; D197).
+    with tempfile.TemporaryDirectory(prefix='kykloma-package-check-') as scratch:
         check = package_check(exe, Path(scratch).resolve())  # offline, no window: always
     if not (check.get('ok') and check.get('packaged') and check.get('exit') == 0):
         raise BuildError('the package check failed: ' + json.dumps(check, sort_keys=True))
@@ -655,13 +655,13 @@ def build(dist, measure=False, do_archive=False, samples=5):
     texts = licence_texts(binaries, os_name, target / 'licenses')
     missing = missing_texts(sorted(set(components) | set(runtime)), texts)
     if missing:
-        print('MarVl build: no licence text on this machine for: %s (named in THIRD_PARTY_NOTICES.txt; '
+        print('Kykloma build: no licence text on this machine for: %s (named in THIRD_PARTY_NOTICES.txt; '
               'needed before any release)' % ', '.join(missing), file=sys.stderr)
     (target / 'THIRD_PARTY_NOTICES.txt').write_text(notices(components, runtime, texts, missing), encoding='utf-8', newline='\n')
     commit, dirty = git_state()
     (target / 'README.txt').write_text(readme(os_name, commit), encoding='utf-8', newline='\n')
     (target / 'LICENSE.txt').write_text((ROOT / 'LICENSE').read_text(encoding='utf-8'), encoding='utf-8', newline='\n')  # USER D215: MIT
-    info = {'marvl': version(), 'commit': commit, 'dirty': dirty, 'os': os_name, 'arch': arch(),
+    info = {'kykloma': version(), 'commit': commit, 'dirty': dirty, 'os': os_name, 'arch': arch(),
             'python': platform.python_version(), 'pyinstaller': PYINSTALLER, 'built_for': built_for(os_name),
             'built_at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'build_s': build_s,
             'app': size(target), 'components': components, 'runtime_libraries': runtime, 'licence_texts': sorted(texts),
@@ -670,13 +670,13 @@ def build(dist, measure=False, do_archive=False, samples=5):
     if os_name == 'macos':
         info['codesign'] = codesign(target)
     if measure:
-        with tempfile.TemporaryDirectory(prefix='marvl-package-start-') as scratch:
+        with tempfile.TemporaryDirectory(prefix='kykloma-package-start-') as scratch:
             info['startup'] = measure_start(exe, samples, Path(scratch).resolve())
         failed = [x for x in info['startup']['package_samples'] if not x['ok']]
         if failed:
             info['failure'] = 'start-up'
             (dist / 'build-report.json').write_text(json.dumps(info, indent=1, sort_keys=True) + '\n', encoding='utf-8')
-            raise BuildError('the packaged MarVl did not start every time (%d of %d failed); first failure: %s; source: %s'
+            raise BuildError('the packaged Kykloma did not start every time (%d of %d failed); first failure: %s; source: %s'
                              % (len(failed), samples, json.dumps(failed[0], sort_keys=True), json.dumps(info['startup']['source'])))
     (target / 'BUILD-INFO.json').write_text(json.dumps(info, indent=1, sort_keys=True) + '\n', encoding='utf-8')
     info['app'] = size(target)  # with the files written above
@@ -702,7 +702,7 @@ def main(argv=None):
         try:
             out = isolated_check(Path(args.isolated).resolve())
         except BuildError as error:
-            print('MarVl build: %s' % error, file=sys.stderr)
+            print('Kykloma build: %s' % error, file=sys.stderr)
             return 1
         report = Path(args.dist).resolve() / 'isolated-report.json'
         report.write_text(json.dumps(out, indent=1, sort_keys=True) + '\n', encoding='utf-8')
@@ -711,9 +711,9 @@ def main(argv=None):
     try:
         info = build(Path(args.dist).resolve(), args.measure, args.archive, args.samples)
     except BuildError as error:
-        print('MarVl build: %s' % error, file=sys.stderr)
+        print('Kykloma build: %s' % error, file=sys.stderr)
         return 1
-    short = {k: info[k] for k in ('marvl', 'os', 'arch', 'app', 'components', 'runtime_libraries', 'licence_texts_missing')}
+    short = {k: info[k] for k in ('kykloma', 'os', 'arch', 'app', 'components', 'runtime_libraries', 'licence_texts_missing')}
     short['package_check'] = {k: info['package_check'][k] for k in ('ok', 'tls', 'pdf_renderer_missing', 'sqlite')}
     for key in ('archive', 'codesign'):
         if key in info:

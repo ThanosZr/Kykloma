@@ -255,7 +255,7 @@ class Api(unittest.TestCase):
             def request(path,payload,authorized=True):
                 conn=HTTPConnection('127.0.0.1',server.server_port,timeout=3)
                 headers={'Content-Type':'application/json','Origin':server.origin}
-                if authorized: headers['X-Marvl-Session']=server.secret
+                if authorized: headers['X-Kykloma-Session']=server.secret
                 try:
                     conn.request('POST',path,json.dumps(payload),headers)
                     r=conn.getresponse(); return r.status,json.loads(r.read())

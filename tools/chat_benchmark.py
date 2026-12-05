@@ -40,7 +40,7 @@ def seed(root, n):
 def measure(n, repeats=5):
     out = {'events': n}
     folds, states, pages = [], [], []
-    with tempfile.TemporaryDirectory(prefix='marvl-chat-bench-') as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-chat-bench-') as root:
         seed(root, n)
         for _ in range(repeats):
             api = ChatAPI(root)

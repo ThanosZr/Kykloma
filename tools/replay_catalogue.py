@@ -27,7 +27,7 @@ def require(condition, label):
 
 
 def read(url):
-    with urlopen(Request(url, headers={'User-Agent': 'MarVl-source-replay'}), timeout=30) as response:
+    with urlopen(Request(url, headers={'User-Agent': 'Kykloma-source-replay'}), timeout=30) as response:
         data = response.read(2_000_001)
     require(len(data) <= 2_000_000, 'source byte limit')
     return data

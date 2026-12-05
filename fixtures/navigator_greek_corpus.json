@@ -1,6 +1,6 @@
 {
-  "schema": "marvl.navigator-corpus.v1",
-  "note": "USER D216: Greek (with and without accents), greeklish, typos and everyday wording for the local Navigator, each with the outcomes that answer it. Written in the chat of D216 before the Navigator changed, and measured before and after on the same items (tools/navigator_corpus.js; MARVL_OPTIMIZATION.md OPT-050). An outcome is tokens joined by '&': intent:<id> (the answer's intent), course:<title> (one of the best courses), guide:<id> (a step-by-step guide), feature:<id> (a feature of web/features.js), view:<kind> (what a plain, non-change button of the answer opens). One of the alternatives in 'ok' must match. The context is the real catalogue (fixtures/catalogue_courses.json) with a few synthetic exams; nothing here is personal data.",
+  "schema": "kykloma.navigator-corpus.v1",
+  "note": "USER D216: Greek (with and without accents), greeklish, typos and everyday wording for the local Navigator, each with the outcomes that answer it. Written in the chat of D216 before the Navigator changed, and measured before and after on the same items (tools/navigator_corpus.js; KYKLOMA_OPTIMIZATION.md OPT-050). An outcome is tokens joined by '&': intent:<id> (the answer's intent), course:<title> (one of the best courses), guide:<id> (a step-by-step guide), feature:<id> (a feature of web/features.js), view:<kind> (what a plain, non-change button of the answer opens). One of the alternatives in 'ok' must match. The context is the real catalogue (fixtures/catalogue_courses.json) with a few synthetic exams; nothing here is personal data.",
   "items": [
     {"g": "view", "q": "άνοιξε τα εισερχόμενα", "ok": ["view:inbox"]},
     {"g": "view", "q": "πού είναι τα εισερχόμενα;", "ok": ["view:inbox", "intent:inbox_list"]},
@@ -16,7 +16,7 @@
     {"g": "view", "q": "οργάνωση αρχείων", "ok": ["view:organize", "feature:organize"]},
     {"g": "view", "q": "πήγαινε στην αρχική", "ok": ["view:home"]},
     {"g": "view", "q": "άνοιξε τον planner", "ok": ["view:planner"]},
-    {"g": "view", "q": "τι κάνει το MarVl;", "ok": ["intent:features", "view:features", "intent:hello"]},
+    {"g": "view", "q": "τι κάνει το Kykloma;", "ok": ["intent:features", "view:features", "intent:hello"]},
     {"g": "view", "q": "τι μπορώ να κάνω εδώ;", "ok": ["intent:features", "view:features", "intent:hello"]},
     {"g": "view", "q": "ποιες δυνατότητες έχει η εφαρμογή;", "ok": ["intent:features", "view:features", "intent:hello"]},
     {"g": "view", "q": "δείξε μου όλα τα features", "ok": ["intent:features", "view:features", "intent:hello"]},
@@ -25,7 +25,7 @@
     {"g": "howto", "q": "πώς ανεβάζω pdf;", "ok": ["feature:import", "guide:import"]},
     {"g": "howto", "q": "πώς ανεβάζω ένα αρχείο;", "ok": ["feature:import", "guide:import"]},
     {"g": "howto", "q": "μπορώ να ανοίξω αρχεία word;", "ok": ["feature:formats"]},
-    {"g": "howto", "q": "τι αρχεία διαβάζει το MarVl;", "ok": ["feature:formats"]},
+    {"g": "howto", "q": "τι αρχεία διαβάζει το Kykloma;", "ok": ["feature:formats"]},
     {"g": "howto", "q": "ανοίγει docx;", "ok": ["feature:formats"]},
     {"g": "howto", "q": "διαβάζει εικόνες;", "ok": ["feature:formats"]},
     {"g": "howto", "q": "πώς βλέπω ένα pdf;", "ok": ["feature:pdf", "guide:pdf"]},
@@ -122,7 +122,7 @@
     {"g": "greeklish", "q": "pos anevazo pdf", "ok": ["feature:import", "guide:import"]},
     {"g": "greeklish", "q": "thelo na grapso ti lysi mou se latex", "ok": ["intent:doc_new", "feature:editor"]},
     {"g": "greeklish", "q": "pou einai to programma eksetaseon", "ok": ["intent:upcoming_exams", "view:planner"]},
-    {"g": "greeklish", "q": "ti kanei to marvl", "ok": ["intent:features", "view:features", "intent:hello"]},
+    {"g": "greeklish", "q": "ti kanei to kykloma", "ok": ["intent:features", "view:features", "intent:hello"]},
     {"g": "greeklish", "q": "palia themata simata kai systimata", "ok": ["intent:exams&course:Σήματα και Συστήματα"]},
     {"g": "greeklish", "q": "vale ti grammiki algebra sta agapimena", "ok": ["intent:favorite_add&course:Γραμμική Άλγεβρα"]},
     {"g": "greeklish", "q": "anoixe to chat", "ok": ["view:chat"]},
@@ -158,7 +158,7 @@
     {"g": "everyday", "q": "πού γράφω τη λύση μου;", "ok": ["feature:editor", "view:docs", "intent:docs_mine", "intent:doc_new"]},
     {"g": "everyday", "q": "θέλω να φτιάξω pdf από τις σημειώσεις μου σε markdown", "ok": ["feature:print", "feature:md2tex", "guide:print"]},
     {"g": "everyday", "q": "μπορώ να βάλω φωτογραφία μιας εξίσωσης;", "ok": ["guide:equation", "feature:equation"]},
-    {"g": "everyday", "q": "θέλω να δω τι κάνει το MarVl με τα αρχεία", "ok": ["feature:formats", "feature:import", "view:features", "intent:features"]},
+    {"g": "everyday", "q": "θέλω να δω τι κάνει το Kykloma με τα αρχεία", "ok": ["feature:formats", "feature:import", "view:features", "intent:features"]},
     {"g": "everyday", "q": "πώς ενημερώνω τα μαθήματα;", "ok": ["feature:catalogue", "guide:catalogue"]},
     {"g": "everyday", "q": "ανανέωση δημόσιων πηγών", "ok": ["feature:catalogue", "guide:catalogue"]},
     {"g": "everyday", "q": "θέλω να γράψω στο forum για τα σήματα και συστήματα", "ok": ["intent:forum"]},
@@ -181,9 +181,9 @@
     {"g": "everyday", "q": "θέλω να βρω παλιά θέματα για τα σήματα και συστήματα", "ok": ["intent:exams&course:Σήματα και Συστήματα"]},
     {"g": "everyday", "q": "μπορώ να δουλέψω χωρίς internet;", "ok": ["intent:features", "intent:hello", "view:features", "feature:catalogue"]},
     {"g": "everyday", "q": "πού αποθηκεύονται τα αρχεία μου;", "ok": ["feature:import", "feature:attach", "feature:folders", "view:inbox"]},
-    {"g": "english", "q": "what does MarVl do?", "ok": ["intent:features", "view:features", "intent:hello"]},
+    {"g": "english", "q": "what does Kykloma do?", "ok": ["intent:features", "view:features", "intent:hello"]},
     {"g": "english", "q": "how do I convert markdown to latex?", "ok": ["feature:md2tex", "guide:md2tex"]},
-    {"g": "english", "q": "which files can MarVl read?", "ok": ["feature:formats"]},
+    {"g": "english", "q": "which files can Kykloma read?", "ok": ["feature:formats"]},
     {"g": "english", "q": "past exams of signals and systems", "ok": ["intent:exams&course:Σήματα και Συστήματα"]}
   ]
 }

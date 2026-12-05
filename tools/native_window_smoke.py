@@ -25,7 +25,7 @@ def titles():
             if attempt == 4:
                 raise
             time.sleep(.05)
-    return {line.strip().split()[0] for line in raw.splitlines() if '"MarVl' in line and line.strip().startswith('0x')}
+    return {line.strip().split()[0] for line in raw.splitlines() if '"Kykloma' in line and line.strip().startswith('0x')}
 
 
 def wait(predicate, timeout=20):
@@ -92,7 +92,7 @@ def active_pdf_lifecycle(server, main_ids, refs):
 
 def main():
     exe=find_browser();assert exe,'Chromium executable absent'
-    with tempfile.TemporaryDirectory(prefix='marvl-native-e2e-') as root, tempfile.TemporaryDirectory(prefix='marvl-main-profile-') as profile:
+    with tempfile.TemporaryDirectory(prefix='kykloma-native-e2e-') as root, tempfile.TemporaryDirectory(prefix='kykloma-main-profile-') as profile:
         root=Path(root).resolve();refs=seed(root)
         with running_server(root) as server:
             server.native_windows.launch=lambda ticket,geometry:NativeApp(exe,server.origin,ticket,geometry)

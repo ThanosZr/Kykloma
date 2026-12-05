@@ -18,12 +18,12 @@ implementation:
   contributor offers. Nothing is sent from these settings; the submit action is T006-D/T009.
 - ``forum`` (R11/R43/R54, USER choice of iteration 10: links per course, no reading): the
   Forum address, an optional search address with ``{q}`` and course -> discussion links, all
-  on the Forum's host. MarVl never reads, indexes or posts to the Forum; a click opens the
+  on the Forum's host. Kykloma never reads, indexes or posts to the Forum; a click opens the
   link in the system browser, where the user's own Forum sign-in is.
   ``window`` and ``keep_signin`` (R56, USER choice of iteration 11): links may instead open in
-  the MarVl Forum window, an isolated Chromium app window with its own profile whose downloads
+  the Kykloma Forum window, an isolated Chromium app window with its own profile whose downloads
   go to the private Inbox; that profile is temporary unless the user keeps the sign-in.
-  Since USER D247/D249 the MarVl Forum window is the default (``window`` = ``app``); a value
+  Since USER D247/D249 the Kykloma Forum window is the default (``window`` = ``app``); a value
   saved before (it has no ``workspace`` section) that still says ``browser`` reads as ``app``
   once, and the person's later choice is kept.
 - ``workspace`` (USER D247/D249): how open views are grouped in every tab bar and under each
@@ -32,9 +32,9 @@ implementation:
   course is in use; and (USER D250) the font of the whole interface: the system's own UI font
   (Segoe UI on Windows; the default), Calibri as before, or the wide, legible Verdana; and the
   order of the left menu's buttons, as the person drags them; and (D2) the theme: the system's
-  light or dark (the default), or light or dark chosen, in every MarVl window; and (D3) the shell:
-  MarVl's own layout («Κλασική», the default) or the new KyKloMA shell («Νέα») over the same views.
-- ``infra`` (track G, USER D322): the address of KyKloMA's infrastructure on the School's machine, empty
+  light or dark (the default), or light or dark chosen, in every Kykloma window; and (D3) the shell:
+  the classic layout («Κλασική», the default) or the new shell («Νέα») over the same views.
+- ``infra`` (track G, USER D322): the address of Kykloma's infrastructure on the School's machine, empty
   by default («Δεν βρέθηκε υποδομή»); https, or http to this computer only (a local test infrastructure).
 """
 import copy
@@ -54,9 +54,9 @@ FORUM_WINDOWS = ('browser', 'app')
 GROUPINGS = ('course', 'kind', 'manual')  # USER D247/D249
 FONTS = ('system', 'classic', 'legible')  # USER D250: the system's UI font, Calibri as before, Verdana
 THEMES = ('system', 'light', 'dark')  # D2 (USER D285 (2), D308): the system's light or dark, or one chosen; web/theme.css
-SHELLS = ('classic', 'new')  # D3 (USER D274, D285 (2), D308): MarVl's own layout, or the new KyKloMA shell of D1 (web/shell.css)
+SHELLS = ('classic', 'new')  # D3 (USER D274, D285 (2), D308): the classic layout, or the new shell of D1 (web/shell.css)
 # USER D250: the buttons of the left menu (web/index.html), in the order the person put them;
-# empty = MarVl's own order. Buttons not listed follow in MarVl's order.
+# empty = Kykloma's own order. Buttons not listed follow in Kykloma's order.
 MENU_IDS = ('home', 'help', 'features', 'reload', 'sync', 'cancel', 'planner', 'navigator', 'forum', 'discord', 'chat', 'inbox', 'docs', 'organize', 'github')
 MAX_FAVORITES = 1000
 MAX_FORUM_LINKS = 500
@@ -74,7 +74,7 @@ DEFAULTS = {
     'contribution': {'route': 'maintainer', 'relay_url': '', 'license': 'CC-BY-SA-4.0'},
     # The ΣΗΜΜΥ Forum (USER, 28/11/2026). Its robots.txt disallows automated fetching, so only
     # links: no search address is guessed (the user may add one), nothing is read or indexed.
-    # R56: 'browser' = the system browser (the iteration 10 behaviour); 'app' = the MarVl Forum
+    # R56: 'browser' = the system browser (the iteration 10 behaviour); 'app' = the Kykloma Forum
     # window, the default since USER D247/D249. keep_signin false = a temporary Forum profile,
     # removed when the window closes.
     'forum': {'url': 'https://shmmy.ntua.gr/forum/', 'search': '', 'courses': {}, 'window': 'app', 'keep_signin': False},
@@ -83,7 +83,7 @@ DEFAULTS = {
     # whether only the chosen ones are shown (False: all, the selection kept for later).
     'workspace': {'grouping': 'course', 'collapse_others': True, 'font': 'system', 'menu': [], 'menu_hidden': [], 'menu_only': False,
                   'theme': 'system', 'shell': 'classic'},  # font, menu: USER D250; theme: D2; shell: D3, «Νέα» the default only after the owner's approval
-    'infra': {'url': ''},  # track G (USER D322): KyKloMA's infrastructure; '' = none (or KYKLOMA_INFRA_URL)
+    'infra': {'url': ''},  # track G (USER D322): Kykloma's infrastructure; '' = none (or KYKLOMA_INFRA_URL)
 }
 # Keys added to v1 after a value could have been saved (iteration 10 -> 11): filled with
 # their defaults when read, so a saved iteration 10 value stays valid instead of unsupported.
@@ -113,7 +113,7 @@ def upgrade(value):
         return value
     value = copy.deepcopy(value)
     if 'workspace' not in value and type(value.get('forum')) is dict and value['forum'].get('window', 'browser') == 'browser':
-        # USER D249: the Forum opens in MarVl's own window by default. A value saved before
+        # USER D249: the Forum opens in Kykloma's own window by default. A value saved before
         # cannot tell the old default from a choice, so it moves once; saved again, it keeps
         # whatever the person chooses afterwards.
         value['forum']['window'] = 'app'

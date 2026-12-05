@@ -1,4 +1,4 @@
-"""SyncTeX for MarVl's LaTeX documents: a point of the compiled PDF to the source line, and a
+"""SyncTeX for Kykloma's LaTeX documents: a point of the compiled PDF to the source line, and a
 source line to the places of the PDF it made (T007 slice 8, USER D135 (4), D144).
 
 The compile adapter (``latex.py``) runs the engine with ``-synctex=1`` and keeps the engine's
@@ -12,7 +12,7 @@ text format of SyncTeX version 1) within fixed bounds and answers two questions:
   made by that source line, or by the nearest line that made anything.
 
 Only files inside the document's folder are named (class and package files of the TeX
-distribution are left out). Written for MarVl from the format description in the SyncTeX
+distribution are left out). Written for Kykloma from the format description in the SyncTeX
 manual (``synctex.5``) and the files the engines write; no code of the SyncTeX parser is used.
 """
 import gzip

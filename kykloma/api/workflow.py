@@ -1,6 +1,6 @@
 """HTTP routes of the Mplas GitHub workflow (T008/T009, USER D135).
 
-Every route needs the session header and MarVl's exact Origin like every private API. GitHub is
+Every route needs the session header and Kykloma's exact Origin like every private API. GitHub is
 called only from here (the page keeps ``connect-src 'self'``), only after the person's explicit
 action, and only towards GitHub's hosts (kykloma.workflow.github). The token never reaches the page.
 
@@ -8,7 +8,7 @@ A submission is two explicit steps: the preview lists every file that would beco
 the warnings, and "Prepare" stores the fingerprint of exactly those files in the outbox; "Send"
 builds the package again and sends only if it is still the same (else 409: preview again). The
 review side reads the pull requests, their reviews and the roles file from GitHub and shows what
-counts (``model.evaluate``); a review from MarVl is pinned to the head commit the person saw.
+counts (``model.evaluate``); a review from Kykloma is pinned to the head commit the person saw.
 """
 import hashlib
 import json
@@ -19,6 +19,7 @@ import threading
 import time
 from pathlib import Path
 
+from kykloma import legacy
 from kykloma.documents import Documents
 from kykloma.library import Library, RevisionConflict, default_root
 from kykloma.portable import pairs, reject
@@ -36,11 +37,11 @@ PDF_ROUTE = '/api/workflow/pdf'
 LIMIT = 65536
 DEFAULT_CONFIG = {'repo': '', 'client_id': '', 'window': 'browser', 'keep_signin': False}
 MAX_PULLS = 30
-# The owner's sandbox setup pages (MARVL_SANDBOX_SETUP.md, D143): fixed addresses, pre-filled with
+# The owner's sandbox setup pages (KYKLOMA_SANDBOX_SETUP.md, D143): fixed addresses, pre-filled with
 # the configured repository; the page sends only the kind.
 SETUP_PAGES = ('new-org', 'new-repo', 'upload', 'rulesets', 'new-app', 'new-app-personal', 'apps', 'people',
                'collaborators', 'repo')
-HOMEPAGE = 'https://github.com/ThanosZr/marvl'
+HOMEPAGE = 'https://github.com/ThanosZr/M-KyKloMA'
 APP_NAME_MAX = 34  # GitHub App names
 
 
@@ -54,15 +55,15 @@ def setup_page(web, what, repo):
     if what == 'new-org':
         return web + '/account/organizations/new?plan=free'
     if what == 'new-repo':
-        query = {'name': name or 'marvl-solutions-sandbox', 'visibility': 'public'}
+        query = {'name': name or 'kykloma-solutions-sandbox', 'visibility': 'public'}
         if owner:
             query['owner'] = owner
         return web + '/new?' + urlencode(query, quote_via=quote)
     if what in ('new-app', 'new-app-personal'):
         if not owner and what == 'new-app':
             return None
-        label = 'MarVl Sandbox (%s)' % owner if owner else 'MarVl Sandbox'
-        query = {'name': label if len(label) <= APP_NAME_MAX else 'MarVl Sandbox', 'url': HOMEPAGE, 'public': 'false',
+        label = 'Kykloma Sandbox (%s)' % owner if owner else 'Kykloma Sandbox'
+        query = {'name': label if len(label) <= APP_NAME_MAX else 'Kykloma Sandbox', 'url': HOMEPAGE, 'public': 'false',
                  'webhook_active': 'false', 'contents': 'write', 'pull_requests': 'write'}
         base = '/organizations/%s/settings/apps/new' % quote(owner) if what == 'new-app' else '/settings/apps/new'
         return web + base + '?' + urlencode(query, quote_via=quote)
@@ -257,8 +258,8 @@ class WorkflowAPI:
                     continue
                 files.append({'path': e['path'], 'data': path.read_bytes()})
                 newest = max(newest, path.stat().st_mtime)
-            chosen = folder / '.marvl' / 'submission.pdf'
-            compiled = folder / '.marvl' / 'last.pdf'
+            keep = legacy.hidden(folder)
+            chosen, compiled = keep / 'submission.pdf', keep / 'last.pdf'
             pdf, kind, stale = None, None, False
             if chosen.is_file() and not chosen.is_symlink():
                 pdf, kind = chosen.read_bytes(), 'chosen'
@@ -272,7 +273,7 @@ class WorkflowAPI:
         value, files, pdf, kind, stale = self._parts(doc_id)
         statement = value.get('statement')
         public = None if statement is None else 'path' in statement
-        built = package.build(value, files, pdf, folder, license_id, client='MarVl', pdf_stale=stale, statement_public=public)
+        built = package.build(value, files, pdf, folder, license_id, client='Kykloma', pdf_stale=stale, statement_public=public)
         return built, kind
 
     def upload_pdf(self, doc_id, data):
@@ -282,7 +283,7 @@ class WorkflowAPI:
         docs = self.documents
         with docs.lock:
             docs._record(doc_id)
-            keep = docs._dir(doc_id) / '.marvl'
+            keep = legacy.hidden(docs._dir(doc_id))
             if keep.is_symlink():
                 raise ValueError('unsafe folder')
             keep.mkdir(mode=0o700, exist_ok=True)
@@ -366,7 +367,7 @@ class WorkflowAPI:
         if package.fingerprint(built) != v['fingerprint'] or request['fingerprint'] != v['fingerprint']:
             raise Problem(409, 'the files changed since "Prepare"; look at the preview again')
         client = self.client()
-        message = '%s\n\n%s/%s · %s · MarVl' % (built['title'], built['folder'], built['base'], v['license'])
+        message = '%s\n\n%s/%s · %s · Kykloma' % (built['title'], built['folder'], built['base'], v['license'])
         try:
             result = github.submit(client, v['repo'], built, v['branch'], message, previous=v['previous'])
         except GitHubError as e:
@@ -504,7 +505,7 @@ class WorkflowAPI:
         if len(pdfs) != 1:
             raise Problem(409, 'the submission must have exactly one lysi*.pdf')
         pdf = pdfs[0]
-        manifest = [f for f in files if f['path'].endswith('/marvl.json')]
+        manifest = [f for f in files if f['path'].endswith(('/kykloma.json', '/' + legacy.SOLUTION_MANIFEST))]  # before D330 too
         meta = {}
         if manifest:
             try:
@@ -545,7 +546,7 @@ class WorkflowAPI:
         """The sandbox files for the owner, written to `<data root>/sandbox-kit/` and opened."""
         if type(request) is not dict or set(request) - {'maintainer', 'coordinators', 'reviewers', 'solvers', 'reveal'}:
             raise ValueError('invalid request')
-        repo = self.config()[0]['repo'] or 'OWNER/marvl-solutions-sandbox'
+        repo = self.config()[0]['repo'] or 'OWNER/kykloma-solutions-sandbox'
         if not model.valid_login(request.get('maintainer')):
             raise Problem(400, 'invalid maintainer')
         try:
@@ -581,7 +582,7 @@ def _body(handler):
 
 
 def _upload(handler, api):
-    length, doc = handler.one('Content-Length'), handler.one('X-Marvl-Doc')
+    length, doc = handler.one('Content-Length'), handler.one('X-Kykloma-Doc')
     if (handler.headers.get_all('Transfer-Encoding') or not length or not length.isascii() or not length.isdecimal()
             or len(length) > 9 or int(length) > package.MAX_FILE or handler.one('Content-Type') != 'application/pdf' or not doc):
         raise ValueError('invalid upload')

@@ -4,7 +4,7 @@ Two public, licence-checked third-party assets are not kept in Git (the privacy 
 text sources only, and both carry binaries or third-party personal data such as an author's
 e-mail address in a header). They are fetched only on an explicit action, either
 ``python -m tools.install_docs_assets`` or the "Install" button of the Documents view, and
-verified against digests pinned here; MarVl never fetches them at startup:
+verified against digests pinned here; Kykloma never fetches them at startup:
 
 * KaTeX 0.19.1 (MIT, Khan Academy and contributors), the npm tarball checked by its sha512
   integrity; only ``katex.min.js``, ``katex.min.css``, the 20 woff2 fonts and the licence
@@ -43,7 +43,7 @@ THESIS_REPO = 'ThanosZr/ntua-ece-thesis-template'
 THESIS_COMMIT = '1d9012af5b38a74912de7bbb457df0c6ead85eb9'
 THESIS_BASE = 'https://raw.githubusercontent.com/%s/%s/' % (THESIS_REPO, THESIS_COMMIT)
 # path -> (git blob SHA-1, size) at THESIS_COMMIT; docs/, tests/, .github/ and compile.py are
-# left out (MarVl has its own compile adapter, kykloma/documents/latex.py).
+# left out (Kykloma has its own compile adapter, kykloma/documents/latex.py).
 THESIS_FILES = {
     'LICENSE': ('5a12f12c6fff2c0b7f48fc16e959d440ce636622', 1073),
     'README.md': ('b9c63095a223a06d65bd2276cd21789d1aa7117d', 16358),
@@ -173,7 +173,7 @@ class Assets:
                 return dict(self.job)
             self.job = {'state': 'running', 'step': 'katex', 'error': '', 'started': time.time(), 'finished': None}
             job = dict(self.job)
-        threading.Thread(target=self._install, name='marvl-assets', daemon=True).start()
+        threading.Thread(target=self._install, name='kykloma-assets', daemon=True).start()
         return job
 
     def _step(self, step):

@@ -1,4 +1,4 @@
-"""D200/D202: the chat between MarVl copies on the same local network, and its signatures.
+"""D200/D202: the chat between Kykloma copies on the same local network, and its signatures.
 
 Two real nodes (UDP beacons, the read-only HTTP server, pull rounds) run here on 127.0.0.1 with
 their own discovery ports; the threat model's checks are tested one by one."""
@@ -52,7 +52,7 @@ class Signatures(unittest.TestCase):
 
     def test_rejects_what_it_must(self):
         seed = bytes(range(32))
-        public, message = ed25519.public_key(seed), b'MarVl'
+        public, message = ed25519.public_key(seed), b'Kykloma'
         sig = ed25519.sign(seed, message)
         self.assertTrue(ed25519.verify(public, message, sig))
         self.assertFalse(ed25519.verify(public, message + b'!', sig))
@@ -74,7 +74,7 @@ class Signatures(unittest.TestCase):
             from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
             from cryptography.hazmat.primitives import serialization
         except ImportError:
-            self.skipTest('the cryptography library is not installed (it is not a MarVl dependency)')
+            self.skipTest('the cryptography library is not installed (it is not a Kykloma dependency)')
         for i in range(40):
             seed, message = os.urandom(32), os.urandom(i * 7)
             key = Ed25519PrivateKey.from_private_bytes(seed)
@@ -138,7 +138,7 @@ class Migration(unittest.TestCase):
 
 
 class TwoCopies(unittest.TestCase):
-    """Two MarVl copies on one computer, each with its own discovery port, beacons to the other."""
+    """Two Kykloma copies on one computer, each with its own discovery port, beacons to the other."""
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -245,23 +245,23 @@ class ServerChecks(unittest.TestCase):
         return r.status, (json.loads(data) if data else None)
 
     def test_routes_and_refusals(self):
-        status, summary = self.request('GET', '/marvl-chat/v1/summary')
+        status, summary = self.request('GET', '/kykloma-chat/v1/summary')
         self.assertEqual((status, summary['events']), (200, 2))  # the profile and the message
         bucket = next(iter(summary['buckets']))
-        status, listing = self.request('GET', '/marvl-chat/v1/bucket/' + bucket)
+        status, listing = self.request('GET', '/kykloma-chat/v1/bucket/' + bucket)
         self.assertEqual(status, 200)
         ids = listing['ids']
-        status, events = self.request('GET', '/marvl-chat/v1/events?ids=' + ','.join(ids))
+        status, events = self.request('GET', '/kykloma-chat/v1/events?ids=' + ','.join(ids))
         self.assertEqual(status, 200)
         for eid, text in events['events'].items():
             self.assertIsNotNone(model.parse(eid, text.encode('utf-8'), verify=True))
-        self.assertEqual(self.request('GET', '/marvl-chat/v1/summary', {'Origin': 'http://example.org'})[0], 403)
-        self.assertEqual(self.request('POST', '/marvl-chat/v1/summary')[0], 405)
-        for path in ('/', '/api/chat/state', '/marvl-chat/v1/bucket/zz', '/marvl-chat/v1/summary?x=1', '/marvl-chat/v1/private'):
+        self.assertEqual(self.request('GET', '/kykloma-chat/v1/summary', {'Origin': 'http://example.org'})[0], 403)
+        self.assertEqual(self.request('POST', '/kykloma-chat/v1/summary')[0], 405)
+        for path in ('/', '/api/chat/state', '/kykloma-chat/v1/bucket/zz', '/kykloma-chat/v1/summary?x=1', '/kykloma-chat/v1/private'):
             self.assertEqual(self.request('GET', path)[0], 404, path)
-        self.assertEqual(self.request('GET', '/marvl-chat/v1/events?ids=' + ','.join(['a' * 64] * 65))[0], 400)
-        self.assertEqual(self.request('GET', '/marvl-chat/v1/events?ids=../etc')[0], 400)
-        self.assertEqual(self.request('GET', '/marvl-chat/v1/events?ids=%s&ids=%s' % ('a' * 64, 'b' * 64))[0], 400)
+        self.assertEqual(self.request('GET', '/kykloma-chat/v1/events?ids=' + ','.join(['a' * 64] * 65))[0], 400)
+        self.assertEqual(self.request('GET', '/kykloma-chat/v1/events?ids=../etc')[0], 400)
+        self.assertEqual(self.request('GET', '/kykloma-chat/v1/events?ids=%s&ids=%s' % ('a' * 64, 'b' * 64))[0], 400)
 
     def test_only_private_addresses(self):
         for ip in ('127.0.0.1', '10.0.0.7', '172.16.5.4', '192.168.1.20', '169.254.3.3', '::1', 'fe80::1%eth0', 'fd00::5', '::ffff:192.168.1.2'):
@@ -270,7 +270,7 @@ class ServerChecks(unittest.TestCase):
             self.assertFalse(lan.private_address(ip), ip)
         handler = lan.Handler.__new__(lan.Handler)
         replies = []
-        handler.client_address, handler.headers, handler.path = ('8.8.8.8', 4000), {}, '/marvl-chat/v1/summary'
+        handler.client_address, handler.headers, handler.path = ('8.8.8.8', 4000), {}, '/kykloma-chat/v1/summary'
         handler.server = self.api.lan.server
         handler.reply = lambda status, value=None: replies.append(status)
         handler.do_GET()

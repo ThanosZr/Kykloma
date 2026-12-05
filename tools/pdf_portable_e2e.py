@@ -17,7 +17,7 @@ def seed(root):
 
 def main():
     from playwright.sync_api import sync_playwright
-    with tempfile.TemporaryDirectory(prefix='marvl-portable-e2e-') as root, sync_playwright() as pw:
+    with tempfile.TemporaryDirectory(prefix='kykloma-portable-e2e-') as root, sync_playwright() as pw:
         root = Path(root).resolve(strict=True)  # canonicalize trusted OS temporary directory
         refs = seed(root)
         browser = launch_engine(pw, chromium_sandbox=True)

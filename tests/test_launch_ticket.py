@@ -20,7 +20,7 @@ CLAIM_AS_OTHER_ACCOUNT = r'''
 import http.client, json, sys
 port, origin, token, path = sys.argv[1:5]
 c = http.client.HTTPConnection('127.0.0.1', int(port), timeout=5)
-c.request('POST', path, '{}', {'Origin': origin, 'X-Marvl-Session': token, 'Content-Type': 'application/json'})
+c.request('POST', path, '{}', {'Origin': origin, 'X-Kykloma-Session': token, 'Content-Type': 'application/json'})
 r = c.getresponse(); r.read(); print(r.status)
 '''
 
@@ -29,7 +29,7 @@ def call(server, path, token, data=None, method='POST'):
     c = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
     try:
         body = None if method == 'GET' else json.dumps({} if data is None else data)
-        c.request(method, path, body, {'Origin': server.origin, 'X-Marvl-Session': token, 'Content-Type': 'application/json'})
+        c.request(method, path, body, {'Origin': server.origin, 'X-Kykloma-Session': token, 'Content-Type': 'application/json'})
         r = c.getresponse()
         return r.status, json.loads(r.read())
     finally:

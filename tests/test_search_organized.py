@@ -204,7 +204,7 @@ class Comments(unittest.TestCase):
 class Performance(unittest.TestCase):
     def test_an_organization_change_reindexes_only_its_files(self):
         """2000 public files, 500 organized: the first refresh, then one changed item (D131,
-        OPT-037 in MARVL_OPTIMIZATION.md). Prints the measured times."""
+        OPT-037 in KYKLOMA_OPTIMIZATION.md). Prints the measured times."""
         import time
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -237,11 +237,11 @@ class Server(unittest.TestCase):
     """The server's index reads the person's organization record (kykloma/api/search.py)."""
 
     def test_server_index_uses_the_organization(self):
-        from kykloma.api.server import Server as MarvlServer
+        from kykloma.api.server import Server as KyklomaServer
         from tools.synthetic_cache import seed
         with tempfile.TemporaryDirectory() as root:
             refs = seed(root)
-            server = MarvlServer(root)
+            server = KyklomaServer(root)
             try:
                 before = [r['title'] for r in server.search.search(Path(refs[0]['path']).stem, kinds=['artifact'])['results']]
                 self.assertIn(refs[0]['path'].split('/')[-1], before)

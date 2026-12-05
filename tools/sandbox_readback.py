@@ -1,12 +1,12 @@
 """Read back the owner's sandbox from GitHub's public records (T009/T010 gate, USER D135, D141).
 
 Developer-only, read-only, never in CI. It answers, from what GitHub itself reports, whether the
-sandbox is set up as ``MARVL_SANDBOX_SETUP.md`` says (steps 4–5: the files and the two rulesets)
-and what GitHub and MarVl make of one pull request (step 8 onwards):
+sandbox is set up as ``KYKLOMA_SANDBOX_SETUP.md`` says (steps 4–5: the files and the two rulesets)
+and what GitHub and Kykloma make of one pull request (step 8 onwards):
 
-    python -m tools.sandbox_readback --repo marvl-sandbox/marvl-solutions-sandbox
-    python -m tools.sandbox_readback --pull https://github.com/marvl-sandbox/marvl-solutions-sandbox/pull/1
-        [--key "MarVl MVK1-… · owner/repo#1 @ 1a2b3c4"] [--out report.json] [--raw calls.jsonl] [--json]
+    python -m tools.sandbox_readback --repo kykloma-sandbox/kykloma-solutions-sandbox
+    python -m tools.sandbox_readback --pull https://github.com/kykloma-sandbox/kykloma-solutions-sandbox/pull/1
+        [--key "Kykloma MVK1-… · owner/repo#1 @ 1a2b3c4"] [--out report.json] [--raw calls.jsonl] [--json]
 
 Only GET requests, without a token (public reads; 60 an hour per address, one run makes about
 fifteen), through ``kykloma.workflow.github.Http``: GitHub's hosts only, bounded answers, no
@@ -19,7 +19,7 @@ failed, 1 when one did, 2 when the repository or pull request could not be read.
 
 Results: PASS / FAIL against the expected set-up, WARN for something to look at, INFO for what
 was read, UNKNOWN when GitHub does not show it to an anonymous reader (e.g. a ruleset's bypass
-list). Against ``tools.fake_github`` (``MARVL_GITHUB_TEST_BASE``) the results are MOCK.
+list). Against ``tools.fake_github`` (``KYKLOMA_GITHUB_TEST_BASE``) the results are MOCK.
 """
 import argparse
 import base64
@@ -29,11 +29,12 @@ import sys
 import time
 import urllib.parse
 
+from kykloma import legacy
 from kykloma.workflow import github, key as keys, model, sandbox
 
 PULL_URL = re.compile(r'https://github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100})/pull/([0-9]{1,9})(?:/(?:files|commits|checks))?/?(?:[#?].*)?')
 MERGEABLE_OK = ('clean', 'unstable', 'has_hooks')
-PROBE_OTHER = 'marvl-readback-probe'
+PROBE_OTHER = 'kykloma-readback-probe'
 PROBE_SUBMISSION = sandbox.BRANCH_PREFIX + '000000000000'
 
 
@@ -123,15 +124,20 @@ def check_repo(reader, repo, report):
 def check_files(reader, repo, report):
     """Step 4: the files of `sandbox.kit` on the default branch. Returns the roles file or None."""
     roles = None
-    status, text, _ = reader.text(repo, '.marvl/roles.json')
+    status, text, _ = reader.text(repo, '.kykloma/roles.json')
+    if text is None:  # a sandbox made before D330: the roles file under the earlier name
+        status, text, _ = reader.text(repo, legacy.ROLES_PATH)
+    elif reader.text(repo, legacy.ROLES_PATH)[1] is not None:
+        report.add('F1', 'FAIL', 'one roles file (D330)', 'two roles files', 'one')
+        return None
     if text is None:
-        report.add('F1', 'FAIL', '.marvl/roles.json on the default branch (step 4)', 'HTTP %s' % status, 'a valid roles file')
+        report.add('F1', 'FAIL', '.kykloma/roles.json on the default branch (step 4)', 'HTTP %s' % status, 'a valid roles file')
     else:
         try:
             roles = model.validate_roles(json.loads(text))
-            report.add('F1', 'PASS', '.marvl/roles.json valid', {r: roles[r] for r in model.ROLES} | {'required_reviews': roles['required_reviews']})
+            report.add('F1', 'PASS', '.kykloma/roles.json valid', {r: roles[r] for r in model.ROLES} | {'required_reviews': roles['required_reviews']})
         except (ValueError, json.JSONDecodeError) as e:
-            report.add('F1', 'FAIL', '.marvl/roles.json valid', str(e)[:200], 'marvl-roles-v1')
+            report.add('F1', 'FAIL', '.kykloma/roles.json valid', str(e)[:200], 'kykloma-roles-v1')
     status, text, _ = reader.text(repo, '.github/CODEOWNERS')
     if text is None:
         report.add('F2', 'FAIL', '.github/CODEOWNERS (step 4)', 'HTTP %s' % status, 'present')
@@ -261,7 +267,7 @@ def check_pull(reader, client, repo, number, default, report):
         raw = again if status == 200 and type(again) is dict else raw
     pr = github.normalize_pull(raw)
     report.add('P0', 'INFO', 'pull request #%d' % number, {k: pr[k] for k in ('state', 'merged', 'draft', 'author', 'head', 'head_ref', 'base', 'url')})
-    report.add('P1', 'PASS' if github.BRANCH.fullmatch(pr['head_ref']) else 'FAIL', 'branch made by MarVl (%s + 12 hex)' % sandbox.BRANCH_PREFIX, pr['head_ref'])
+    report.add('P1', 'PASS' if github.BRANCH.fullmatch(pr['head_ref']) else 'FAIL', 'branch made by Kykloma (%s + 12 hex)' % sandbox.BRANCH_PREFIX, pr['head_ref'])
     same = (pr['head_repo'] or '').lower() == repo.lower()
     report.add('P2', 'PASS' if same else 'FAIL', 'branch in the sandbox itself (not a fork)', pr['head_repo'])
     report.add('P3', 'PASS' if pr['base'] == default else 'FAIL', 'into the default branch', pr['base'], default)
@@ -274,12 +280,12 @@ def check_pull(reader, client, repo, number, default, report):
     reviews = client.reviews(repo, number)
     files = client.files(repo, number)
     paths = [f['path'] for f in files]
-    touched = [p for p in paths if p.startswith(('.github/', '.marvl/'))]
+    touched = [p for p in paths if p.startswith(('.github/', '.kykloma/', legacy.HIDDEN + '/'))]
     report.add('P4', 'PASS' if not touched else 'FAIL', 'the submission changes no rule or role file', touched or '%d files' % len(paths))
     report.add('P5', 'INFO', 'files of the pull request', [{'path': f['path'], 'status': f['status'], 'blob': (f['blob'] or '-')[:12]} for f in files])
     state = model.evaluate(pr, reviews, roles)
     report.add('P6', 'INFO', 'reviews (GitHub\'s records, in order)', [{'user': r['user'], 'state': r['state'], 'commit': (r['commit_id'] or '')[:7]} for r in reviews])
-    report.add('P7', 'INFO', 'MarVl\'s state from these records', {k: state[k] for k in ('state', 'reviewers', 'coordinator', 'missing', 'stale', 'blocking', 'objections', 'ignored')})
+    report.add('P7', 'INFO', 'Kykloma\'s state from these records', {k: state[k] for k in ('state', 'reviewers', 'coordinator', 'missing', 'stale', 'blocking', 'objections', 'ignored')})
     at_head = {r['user'].lower() for r in model.latest_decisive(reviews).values()
                if r['state'] == 'APPROVED' and r['commit_id'] == pr['head'] and r['user'].lower() != pr['author'].lower()}
     merge_state = raw.get('mergeable_state')
@@ -292,12 +298,12 @@ def check_pull(reader, client, repo, number, default, report):
         report.add('P8', 'PASS' if merge_state == 'blocked' else ('FAIL' if merge_state in MERGEABLE_OK else 'WARN'), title, merge_state, 'blocked')
     else:
         result = 'PASS' if (merge_state in MERGEABLE_OK) == state['ready'] else 'WARN'
-        report.add('P8', result, title + '; MarVl ready: %s' % state['ready'], merge_state)
+        report.add('P8', result, title + '; Kykloma ready: %s' % state['ready'], merge_state)
     try:
         value, _ = keys.issue(repo, pr, reviews, files, roles)
-        report.add('P9', 'INFO', 'confirmation key MarVl would issue now', keys.line(value, repo, number, pr['head']))
+        report.add('P9', 'INFO', 'confirmation key Kykloma would issue now', keys.line(value, repo, number, pr['head']))
     except ValueError as e:
-        report.add('P9', 'INFO', 'confirmation key MarVl would issue now', 'none: %s' % e)
+        report.add('P9', 'INFO', 'confirmation key Kykloma would issue now', 'none: %s' % e)
     return pr
 
 
@@ -338,12 +344,12 @@ def run(repo=None, pull=None, key_text=None, http=None):
 
 
 def as_json(report):
-    return {'schema': 'marvl-sandbox-readback-v1', 'evidence': 'MOCK' if report.mock else 'REAL (read-only)', 'repo': report.repo,
+    return {'schema': 'kykloma-sandbox-readback-v1', 'evidence': 'MOCK' if report.mock else 'REAL (read-only)', 'repo': report.repo,
             'pull': report.pull, 'counts': report.counts(), 'checks': report.rows}
 
 
 def as_text(report):
-    lines = ['MarVl sandbox read-back · %s%s · %s' % (report.repo, ' #%d' % report.pull if report.pull else '',
+    lines = ['Kykloma sandbox read-back · %s%s · %s' % (report.repo, ' #%d' % report.pull if report.pull else '',
                                                     'MOCK (fake GitHub)' if report.mock else 'github.com, read-only')]
     for r in report.rows:
         obs = r['observed'] if isinstance(r['observed'], str) or r['observed'] is None else json.dumps(r['observed'], ensure_ascii=False)

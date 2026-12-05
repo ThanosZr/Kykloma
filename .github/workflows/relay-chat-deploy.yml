@@ -1,6 +1,6 @@
-name: MarVl chat relay deploy (owner, manual)
+name: Kykloma chat relay deploy (owner, manual)
 
-# D209: the owner deploys relay/marvl-chat to his own Cloudflare account from GitHub, so that the
+# D209: the owner deploys relay/kykloma-chat to his own Cloudflare account from GitHub, so that the
 # Cloudflare token never passes through a chat or a file. It runs only when someone with write
 # access presses "Run workflow"; never on a push or a pull request.
 # Secrets (Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN (template
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: relay/marvl-chat
+        working-directory: relay/kykloma-chat
     env:
       WRANGLER: wrangler@4.169.1
       WRANGLER_SEND_METRICS: 'false'
@@ -50,7 +50,7 @@ jobs:
           [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
           if [ -n "$missing" ]; then
-            echo "::error::Missing repository secrets:$missing (Settings > Secrets and variables > Actions). See relay/marvl-chat/README.md."
+            echo "::error::Missing repository secrets:$missing (Settings > Secrets and variables > Actions). See relay/kykloma-chat/README.md."
             exit 1
           fi
           # D210: the first real run failed with "invalid header value": the token secret held two lines.
@@ -77,7 +77,7 @@ jobs:
             fi
             exit "$status"
           fi
-          url=$(grep -oE 'https://marvl-chat\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -n 1)
+          url=$(grep -oE 'https://kykloma-chat\.[a-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -n 1)
           [ -n "$url" ] || { echo "::error::Deployed, but the workers.dev address was not found in the output."; exit 1; }
           echo "RELAY_URL=$url" >> "$GITHUB_ENV"
       - name: The relay answers
@@ -92,9 +92,9 @@ jobs:
           [ "$code" = 200 ] || { echo "::error::$RELAY_URL/v1/summary answered $code"; exit 1; }
           node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(typeof s!=="object"||s===null||Array.isArray(s)) process.exit(1); console.log("summary ok:", Object.keys(s).join(", "))' "$RUNNER_TEMP/summary.json"
           {
-            echo "### MarVl chat relay deployed"
+            echo "### Kykloma chat relay deployed"
             echo ""
             echo "Address: \`$RELAY_URL\`"
             echo ""
-            echo "Next: this address goes into \`DEFAULT_URL\` in \`kykloma/community/relay.py\`, so that MarVl offers \"Connect through the internet\"."
+            echo "Next: this address goes into \`DEFAULT_URL\` in \`kykloma/community/relay.py\`, so that Kykloma offers \"Connect through the internet\"."
           } >> "$GITHUB_STEP_SUMMARY"

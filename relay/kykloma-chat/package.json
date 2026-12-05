@@ -1,0 +1,14 @@
+{
+  "name": "kykloma-chat",
+  "private": true,
+  "type": "module",
+  "description": "Kykloma chat relay: keeps the signed chat log for Kykloma copies on different networks (owner's Cloudflare account)",
+  "scripts": {
+    "test": "node --test",
+    "local": "node dev/local.js",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

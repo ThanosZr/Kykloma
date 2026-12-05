@@ -1,6 +1,6 @@
 {
-  "schema": "marvl.navigator-corpus.v1",
-  "note": "USER D216, held-out set: written in the same chat after the Navigator changes were finished and before it was measured, and never used to tune the Navigator (the main corpus, fixtures/navigator_greek_corpus.json, was also used during development). Same format and context as the main corpus; measured by tools/navigator_corpus.js --corpus fixtures/navigator_greek_heldout.json, reported in MARVL_OPTIMIZATION.md OPT-050. Not asserted by a test, so that it stays a measurement.",
+  "schema": "kykloma.navigator-corpus.v1",
+  "note": "USER D216, held-out set: written in the same chat after the Navigator changes were finished and before it was measured, and never used to tune the Navigator (the main corpus, fixtures/navigator_greek_corpus.json, was also used during development). Same format and context as the main corpus; measured by tools/navigator_corpus.js --corpus fixtures/navigator_greek_heldout.json, reported in KYKLOMA_OPTIMIZATION.md OPT-050. Not asserted by a test, so that it stays a measurement.",
   "items": [
     {"g": "view", "q": "θέλω να ανοίξω τα εισερχόμενα μου", "ok": ["view:inbox", "intent:inbox_list"]},
     {"g": "view", "q": "πάμε στις ρυθμίσεις", "ok": ["view:settings"]},
@@ -10,7 +10,7 @@
     {"g": "view", "q": "πού είναι το chat;", "ok": ["view:chat", "feature:chat"]},
     {"g": "view", "q": "άνοιξε τα έγγραφά μου", "ok": ["view:docs", "intent:docs_mine"]},
     {"g": "view", "q": "πήγαινε στο github", "ok": ["view:github", "feature:github"]},
-    {"g": "howto", "q": "πώς προσθέτω ένα pdf στο marvl;", "ok": ["feature:import", "guide:import"]},
+    {"g": "howto", "q": "πώς προσθέτω ένα pdf στο kykloma;", "ok": ["feature:import", "guide:import"]},
     {"g": "howto", "q": "μπορώ να ανοίξω ένα αρχείο excel;", "ok": ["feature:formats"]},
     {"g": "howto", "q": "ανοίγει pptx;", "ok": ["feature:formats"]},
     {"g": "howto", "q": "διαβάζει αρχεία zip;", "ok": ["feature:formats"]},
@@ -24,7 +24,7 @@
     {"g": "howto", "q": "πώς στέλνω τις εξετάσεις μου στο κινητό;", "ok": ["feature:phone", "guide:phone"]},
     {"g": "howto", "q": "πώς γράφω στο κανάλι ενός μαθήματος;", "ok": ["feature:chat", "guide:chat"]},
     {"g": "howto", "q": "πώς γίνεται ο έλεγχος μιας λύσης;", "ok": ["feature:github", "guide:github", "guide:upload"]},
-    {"g": "howto", "q": "πώς τρέχω το marvl χωρίς python;", "ok": ["feature:package", "guide:package"]},
+    {"g": "howto", "q": "πώς τρέχω το kykloma χωρίς python;", "ok": ["feature:package", "guide:package"]},
     {"g": "howto", "q": "πώς σχολιάζω μια εικόνα;", "ok": ["feature:comments", "guide:comments"]},
     {"g": "howto", "q": "πώς βάζω ένα αρχείο σε ένα μάθημα;", "ok": ["feature:attach", "guide:attach"]},
     {"g": "howto", "q": "πώς φέρνω τα καινούργια μαθήματα;", "ok": ["feature:catalogue", "guide:catalogue"]},

@@ -1,8 +1,8 @@
 """The Forum post of an approved solution (USER D135: "μέχρι το ανέβασμα στο forum με κλειδί
 επιβεβαίωσης συντονιστή"). Pure, no I/O.
 
-MarVl prepares the post and the person posts it themselves in the Forum window (R11, T011,
-D092: MarVl never reads or posts to the Forum). The post has the solution's place, who solved,
+Kykloma prepares the post and the person posts it themselves in the Forum window (R11, T011,
+D092: Kykloma never reads or posts to the Forum). The post has the solution's place, who solved,
 reviewed and confirmed it (GitHub logins, as GitHub shows them), the links to the pull request,
 the PDF and the source on GitHub, the licence and the key line that anyone can check. Plain text
 and BBCode (many forums, phpBB among them, take BBCode; the Forum's software was not checked).
@@ -38,8 +38,8 @@ def post(info):
         '', 'PDF: ' + pdf, 'Πηγή / Source: ' + source, 'Έγκριση / Approval: ' + info['url'],
         'Άδεια / Licence: ' + info['license'], '',
         'Κλειδί επιβεβαίωσης / Confirmation key:', line,
-        'Έλεγχος: στο MarVl (Ροή GitHub → Έλεγχος κλειδιού) ή στη σελίδα της έγκρισης στο GitHub.',
-        'Check: in MarVl (GitHub workflow → Check a key) or on the approval page on GitHub.']
+        'Έλεγχος: στο Kykloma (Ροή GitHub → Έλεγχος κλειδιού) ή στη σελίδα της έγκρισης στο GitHub.',
+        'Check: in Kykloma (GitHub workflow → Check a key) or on the approval page on GitHub.']
     bb = ['[b]%s[/b]' % subject, place, ''] + ['[b]%s:[/b] %s' % w for w in who] + [
         '', '[url=%s]PDF[/url] · [url=%s]Πηγή / Source[/url] · [url=%s]Έγκριση / Approval[/url]' % (pdf, source, info['url']),
         'Άδεια / Licence: ' + info['license'], '', '[b]Κλειδί επιβεβαίωσης / Confirmation key:[/b]', '[code]%s[/code]' % line]

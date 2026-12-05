@@ -1,4 +1,4 @@
-"""A synthetic data folder for KyKloMA's infrastructure (track G): invented aggregate grade counts for a few
+"""A synthetic data folder for Kykloma's infrastructure (track G): invented aggregate grade counts for a few
 catalogue courses, deterministic, for the browser checks and the screenshots only (never real data; the
 source of every exam says ``contribution`` with no address). ``python -m tools.infra_fixture DIR`` writes it."""
 import json
@@ -35,7 +35,7 @@ def write(data):
     for number, title in COURSES.items():
         value = gradestats.validate({'format': gradestats.FORMAT, 'course': number, 'title': title, 'exams': exams(number, rng)})
         (folder / (number + '.json')).write_bytes(store.dump(value))
-    (Path(data) / 'infra.json').write_text(json.dumps({'name': 'KyKloMA (synthetic test infrastructure)', 'version': 'test'}), 'utf-8')
+    (Path(data) / 'infra.json').write_text(json.dumps({'name': 'Kykloma (synthetic test infrastructure)', 'version': 'test'}), 'utf-8')
     return store.write_index(data)
 
 

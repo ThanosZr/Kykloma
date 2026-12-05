@@ -6,7 +6,7 @@ whose pins are not recorded, never installs the MOCK model; the person's choice 
 are bounded and strict; the routes are the main session's only. With the MOCK engine (no
 weights) the ranking is exercised end to end; with onnxruntime and tokenizers installed, the
 real engine runs a tiny synthetic ONNX model and tokenizer made here (no downloaded weights: the
-real models are measured on CI, MARVL_OPTIMIZATION.md OPT-051)."""
+real models are measured on CI, KYKLOMA_OPTIMIZATION.md OPT-051)."""
 import hashlib
 import http.client
 import importlib.util
@@ -78,7 +78,7 @@ class Installer(unittest.TestCase):
             nm.install('u', self.root, get=getter(PAYLOAD), table=unpinned)  # pins first, from the Hub's metadata
         with self.assertRaises(KeyError):
             nm.install('nothing', self.root, get=getter(PAYLOAD))
-        with mock.patch.dict(os.environ, {'MARVL_NAVIGATOR_FAKE_MODEL': '1'}):
+        with mock.patch.dict(os.environ, {'KYKLOMA_NAVIGATOR_FAKE_MODEL': '1'}):
             with self.assertRaises(KeyError):
                 nm.install(nm.FAKE, self.root, get=getter(PAYLOAD))
         self.assertFalse(nm.pinned({'revision': 'r', 'files': {'a': ('a', None, None)}}))
@@ -104,7 +104,7 @@ class Installer(unittest.TestCase):
 class Service(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.env = mock.patch.dict(os.environ, {'MARVL_NAVIGATOR_FAKE_MODEL': '1'})
+        self.env = mock.patch.dict(os.environ, {'KYKLOMA_NAVIGATOR_FAKE_MODEL': '1'})
         self.env.start()
         self.service = nm.NavigatorModels(self.temp.name)
 
@@ -211,7 +211,7 @@ class Service(unittest.TestCase):
 class Routes(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.env = mock.patch.dict(os.environ, {'MARVL_NAVIGATOR_FAKE_MODEL': '1'})
+        self.env = mock.patch.dict(os.environ, {'KYKLOMA_NAVIGATOR_FAKE_MODEL': '1'})
         self.env.start()
         from kykloma.api.server import Server
         self.server = Server(self.temp.name)
@@ -232,7 +232,7 @@ class Routes(unittest.TestCase):
         c = http.client.HTTPConnection(host, port, timeout=20)
         headers = {'Host': '%s:%d' % (host, port), 'Origin': self.server.origin}
         if session:
-            headers['X-Marvl-Session'] = self.server.secret
+            headers['X-Kykloma-Session'] = self.server.secret
         data = raw if raw is not None else None if body is None else json.dumps(body).encode()
         if data is not None:
             headers['Content-Type'] = 'application/json'

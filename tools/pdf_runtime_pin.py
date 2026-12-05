@@ -1,8 +1,8 @@
 """Write requirements-pdf.txt (the `pdf` extra of pyproject.toml, USER D230, D231) and
-requirements-models.txt (the models' runtime, USER D240) and requirements-window.txt (MarVl's own
+requirements-models.txt (the models' runtime, USER D240) and requirements-window.txt (Kykloma's own
 window, USER D257), every wheel pinned by its SHA-256.
 
-Developer tool, needs the network (pypi.org); MarVl never runs it. Wheels only (no sdist), so
+Developer tool, needs the network (pypi.org); Kykloma never runs it. Wheels only (no sdist), so
 installing builds and runs nothing; the files are listed as PyPI reports them. Run:
 
     python -m tools.pdf_runtime_pin            # writes requirements-pdf.txt
@@ -24,19 +24,19 @@ OUT = ROOT / 'requirements-pdf.txt'
 MODELS_OUT = ROOT / 'requirements-models.txt'
 MODELS = [('onnxruntime', '1.22.1', None), ('tokenizers', '0.23.3', None),
           ('numpy', '2.4.6', 'python_version < "3.12"'), ('numpy', '2.5.5', 'python_version >= "3.12"')]
-MODELS_HEADER = '''# The runtime of MarVl's optional local models (USER D240): the Navigator's models (D222) and
+MODELS_HEADER = '''# The runtime of Kykloma's optional local models (USER D240): the Navigator's models (D222) and
 # image -> LaTeX (D243). Every wheel PyPI serves for Windows, macOS and Linux is pinned by its
 # SHA-256 (python -m tools.pdf_runtime_pin). Wheels only; installed with --no-deps (the packages'
 # own dependencies are not needed to run a model).
 #
-# The install button of image -> LaTeX installs these with the Python that runs MarVl, into
-# MarVl's own folder (kykloma/model-runtime). By hand, with the same Python:
+# The install button of image -> LaTeX installs these with the Python that runs Kykloma, into
+# Kykloma's own folder (kykloma/model-runtime). By hand, with the same Python:
 #     python -m pip install --no-deps -r requirements-models.txt
 --only-binary :all:
 --require-hashes
 '''
-# USER D256/D257: MarVl's own window with the system's web view (kykloma/api/embedded.py): pywebview
-# and what it needs per platform; proxy_tools (sdist only) is replaced by MarVl itself, so these
+# USER D256/D257: Kykloma's own window with the system's web view (kykloma/api/embedded.py): pywebview
+# and what it needs per platform; proxy_tools (sdist only) is replaced by Kykloma itself, so these
 # install with --no-deps. Linux uses the system's PyGObject and WebKitGTK (or Qt WebEngine).
 WINDOW_OUT = ROOT / 'requirements-window.txt'
 WINDOW = [('pywebview', '6.2.1', None), ('bottle', '0.13.5', None), ('typing_extensions', '4.16.0', None),
@@ -46,15 +46,15 @@ WINDOW = [('pywebview', '6.2.1', None), ('bottle', '0.13.5', None), ('typing_ext
           ('pyobjc-framework-Quartz', '13.1', 'sys_platform == "darwin"'), ('pyobjc-framework-WebKit', '13.1', 'sys_platform == "darwin"'),
           ('pyobjc-framework-Security', '13.1', 'sys_platform == "darwin"'),
           ('pyobjc-framework-UniformTypeIdentifiers', '13.1', 'sys_platform == "darwin"')]
-WINDOW_HEADER = '''# MarVl's own window with the system's web view (USER D256, D257; kykloma/api/embedded.py):
+WINDOW_HEADER = '''# Kykloma's own window with the system's web view (USER D256, D257; kykloma/api/embedded.py):
 # used when no Chromium-family browser is found, or with `--window`. Optional. Every wheel PyPI
 # serves for the marker's platforms is pinned by its SHA-256 (python -m tools.pdf_runtime_pin).
 # Wheels only and --no-deps: installing builds and runs nothing (pywebview's proxy_tools exists
-# only as a source archive; MarVl replaces it). With the Python that runs MarVl:
+# only as a source archive; Kykloma replaces it). With the Python that runs Kykloma:
 #     python -m pip install --no-deps -r requirements-window.txt
 # Windows uses WebView2 (part of Windows 10 and 11); macOS uses WKWebView; Linux also needs the
 # system's PyGObject and WebKitGTK (e.g. apt install python3-gi gir1.2-webkit2-4.1), so on Linux
-# MarVl runs with the system's Python or a venv created with --system-site-packages.
+# Kykloma runs with the system's Python or a venv created with --system-site-packages.
 --only-binary :all:
 --require-hashes
 '''
@@ -63,7 +63,7 @@ HEADER = '''# The PDF renderer's packages: the `pdf` extra of pyproject.toml (US
 # (python -m tools.pdf_runtime_pin). Wheels only: installing builds and runs nothing.
 #
 # The PDF viewer's "Install the PDF renderer" button installs these with the Python that runs
-# MarVl, into MarVl's own folder (kykloma/api/pdf-runtime). By hand, with the same Python:
+# Kykloma, into Kykloma's own folder (kykloma/api/pdf-runtime). By hand, with the same Python:
 #     python -m pip install -r requirements-pdf.txt
 # Windows and macOS also need the pinned pdfium.wasm (the same button, or
 # python -m tools.install_pdf_wasm); Linux also needs the system library libseccomp.

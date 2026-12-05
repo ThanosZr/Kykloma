@@ -1,6 +1,6 @@
 """Listen-backlog probe (informational): how the OS treats a burst of new connections.
 
-A loopback MarVl server is created but its accept loop is not run, as when it is busy.
+A loopback Kykloma server is created but its accept loop is not run, as when it is busy.
 A burst of client connections is opened once with socketserver's default backlog (5)
 and once with the server's backlog. Reports per backlog how many connected, how the rest
 failed (exception class only: refused on Windows, timeout where SYNs are retried) and

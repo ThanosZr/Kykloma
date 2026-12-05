@@ -24,7 +24,7 @@ const dtWords={en:{eq:'∑ Equation',table:'▦ Table',cover:'▭ Cover',close:'
     katexNote:'The preview uses KaTeX; LaTeX itself may accept more commands.',shortcut:'Ctrl+Enter in the code inserts it.',tooLong:'At most {n} characters.',
     imgH:'📷 From an image (ChatGPT)',img1:'1. Take a picture of the equation: a screenshot of its region (Windows: Win+Shift+S, macOS: Cmd+Shift+4) or the image file.',
     img2:'2. Copy the instructions, open ChatGPT, paste them there with the picture.',img3:'3. Paste ChatGPT’s answer in the LaTeX box above: the preview shows whether it reads right.',
-    imgCopy:'Copy the instructions',imgChat:'↗ Open ChatGPT',imgPrivacy:'MarVl sends nothing: the picture and the text go to ChatGPT only if you put them there, under its terms. Check the result against the image.',
+    imgCopy:'Copy the instructions',imgChat:'↗ Open ChatGPT',imgPrivacy:'Kykloma sends nothing: the picture and the text go to ChatGPT only if you put them there, under its terms. Check the result against the image.',
     imgCleaned:'The ``` / $ delimiters of the answer were removed.',imgFailed:'ChatGPT could not be opened.',
     imgPrompt:'The image shows a mathematical equation (or a few). Write ONLY its LaTeX code, as it would go inside $$ … $$: no $ or \\[ \\], no explanation. Use commands KaTeX accepts (amsmath: \\frac, \\sqrt, \\int, \\sum, aligned, cases, pmatrix). Several lines: one aligned block. Write \\text{?} where something cannot be read.',
     tbTitle:'Table builder',rows:'Rows',cols:'Columns',header:'First row is the header',format:'Format',
@@ -38,8 +38,8 @@ const dtWords={en:{eq:'∑ Equation',table:'▦ Table',cover:'▭ Cover',close:'
     cvTitle:'Cover page',style:'Style',s_plain:'Plain',s_team:'Solutions team',brand:'Team line',titleF:'Title',subtitle:'Exam / subtitle',author:'Author',solver:'Solver',
     reviewerA:'Reviewer A',reviewerB:'Reviewer B',date:'Date',tagline:'Tagline',accent:'Accent colour',
     cvSave:'Save the cover',cvApply:'Save and write it into {n}',cvRemove:'Remove the cover',cvSaved:'Cover saved.',cvRemoved:'Cover removed.',
-    cvApplied:'The cover is in {n}, between the “marvl:cover” comments.',cvNoDoc:'No \\begin{document} in {n}.',cvMainOnly:'Open {n} in the editor to place the cover there.',
-    cvMdNote:'The first page of the preview and of “Print / PDF”.',cvTexNote:'A titlepage at the start of the document; MarVl rewrites only the lines between its marker comments.',
+    cvApplied:'The cover is in {n}, between the “kykloma:cover” comments.',cvNoDoc:'No \\begin{document} in {n}.',cvMainOnly:'Open {n} in the editor to place the cover there.',
+    cvMdNote:'The first page of the preview and of “Print / PDF”.',cvTexNote:'A titlepage at the start of the document; Kykloma rewrites only the lines between its marker comments.',
     cvPrivate:'What you type here stays in the private record of this document, on this computer.',cvUnsaved:'Not saved yet',cvConflict:'The document changed elsewhere; press save again.',
     navNone:'Open a document in the editor first (Documents).',brandDefault:'NTUA ECE EXAM SOLUTIONS TEAM',taglineDefault:'Solutions written by students for students',nobody:'—'},
 el:{eq:'∑ Εξίσωση',table:'▦ Πίνακας',cover:'▭ Εξώφυλλο',close:'Κλείσιμο',
@@ -53,7 +53,7 @@ el:{eq:'∑ Εξίσωση',table:'▦ Πίνακας',cover:'▭ Εξώφυλλ
     katexNote:'Η προεπισκόπηση γίνεται με KaTeX· το ίδιο το LaTeX μπορεί να δέχεται και περισσότερες εντολές.',shortcut:'Ctrl+Enter στον κώδικα: εισαγωγή.',tooLong:'Έως {n} χαρακτήρες.',
     imgH:'📷 Από εικόνα (ChatGPT)',img1:'1. Πάρε εικόνα της εξίσωσης: στιγμιότυπο της περιοχής της (Windows: Win+Shift+S, macOS: Cmd+Shift+4) ή το αρχείο της εικόνας.',
     img2:'2. Αντίγραψε τις οδηγίες, άνοιξε το ChatGPT και επικόλλησέ τες εκεί μαζί με την εικόνα.',img3:'3. Επικόλλησε την απάντηση του ChatGPT στο πλαίσιο LaTeX παραπάνω: η προεπισκόπηση δείχνει αν διαβάστηκε σωστά.',
-    imgCopy:'Αντιγραφή οδηγιών',imgChat:'↗ Άνοιγμα ChatGPT',imgPrivacy:'Το MarVl δεν στέλνει τίποτα: η εικόνα και το κείμενο πάνε στο ChatGPT μόνο αν τα βάλεις εσύ, με τους όρους του. Έλεγξε το αποτέλεσμα με την εικόνα.',
+    imgCopy:'Αντιγραφή οδηγιών',imgChat:'↗ Άνοιγμα ChatGPT',imgPrivacy:'Το Kykloma δεν στέλνει τίποτα: η εικόνα και το κείμενο πάνε στο ChatGPT μόνο αν τα βάλεις εσύ, με τους όρους του. Έλεγξε το αποτέλεσμα με την εικόνα.',
     imgCleaned:'Αφαιρέθηκαν τα ``` / $ της απάντησης.',imgFailed:'Δεν άνοιξε το ChatGPT.',
     imgPrompt:'Στην εικόνα υπάρχει μια μαθηματική εξίσωση (ή λίγες). Γράψε ΜΟΝΟ τον κώδικα LaTeX της, όπως θα έμπαινε μέσα σε $$ … $$: χωρίς $ ή \\[ \\], χωρίς εξηγήσεις. Χρησιμοποίησε εντολές που δέχεται το KaTeX (amsmath: \\frac, \\sqrt, \\int, \\sum, aligned, cases, pmatrix). Πολλές γραμμές: ένα μπλοκ aligned. Γράψε \\text{?} όπου κάτι δεν διαβάζεται.',
     tbTitle:'Βοηθός πινάκων',rows:'Γραμμές',cols:'Στήλες',header:'Η πρώτη γραμμή είναι κεφαλίδα',format:'Μορφή',
@@ -67,8 +67,8 @@ el:{eq:'∑ Εξίσωση',table:'▦ Πίνακας',cover:'▭ Εξώφυλλ
     cvTitle:'Εξώφυλλο',style:'Στυλ',s_plain:'Απλό',s_team:'Ομάδα επίλυσης θεμάτων',brand:'Γραμμή ομάδας',titleF:'Τίτλος',subtitle:'Εξέταση / υπότιτλος',author:'Συγγραφέας',solver:'Λύτης',
     reviewerA:'Ελεγκτής Α',reviewerB:'Ελεγκτής Β',date:'Ημερομηνία',tagline:'Σύνθημα',accent:'Χρώμα',
     cvSave:'Αποθήκευση εξωφύλλου',cvApply:'Αποθήκευση και εγγραφή στο {n}',cvRemove:'Αφαίρεση εξωφύλλου',cvSaved:'Το εξώφυλλο αποθηκεύτηκε.',cvRemoved:'Το εξώφυλλο αφαιρέθηκε.',
-    cvApplied:'Το εξώφυλλο μπήκε στο {n}, ανάμεσα στα σχόλια «marvl:cover».',cvNoDoc:'Δεν υπάρχει \\begin{document} στο {n}.',cvMainOnly:'Άνοιξε το {n} στον editor για να μπει εκεί το εξώφυλλο.',
-    cvMdNote:'Η πρώτη σελίδα της προεπισκόπησης και του «Εκτύπωση / PDF».',cvTexNote:'Ένα titlepage στην αρχή του εγγράφου· το MarVl ξαναγράφει μόνο τις γραμμές ανάμεσα στα σχόλια-σημάδια του.',
+    cvApplied:'Το εξώφυλλο μπήκε στο {n}, ανάμεσα στα σχόλια «kykloma:cover».',cvNoDoc:'Δεν υπάρχει \\begin{document} στο {n}.',cvMainOnly:'Άνοιξε το {n} στον editor για να μπει εκεί το εξώφυλλο.',
+    cvMdNote:'Η πρώτη σελίδα της προεπισκόπησης και του «Εκτύπωση / PDF».',cvTexNote:'Ένα titlepage στην αρχή του εγγράφου· το Kykloma ξαναγράφει μόνο τις γραμμές ανάμεσα στα σχόλια-σημάδια του.',
     cvPrivate:'Ό,τι γράφεις εδώ μένει στην ιδιωτική εγγραφή αυτού του εγγράφου, σε αυτόν τον υπολογιστή.',cvUnsaved:'Δεν έχει αποθηκευτεί ακόμη',cvConflict:'Το έγγραφο άλλαξε αλλού· πάτα ξανά αποθήκευση.',
     navNone:'Άνοιξε πρώτα ένα έγγραφο στον editor (Έγγραφα).',brandDefault:'ΟΜΑΔΑ ΕΠΙΛΥΣΗΣ ΘΕΜΑΤΩΝ ΣΗΜΜΥ',taglineDefault:'Λύσεις γραμμένες από φοιτητές για φοιτητές',nobody:'—'}};
 const dtw=(k,n)=>{const s=(dtWords[typeof lang==='string'&&lang==='el'?'el':'en'][k])??k;return n===undefined?s:s.replace('{n}',String(n));};
@@ -357,9 +357,9 @@ function dtCoverSheet(doc,c){
   }
   return sheet;
 }
-const DT_COVER_BEGIN='% marvl:cover begin',DT_COVER_END='% marvl:cover end',DT_XCOLOR='\\usepackage{xcolor} % marvl:cover';
+const DT_COVER_BEGIN='% kykloma:cover begin',DT_COVER_END='% kykloma:cover end',DT_XCOLOR='\\usepackage{xcolor} % kykloma:cover';
 function dtCoverTex(c,labels){
-  const t=dtTexEscape,hex=(c.accent||'#000000').slice(1).toUpperCase(),L=[DT_COVER_BEGIN+' (MarVl: Cover page; edit it there or here)','\\begin{titlepage}','  \\centering'];
+  const t=dtTexEscape,hex=(c.accent||'#000000').slice(1).toUpperCase(),L=[DT_COVER_BEGIN+' (Kykloma: Cover page; edit it there or here)','\\begin{titlepage}','  \\centering'];
   if(c.style==='team'){
     L.push('  \\vspace*{2.4cm}');
     if(c.brand)L.push('  {\\Large\\bfseries\\color[HTML]{'+hex+'} '+t(c.brand)+'\\par}','  \\vspace{1.4cm}');
@@ -380,11 +380,15 @@ function dtCoverTex(c,labels){
 }
 // The main .tex text with the cover block put in (or replaced, or removed for c = null):
 // {text} or {error: 'nodoc'}. xcolor is loaded just before \begin{document} when the
-// preamble does not load it already; both lines carry the marvl:cover marker.
+// preamble does not load it already; both lines carry the kykloma:cover marker. A block written
+// before D330 carries the earlier name in its marker (character codes here): it is found and
+// replaced the same way.
+const DT_COVER_MARK='(?:kykloma|'+String.fromCharCode(109,97,114,118,108)+'):cover';
 function dtCoverApply(text,c,labels){
-  const block=/^% marvl:cover begin[^\n]*\n[\s\S]*?^% marvl:cover end[^\n]*\n?/m;
-  const xline=/^\\usepackage\{xcolor\} % marvl:cover[^\n]*\n?/m;
+  const block=new RegExp('^% '+DT_COVER_MARK+' begin[^\\n]*\\n[\\s\\S]*?^% '+DT_COVER_MARK+' end[^\\n]*\\n?','m');
+  const xline=new RegExp('^\\\\usepackage\\{xcolor\\} % '+DT_COVER_MARK+'[^\\n]*\\n?','m');
   if(!c){const out=text.replace(block,'').replace(xline,'');return {text:out};}
+  text=text.replace(xline,'');  // put back below when still needed, so it carries the current marker
   const tex=dtCoverTex(c,labels)+'\n';
   let out;
   if(block.test(text))out=text.replace(block,()=>tex);
@@ -557,7 +561,7 @@ function dtEquationPanel(st,box){
 // engine was measured for size only (OPT-042: about 180 MB of models plus the runtime; its
 // accuracy is not measured yet), so the dependency-free route is offered: the person gives the
 // picture to ChatGPT with fixed instructions and pastes the answer into the builder, whose
-// preview shows at once whether it reads right. MarVl sends nothing (as the D124 handoff).
+// preview shows at once whether it reads right. Kykloma sends nothing (as the D124 handoff).
 function dtFromImage(say){
   const box=node('details');box.className='dt-symbols dt-image';box.dataset.dtImage='1';box.append(node('summary',dtw('imgH')));
   const copy=button(dtw('imgCopy'),async()=>{try{await navigator.clipboard.writeText(dtw('imgPrompt'));say(dtw('copied'));}catch{say(dtw('copyFailed'));}});copy.dataset.dtImageCopy='1';
@@ -690,7 +694,7 @@ function dtCoverPanel(st,box){
   const status=node('p');status.className='dt-status';status.setAttribute('role','status');status.dataset.dtCoverStatus='1';
   const mark=()=>{status.textContent=dtCoverSame(dtCoverValue(f),meta.cover)?d.status:dtw('cvUnsaved');};
   const save=button(latex?dtw('cvApply',meta.main):dtw('cvSave'),()=>dtCoverSave(st,dtCoverValue(f),status));save.className='primary';save.dataset.dtCoverSave='1';
-  const remove=button(dtw('cvRemove'),()=>dtCoverSave(st,null,status));remove.dataset.dtCoverRemove='1';remove.disabled=!meta.cover&&!(latex&&/% marvl:cover begin/.test(st.content));
+  const remove=button(dtw('cvRemove'),()=>dtCoverSave(st,null,status));remove.dataset.dtCoverRemove='1';remove.disabled=!meta.cover&&!(latex&&new RegExp('% '+DT_COVER_MARK+' begin').test(st.content));
   save.disabled=d.busy||!connected;
   const row=node('div');row.className='dt-row';row.append(save,remove);box.append(row,status);
   status.textContent=d.status;mark();

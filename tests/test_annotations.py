@@ -174,7 +174,7 @@ class FoldersAndRoutes(unittest.TestCase):
             host, port = self.server.server_address[:2]
             def call(path, body, origin=True):
                 c = http.client.HTTPConnection(host, port, timeout=10)
-                headers = {'X-Marvl-Session': self.server.secret, 'Host': '%s:%d' % (host, port), 'Content-Type': 'application/json'}
+                headers = {'X-Kykloma-Session': self.server.secret, 'Host': '%s:%d' % (host, port), 'Content-Type': 'application/json'}
                 if origin:
                     headers['Origin'] = self.server.origin
                 c.request('POST', path, json.dumps(body).encode(), headers)

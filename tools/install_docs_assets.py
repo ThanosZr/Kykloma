@@ -14,7 +14,7 @@ from kykloma.documents.assets import Assets
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--root', help='MarVl data root (default: the usual per-user folder)')
+    parser.add_argument('--root', help='Kykloma data root (default: the usual per-user folder)')
     args = parser.parse_args(argv)
     status = Assets(args.root).install()
     status.pop('job', None)

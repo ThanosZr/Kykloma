@@ -71,7 +71,7 @@ def headless(browser, server, root):
         root_view = page.locator('.inbox-root')
         expect(root_view.locator('.inbox-entry')).to_have_count(2)
         program = root_view.locator('.inbox-entry', has_text='setup.exe')
-        expect(program.locator('.inbox-warning')).to_contain_text('MarVl never runs it')
+        expect(program.locator('.inbox-warning')).to_contain_text('Kykloma never runs it')
         require(program.get_by_role('button', name='Preview').count() == 0, 'no preview of a program')
         entry = root_view.locator('.inbox-entry', has_text='Θέματα 2024.pdf')
         expect(entry.locator('.inbox-meta')).to_contain_text('PDF')
@@ -133,7 +133,7 @@ def headless(browser, server, root):
         expect(page.locator('#settings-status')).to_have_text('Saved locally')
         page.locator('#settings-close').click()
         page.locator('#forum').click()
-        expect(page.locator('.forum-root')).to_contain_text('Links open in the MarVl Forum window')
+        expect(page.locator('.forum-root')).to_contain_text('Links open in the Kykloma Forum window')
         expect(page.locator('.forum-root')).to_contain_text('Downloads of the Forum window go to the Inbox')
         page.locator('#lang').select_option('el')
         expect(page.locator('#inbox')).to_have_text('Εισερχόμενα (3)')
@@ -178,7 +178,7 @@ def forum_window(exe):
     Offer.data = pdf_fixture()
     site = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Offer)
     threading.Thread(target=site.serve_forever, daemon=True).start()
-    with tempfile.TemporaryDirectory(prefix='marvl-forum-e2e-') as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-forum-e2e-') as root:
         window, inbox = ForumWindow(root), Inbox(root)
         t0 = time.monotonic()
         require(window.open(exe, 'http://127.0.0.1:%d/' % site.server_port, keep=False) == 'started', 'Forum window started')
@@ -242,7 +242,7 @@ def main():
     if args.part in ('headless', 'all'):
         from playwright.sync_api import sync_playwright
         from tools.synthetic_cache import offline_public_sources, seed
-        with tempfile.TemporaryDirectory(prefix='marvl-inbox-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+        with tempfile.TemporaryDirectory(prefix='kykloma-inbox-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
             seed(root)
             browser = launch_engine(playwright)
             try:
@@ -253,7 +253,7 @@ def main():
     if args.part in ('forum-window', 'all'):
         from kykloma.api.launcher import find_browser
         exe = find_browser()
-        require(exe is not None, 'no Chromium browser found (MARVL_BROWSER)')
+        require(exe is not None, 'no Chromium browser found (KYKLOMA_BROWSER)')
         report['forum_window'] = forum_window(exe)
     print(json.dumps(report, ensure_ascii=False))
     return 0

@@ -1,4 +1,4 @@
-"""python -m kykloma.infra serve|collect|check (see kykloma/infra/__init__.py and docs/MARVL_INFRA.md)."""
+"""python -m kykloma.infra serve|collect|check (see kykloma/infra/__init__.py and docs/KYKLOMA_INFRA.md)."""
 import argparse
 import json
 import sys
@@ -7,7 +7,7 @@ from kykloma.infra import server, store
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog='python -m kykloma.infra', description="KyKloMA's infrastructure service (grade statistics).")
+    p = argparse.ArgumentParser(prog='python -m kykloma.infra', description="Kykloma's infrastructure service (grade statistics).")
     sub = p.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('serve', help='serve the well-known file and the statistics')
     s.add_argument('--data', required=True)

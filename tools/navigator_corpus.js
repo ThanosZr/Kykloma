@@ -1,7 +1,7 @@
 'use strict';
 // USER D216: the Greek Navigator corpus (fixtures/navigator_greek_corpus.json) answered by the
 // Navigator of a web folder, without a browser: the success rate per group and the answer time
-// (MARVL_OPTIMIZATION.md OPT-050). Developer tool, never in CI; the contract that keeps the
+// (KYKLOMA_OPTIMIZATION.md OPT-050). Developer tool, never in CI; the contract that keeps the
 // result is tests/test_navigator_greek_js.js.
 //
 //   node tools/navigator_corpus.js                  # web/ of this checkout
@@ -10,7 +10,7 @@
 //   node tools/navigator_corpus.js --timing         # also OPT-045/OPT-046 style timings
 //   node tools/navigator_corpus.js --json           # one JSON line
 //   node tools/navigator_corpus.js --server URL --session S [--floor F] [--items]
-//        # D222: the chosen model of a running MarVl answers what the rules did not understand
+//        # D222: the chosen model of a running Kykloma answers what the rules did not understand
 //        # (tools/navigator_model_eval.py starts the server); --items prints every request's result
 //
 // An answer's outcome tokens: intent:<id>, course:<title> (navBest), guide:<id>, feature:<id>,
@@ -26,9 +26,9 @@ const corpus = JSON.parse(fs.readFileSync(option('--corpus', path.join(root, 'fi
 const real = JSON.parse(fs.readFileSync(path.join(root, 'fixtures/catalogue_courses.json'), 'utf8'));
 const server = option('--server', null), session = option('--session', null), floor = option('--floor', null);
 const modelMs = { targets: [], rank: [] };
-// D222: with --server, the model's routes go to a real MarVl (its session), the rest stays a stub.
+// D222: with --server, the model's routes go to a real Kykloma (its session), the rest stays a stub.
 async function realApi(p, body) {
-  const r = await fetch(server + p, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Marvl-Session': session, 'Content-Type': 'application/json', Origin: server }, body: body === undefined ? undefined : JSON.stringify(body) });
+  const r = await fetch(server + p, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Kykloma-Session': session, 'Content-Type': 'application/json', Origin: server }, body: body === undefined ? undefined : JSON.stringify(body) });
   if (!r.ok) { const e = Error('request failed'); e.status = r.status; throw e; }
   const out = await r.json();
   if (p.endsWith('/targets')) modelMs.targets.push(out.ms); else if (p.endsWith('/rank')) modelMs.rank.push(out.ms);

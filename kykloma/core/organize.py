@@ -1,7 +1,7 @@
 """Private organization of the exam files of the public repository (T007 slice 4, D122).
 
 The exam repository (`ece-ntua-exam-solutions/Problems-Solutions`, R001) is read-only for
-MarVl: nothing here changes it. A person can still rename a file and place it under another
+Kykloma: nothing here changes it. A person can still rename a file and place it under another
 course, year or period for themselves; each such change is one item of this private record,
 keyed by the file's path in the repository and its Git blob, and applied over the public
 snapshot in the interface. The same items give the proposal a maintainer could apply in the

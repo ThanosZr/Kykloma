@@ -178,7 +178,7 @@ def run(browser, server, root):
         page.locator('.forum-course', has_text='Γραμμική Άλγεβρα').get_by_role('button', name='Discussions').click()
         wait_js(page, '() => document.querySelector(".forum-root .planner-status")?.textContent === "Opened in your browser."')
         require(opened[-1] == FORUM + '/viewtopic.php?t=42', 'course link opened: %r' % opened[-1])
-        status = page.evaluate('''u => fetch('/api/open-external', {method: 'POST', headers: {'X-Marvl-Session': session, 'Content-Type': 'application/json'},
+        status = page.evaluate('''u => fetch('/api/open-external', {method: 'POST', headers: {'X-Kykloma-Session': session, 'Content-Type': 'application/json'},
                                                                     body: JSON.stringify({url: u})}).then(r => r.status)''', 'https://other.example.org/x')
         require(status == 400, 'a link on another host is refused (%s)' % status)
         page.locator('#courses button[data-cm-course]', has_text='Γραμμική Άλγεβρα').first.click()
@@ -205,7 +205,7 @@ def run(browser, server, root):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-navigator-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-navigator-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

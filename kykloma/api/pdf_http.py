@@ -46,7 +46,7 @@ def pdf_bytes(server, ref):
 
 
 def external_pdf(handler, payload):
-    """USER D231 (3): a ticket for Chromium's own viewer, only while MarVl's renderer is missing."""
+    """USER D231 (3): a ticket for Chromium's own viewer, only while Kykloma's renderer is missing."""
     if set(payload) != {'ref'}:
         return handler.deny(400)
     record = getattr(handler, 'window_context', None)

@@ -1,11 +1,11 @@
-"""OPT-030 control arm: Chromium's own cost of a separate window, apart from MarVl's views.
+"""OPT-030 control arm: Chromium's own cost of a separate window, apart from Kykloma's views.
 
 The window soak (`tools.window_soak`) opens separate windows by detaching views, moves the
 views into them and back, and closes them. This probe keeps the same session state (the
 same N course views open in the main window, never moved) and only opens empty separate
 windows the way the product does: a trusted click runs `window.open('/viewhost.html')`, the
 page pings the main workspace, and the main workspace closes it because no view is waiting
-for it (`marvlAuxReady` without a host). So each cycle is window creation, the document and
+for it (`kyklomaAuxReady` without a host). So each cycle is window creation, the document and
 its six sub-resources, the ping, and the close; no panel moves, no attach and no listeners.
 
 Samples use the soak's settled snapshot (GC, critical pressure purge, per-role PSS and, with
@@ -17,7 +17,7 @@ window count. The test-only button is created over DevTools; nothing is added to
 (the product cycle renders the main workspace about three times per window: detach, attach,
 return); with `--windows 0` no window is opened, so the cycle is the renders alone.
 `--hold-ms N` keeps each empty window open N ms with a bare section and an empty panel
-element in it (no MarVl docking code, no view, no head), the way a product window stays
+element in it (no Kykloma docking code, no view, no head), the way a product window stays
 open during a cycle, before the probe closes it.
 """
 import argparse
@@ -40,7 +40,7 @@ BUTTON_JS = '''()=>{
 
 
 HOLD_JS = '''(ms)=>{window.__probeHeld=0;
-    globalThis.marvlAuxReady=function(w){
+    globalThis.kyklomaAuxReady=function(w){
         try{const d=w.document,s=d.createElement("section"),p=d.createElement("div");s.className="dock-group dock-window";p.className="panel";s.append(p);d.getElementById("aux-root").replaceChildren(s);}catch{}
         setTimeout(()=>{try{w.close()}catch{} window.__probeHeld++;},ms);};}'''
 

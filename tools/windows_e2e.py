@@ -24,7 +24,7 @@ from tools.synthetic_cache import offline_public_sources, seed
 def main():
     from playwright.sync_api import expect, sync_playwright
     out = {}
-    with tempfile.TemporaryDirectory(prefix='marvl-window-e2e-') as directory, sync_playwright() as pw, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-window-e2e-') as directory, sync_playwright() as pw, offline_public_sources():
         root = Path(directory).resolve(strict=True)
         refs = seed(root)
         browser = launch_engine(pw)
@@ -86,7 +86,7 @@ def main():
                 page.locator('#left .org-file').filter(has_text='alpha.pdf').get_by_role('button', name='Preview PDF').click()
                 expect(page.locator('#left .panel')).to_have_attribute('data-pdf-ready', '1:100', timeout=40000)
                 doc = page.locator('#left .panel').get_attribute('data-panel-view')
-                page.evaluate('id=>{dockMounts.get(id).panel.__marvlNode="same"}', doc)
+                page.evaluate('id=>{dockMounts.get(id).panel.__kyklomaNode="same"}', doc)
 
                 # Separate window via ⧉: the same mounted view moves into /viewhost.html.
                 start = time.perf_counter()
@@ -95,7 +95,7 @@ def main():
                 aux = popup.value
                 expect(aux.locator(f'.panel[data-panel-view="{doc}"]')).to_have_attribute('data-pdf-ready', '1:100')
                 out['detach_to_attached_ms'] = round((time.perf_counter() - start) * 1000, 2)
-                assert page.evaluate('id=>dockMounts.get(id).panel.__marvlNode', doc) == 'same'
+                assert page.evaluate('id=>dockMounts.get(id).panel.__kyklomaNode', doc) == 'same'
                 state = aux.evaluate('[location.pathname,location.search,location.hash,sessionStorage.length,localStorage.length,document.cookie]')
                 assert state == ['/viewhost.html', '', '', 0, 0, ''], state
                 assert server.secret not in aux.content()

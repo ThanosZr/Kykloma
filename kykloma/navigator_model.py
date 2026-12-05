@@ -13,10 +13,10 @@ click (``POST /api/navigator-model/install``, a job), from the pinned Hugging Fa
 and nothing is written unless every file has its pinned size and SHA-256; files are replaced
 atomically into ``<root>/cache/models/<id>`` (public, re-downloadable data). A model whose
 pins are not recorded yet cannot be installed. The runtime is ``onnxruntime``, ``tokenizers``
-and ``numpy``, installed by the person (``pip install ".[navigator]"``); MarVl never installs a
+and ``numpy``, installed by the person (``pip install ".[navigator]"``); Kykloma never installs a
 Python package. Loaded models are unloaded after IDLE_S seconds without a request.
 
-``MARVL_NAVIGATOR_FAKE_MODEL=1`` adds a model ``test-fake`` (MOCK, no weights: a hashed bag of
+``KYKLOMA_NAVIGATOR_FAKE_MODEL=1`` adds a model ``test-fake`` (MOCK, no weights: a hashed bag of
 skeleton words) for tests and browser checks only; it is never offered otherwise.
 """
 import hashlib
@@ -73,7 +73,7 @@ FAKE = 'test-fake'
 
 
 def fake_enabled():
-    return os.environ.get('MARVL_NAVIGATOR_FAKE_MODEL') == '1'
+    return os.environ.get('KYKLOMA_NAVIGATOR_FAKE_MODEL') == '1'
 
 
 def models():
@@ -94,7 +94,7 @@ def download_bytes(spec):
 
 def runtime_missing(find=importlib.util.find_spec):
     """The Python packages of the runtime that are not installed (imports nothing). USER D240:
-    a runtime installed in MarVl's own folder (kykloma.model_runtime) is put on the path first."""
+    a runtime installed in Kykloma's own folder (kykloma.model_runtime) is put on the path first."""
     from kykloma import model_runtime
     model_runtime.activate()
     return [name for name in RUNTIME if find(name) is None]
@@ -337,7 +337,7 @@ class NavigatorModels:
                 job['state'], job['error'] = 'failed', str(error)
             except (OSError, ValueError, KeyError) as error:
                 job['state'], job['error'] = 'failed', type(error).__name__ + (': ' + str(error)[:120] if isinstance(error, ValueError) else '')
-        threading.Thread(target=run, name='marvl-navigator-model-install', daemon=True).start()
+        threading.Thread(target=run, name='kykloma-navigator-model-install', daemon=True).start()
         return self.job_state()
 
     def job_state(self):
@@ -436,7 +436,7 @@ class NavigatorModels:
             scores = (vectors @ np.array(q, dtype=np.float32)).tolist() if np is not None else [_dot(q, v) for v in vectors]
             # D225: a target may have several passages ('id@n'); it scores its best one. Each result
             # also says how far it stands above this request's scores over all targets (z), which
-            # separates a request about MarVl from one that is not better than the bare similarity.
+            # separates a request about Kykloma from one that is not better than the bare similarity.
             best = {}
             for x, i in zip(scores, ids):
                 base = i.split('@', 1)[0]

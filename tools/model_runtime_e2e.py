@@ -1,4 +1,4 @@
-"""The models' runtime installed from inside MarVl, in a Python without it (USER D240).
+"""The models' runtime installed from inside Kykloma, in a Python without it (USER D240).
 
 REAL: a fresh virtual environment (only pip in it) runs kykloma.model_runtime.install (pip with the
 pinned hashes of requirements-models.txt into kykloma/model-runtime), puts the folder on the path and

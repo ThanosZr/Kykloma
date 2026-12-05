@@ -108,8 +108,8 @@ class Parser(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / 'doc'
         self.root.mkdir()
-        (self.root / '.marvl').mkdir()
-        self.path = self.root / '.marvl' / 'sync.gz'
+        (self.root / '.kykloma').mkdir()
+        self.path = self.root / '.kykloma' / 'sync.gz'
         self.path.write_bytes(gzip.compress(fixture(self.root).encode('utf-8')))
 
     def tearDown(self):
@@ -220,18 +220,18 @@ class Parser(unittest.TestCase):
         self.assertGreater(outcomes['answered'], 1500, outcomes)
 
     def test_bounds(self):
-        big = self.root / '.marvl' / 'big.gz'
+        big = self.root / '.kykloma' / 'big.gz'
         big.write_bytes(gzip.compress(b'SyncTeX Version:1\nContent:\n' + b'x' * (synctex.MAX_LINE + 1) + b'\n'))
         with self.assertRaises(synctex.SyncError):
             synctex.load(big, self.root)
-        version = self.root / '.marvl' / 'v.gz'
+        version = self.root / '.kykloma' / 'v.gz'
         version.write_bytes(gzip.compress(b'SyncTeX Version:2\n'))
         with self.assertRaises(synctex.SyncError):
             synctex.load(version, self.root)
         old = synctex.MAX_TEXT
         try:
             synctex.MAX_TEXT = 1000  # a "bomb": far more text than its compressed size
-            bomb = self.root / '.marvl' / 'bomb.gz'
+            bomb = self.root / '.kykloma' / 'bomb.gz'
             bomb.write_bytes(gzip.compress(b'SyncTeX Version:1\nContent:\n' + b'!1\n' * 5000))
             self.assertLess(bomb.stat().st_size, 1000)
             with self.assertRaises(synctex.SyncError):
@@ -239,14 +239,14 @@ class Parser(unittest.TestCase):
         finally:
             synctex.MAX_TEXT = old
         with self.assertRaises(FileNotFoundError):
-            synctex.load(self.root / '.marvl' / 'missing.gz', self.root)
+            synctex.load(self.root / '.kykloma' / 'missing.gz', self.root)
         if POSIX:
-            link = self.root / '.marvl' / 'link.gz'
+            link = self.root / '.kykloma' / 'link.gz'
             link.symlink_to(self.path)
             with self.assertRaises(FileNotFoundError):
                 synctex.load(link, self.root)
         # A path through a dot folder or outside the folder is not a project file.
-        self.assertIsNone(synctex._inside(self.root, str(self.root / '.marvl' / 'x.tex')))
+        self.assertIsNone(synctex._inside(self.root, str(self.root / '.kykloma' / 'x.tex')))
         self.assertIsNone(synctex._inside(self.root, str(self.root.parent / 'x.tex')))
         self.assertEqual(synctex._inside(self.root, 'sub/../main.tex'), 'main.tex')
 
@@ -257,9 +257,9 @@ class DocumentsSync(unittest.TestCase):
         self.docs = Documents(Path(self.temp.name) / 'data')
         self.doc = create(self.docs, format='latex')
         self.folder, _ = self.docs.compile_target(self.doc['id'])
-        (self.folder / '.marvl').mkdir(exist_ok=True)
+        (self.folder / '.kykloma').mkdir(exist_ok=True)
         self.pdf = 'a' * 64
-        (self.folder / '.marvl' / ('sync-%s.gz' % self.pdf)).write_bytes(gzip.compress(fixture(self.folder).encode('utf-8')))
+        (self.folder / '.kykloma' / ('sync-%s.gz' % self.pdf)).write_bytes(gzip.compress(fixture(self.folder).encode('utf-8')))
 
     def tearDown(self):
         self.temp.cleanup()
@@ -317,7 +317,7 @@ class HTTP(unittest.TestCase):
         self.server = Server(self.temp.name)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
-        self.write = {'X-Marvl-Session': self.server.secret, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
+        self.write = {'X-Kykloma-Session': self.server.secret, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
 
     def tearDown(self):
         self.server.shutdown()
@@ -344,7 +344,7 @@ class HTTP(unittest.TestCase):
         self.assertTrue(out['document']['id'].startswith('doc-'))
         self.assertEqual(self.post('/api/documents/to-latex', {'id': md['id'], 'body': 'x', 'lang': 'el'})[0], 400)
         self.assertEqual(self.post('/api/documents/to-latex', {'id': md['id'], 'body': 'x', 'lang': 'el', 'create': False},
-                                   {k: v for k, v in self.write.items() if k != 'X-Marvl-Session'})[0], 403)
+                                   {k: v for k, v in self.write.items() if k != 'X-Kykloma-Session'})[0], 403)
         doc = out['document']
         req = {'id': doc['id'], 'pdf': 'a' * 64, 'op': 'view', 'path': 'main.tex', 'line': 1}
         self.assertEqual(self.post('/api/documents/synctex', req)[0], 404)  # never compiled
@@ -379,7 +379,7 @@ SOLUTION_MD = textwrap.dedent('''\
 
     **Μάθημα:** Κυκλώματα · **Εξέταση:** Φεβρουάριος 2024
 
-    > Ιδιωτικό πρόχειρο λύσης στο MarVl.
+    > Ιδιωτικό πρόχειρο λύσης στο Kykloma.
 
     ## Θέμα 2
 
@@ -416,7 +416,7 @@ SOLUTION_MD = textwrap.dedent('''\
 
     ---
 
-    Δες [το MarVl](https://github.com/ThanosZr/marvl) και ![σχήμα](fig.png). Ειδικά: \\\\ _ ~ ^ { } \\R
+    Δες [το Kykloma](https://github.com/ThanosZr/M-KyKloMA) και ![σχήμα](fig.png). Ειδικά: \\\\ _ ~ ^ { } \\R
     ''')
 
 
@@ -455,7 +455,7 @@ class RealCompile(unittest.TestCase):
         self.put(doc, 'part.tex', 'Κείμενο από το δεύτερο αρχείο της λύσης.\n\n\\newpage\nΣελίδα δύο της λύσης.\n')
         result = self.compile(doc)
         folder, _ = self.docs.compile_target(doc['id'])
-        self.assertTrue((folder / '.marvl' / ('sync-%s.gz' % result['pdf'])).is_file())
+        self.assertTrue((folder / '.kykloma' / ('sync-%s.gz' % result['pdf'])).is_file())
         lines = main.split('\n')
         for needle in ('\\section*{Θέμα 2}', 'I = \\frac{V}{R}', '\\section*{Δεύτερο αρχείο}'):
             n = next(k for k, l in enumerate(lines, 1) if needle in l)
@@ -490,7 +490,7 @@ class RealCompile(unittest.TestCase):
         self.put(doc, 'part.tex', 'Αλλαγμένο κείμενο.\n\n\\newpage\nΣελίδα δύο.\n')
         again = self.compile(doc)
         self.assertNotEqual(again['pdf'], result['pdf'])
-        self.assertEqual(sorted(p.name for p in (folder / '.marvl').glob('sync-*.gz')), ['sync-%s.gz' % again['pdf']])
+        self.assertEqual(sorted(p.name for p in (folder / '.kykloma').glob('sync-*.gz')), ['sync-%s.gz' % again['pdf']])
         with self.assertRaises(KeyError):
             self.docs.synctex({'id': doc['id'], 'pdf': result['pdf'], 'op': 'view', 'path': 'main.tex', 'line': 1})
 

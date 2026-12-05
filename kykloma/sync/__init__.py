@@ -58,7 +58,7 @@ class PublicTransport:
 
     def _get(self, url, ctx, etag=None, limit=MAX_BYTES):
         # Callers construct URLs exclusively from the fixed source registry.
-        headers = {'User-Agent': 'MarVl-public-reader', 'Accept-Encoding': 'identity'}
+        headers = {'User-Agent': 'Kykloma-public-reader', 'Accept-Encoding': 'identity'}
         if etag:
             headers['If-None-Match'] = etag
         for attempt in range(self.attempts):

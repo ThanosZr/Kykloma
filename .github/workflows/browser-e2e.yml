@@ -1,11 +1,11 @@
-name: MarVl desktop browser acceptance
+name: Kykloma desktop browser acceptance
 # USER D129 (28/11/2026): the repository is public, so GitHub-hosted runners cost nothing and
-# CI runs again on every push to a lab-marvl-* branch (D079's manual-only rule was for the
+# CI runs again on every push to a lab-kykloma-* branch (D079's manual-only rule was for the
 # private repository's allowance); a manual run (Actions > Run workflow) stays possible.
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
+    branches: ['lab-kykloma-*']  # USER D302, D310: the lab branches under the app's name
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -56,7 +56,7 @@ jobs:
         run: python -m tools.settings_e2e
       - name: Local Navigator (R53) and Forum links (R54), proposals only, offline
         run: python -m tools.navigator_e2e
-      - name: What MarVl does (D216) and the Navigator in Greek, tutorials by keyboard, offline
+      - name: What Kykloma does (D216) and the Navigator in Greek, tutorials by keyboard, offline
         run: python -m tools.features_e2e
       - name: The Navigator's optional model (D222) with the MOCK model, GPU planned (D223), offline
         run: python -m tools.navmodel_e2e
@@ -88,7 +88,7 @@ jobs:
         run: python -m tools.grouping_e2e
       - name: Themes, light, dark and the system's, in every window (D2; offline, headless)
         run: python -m tools.theme_e2e
-      - name: The new KyKloMA shell beside MarVl's own (D3; offline, headless)
+      - name: The new shell beside the classic one (D3; offline, headless)
         run: python -m tools.shell_e2e
       - name: T007 slice 8 find/replace, source <-> preview, Markdown -> LaTeX (D144); compile and SyncTeX only where TeX is installed, offline
         run: python -m tools.edittools_e2e
@@ -135,7 +135,7 @@ jobs:
         run: python -m tools.live_sync --annotate-unavailable
 
   # USER D256/D257: every browser is one of three engines (Chromium; Firefox's Gecko; WebKit:
-  # Safari, and the system web view that MarVl's own window uses on macOS and Linux), so the
+  # Safari, and the system web view that Kykloma's own window uses on macOS and Linux), so the
   # same acceptance runs in Firefox and WebKit, WebKit also on macOS with the portable PDF
   # renderer. Chromium-only instruments (DevTools heap/DOM counters and accessibility tree,
   # long tasks, the test library's clipboard grant) are skipped there, never faked
@@ -156,7 +156,7 @@ jobs:
     timeout-minutes: 40
     env:
       PYTHONUTF8: '1'
-      MARVL_E2E_ENGINE: ${{ matrix.engine }}
+      KYKLOMA_E2E_ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -182,7 +182,7 @@ jobs:
       - name: Local Navigator and Forum links (${{ matrix.engine }})
         if: runner.os == 'Linux'
         run: python -m tools.navigator_e2e
-      - name: What MarVl does and the Navigator in Greek (${{ matrix.engine }})
+      - name: What Kykloma does and the Navigator in Greek (${{ matrix.engine }})
         if: runner.os == 'Linux'
         run: python -m tools.features_e2e
       - name: The Navigator's optional model (MOCK) (${{ matrix.engine }})
@@ -221,7 +221,7 @@ jobs:
       - name: Themes, light, dark and the system's (${{ matrix.engine }})
         if: runner.os == 'Linux'
         run: python -m tools.theme_e2e
-      - name: The new KyKloMA shell (${{ matrix.engine }})
+      - name: The new Kykloma shell (${{ matrix.engine }})
         if: runner.os == 'Linux'
         run: python -m tools.shell_e2e
       - name: Find/replace, source and preview, Markdown to LaTeX (${{ matrix.engine }})
@@ -245,7 +245,7 @@ jobs:
       - name: Local Navigator and Forum links (webkit, macOS)
         if: runner.os == 'macOS'
         run: python -m tools.navigator_e2e
-      - name: What MarVl does and the Navigator in Greek (webkit, macOS)
+      - name: What Kykloma does and the Navigator in Greek (webkit, macOS)
         if: runner.os == 'macOS'
         run: python -m tools.features_e2e
       - name: Local search, greeklish, Inbox to documents (webkit, macOS)
@@ -257,7 +257,7 @@ jobs:
       - name: Themes, light, dark and the system's (webkit, macOS)
         if: runner.os == 'macOS'
         run: python -m tools.theme_e2e
-      - name: The new KyKloMA shell (webkit, macOS)
+      - name: The new Kykloma shell (webkit, macOS)
         if: runner.os == 'macOS'
         run: python -m tools.shell_e2e
       - name: Tab strip and tab groups (webkit, macOS)
@@ -276,7 +276,7 @@ jobs:
         if: runner.os == 'macOS'
         run: python -m tools.pdf_portable_e2e
 
-  # USER D256/D257: MarVl's own window with the system's web view (pywebview, optional,
+  # USER D256/D257: Kykloma's own window with the system's web view (pywebview, optional,
   # requirements-window.txt): WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux. A
   # real start to a usable workspace (the bootstrap profile), then closed; and on Linux the
   # automatic choice with no Chromium on the PATH.
@@ -290,7 +290,7 @@ jobs:
     timeout-minutes: 15
     env:
       PYTHONUTF8: '1'
-      MARVL_STARTUP_PROFILE: '1'
+      KYKLOMA_STARTUP_PROFILE: '1'
     defaults:
       run:
         shell: bash
@@ -306,7 +306,7 @@ jobs:
         if: runner.os != 'Linux'
         run: |
           python -m pip install --no-deps -r requirements-window.txt
-          echo "MARVL_PY=python" >> "$GITHUB_ENV"
+          echo "KYKLOMA_PY=python" >> "$GITHUB_ENV"
       - name: The window's packages on Linux (the system's PyGObject and WebKitGTK, pinned wheels)
         if: runner.os == 'Linux'
         run: |
@@ -314,12 +314,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-gi gir1.2-webkit2-4.1 gir1.2-gtk-3.0 xvfb
           /usr/bin/python3 -m venv --system-site-packages "$RUNNER_TEMP/wv"
           "$RUNNER_TEMP/wv/bin/python" -m pip install --no-deps -r requirements-window.txt
-          echo "MARVL_PY=$RUNNER_TEMP/wv/bin/python" >> "$GITHUB_ENV"
-      - name: MarVl in its own window, to a usable workspace
+          echo "KYKLOMA_PY=$RUNNER_TEMP/wv/bin/python" >> "$GITHUB_ENV"
+      - name: Kykloma in its own window, to a usable workspace
         run: |
           mkdir -p "$RUNNER_TEMP/smoke"
           run() { if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1600x1000x24" "$@"; else "$@"; fi; }
-          MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke" run "$MARVL_PY" -m kykloma --window --smoke-browser --lang el | tee window.txt
+          KYKLOMA_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke" run "$KYKLOMA_PY" -m kykloma --window --smoke-browser --lang el | tee window.txt
           grep -q "readiness confirmed (own window" window.txt
           grep -q '"spawn_to_usable_ms"' window.txt
       # USER D257: the first start above pays the system web view's first start on a fresh
@@ -328,15 +328,15 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/smoke-warm"
           run() { if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1600x1000x24" "$@"; else "$@"; fi; }
-          MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke-warm" run "$MARVL_PY" -m kykloma --window --smoke-browser --lang el | tee warm.txt
+          KYKLOMA_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke-warm" run "$KYKLOMA_PY" -m kykloma --window --smoke-browser --lang el | tee warm.txt
           grep -q "readiness confirmed (own window" warm.txt
           grep -q '"spawn_to_usable_ms"' warm.txt
       - name: No Chromium on the PATH, the automatic choice (Linux)
         if: runner.os == 'Linux'
         run: |
           mkdir -p "$RUNNER_TEMP/smoke2"
-          xvfb-run -a -s "-screen 0 1600x1000x24" env PATH="$RUNNER_TEMP/wv/bin" MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke2" "$MARVL_PY" -m kykloma --smoke-browser 2>&1 | tee auto.txt
-          grep -q "No Chromium-family browser found: MarVl opens in its own window" auto.txt
+          xvfb-run -a -s "-screen 0 1600x1000x24" env PATH="$RUNNER_TEMP/wv/bin" KYKLOMA_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke2" "$KYKLOMA_PY" -m kykloma --smoke-browser 2>&1 | tee auto.txt
+          grep -q "No Chromium-family browser found: Kykloma opens in its own window" auto.txt
           grep -q "readiness confirmed (own window: gtk)" auto.txt
 
   # OPT-030 long session: 100 detach/return cycles per cell of 1/2/4 separate windows x

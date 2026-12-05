@@ -52,7 +52,7 @@ header #exit{--accent:var(--k-dc2626);--icon:"⏻";color:var(--k-17344d)}
 .course-context>.course-guide{--accent:var(--k-7c3aed);--icon:"📖"}.course-context>.course-favorite{--accent:var(--k-d97706);color:var(--k-b45309)}.course-context>.course-favorite::before{display:none}
 .course-context>.course-forum{--accent:var(--k-b45309);--icon:"📰"}.course-context>.course-chat{--accent:var(--k-059669);--icon:"💬"}.course-context>.org-folder{--accent:var(--k-a16207)}.course-context>.org-folder::before{display:none}
 
-/* USER D212: a MarVl logo instead of "Open Engineering Workspace"; the tabs (and their groups) sit in
+/* USER D212: a Kykloma logo instead of "Open Engineering Workspace"; the tabs (and their groups) sit in
    the top bar like Chrome's; the toolbar is a row of small icon buttons on its right. The words stay
    in the buttons (their accessible names and tooltips); only their size changes. The bar is a quiet
    light blue ("πιο διακριτικό προς γαλάζιο"), the active tab the colour of the page below it. */
@@ -114,7 +114,7 @@ html[data-font=legible] aside nav button{font-size:.86rem}
 #courses button{font-weight:400}
 aside nav button.menu-dragging{opacity:.45}
 aside nav button.menu-drop{outline:2px dashed var(--accent);outline-offset:2px}
-/* The header's open menus (View, windows) above MarVl's in-app windows, whose z-index grows as
+/* The header's open menus (View, windows) above Kykloma's in-app windows, whose z-index grows as
    they are brought forward (found by the grouping e2e, USER D249: an in-app window covered
    "Gather every window here"); the header itself stays below them. */
 header .view-menu-body{z-index:100000}

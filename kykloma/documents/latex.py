@@ -20,8 +20,8 @@ children). Original notice of that repository:
     THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Not ported: its own HTTP server and page (S002: a controlled adapter, not a second server or
-editor), Ghostscript greyscale, EPS heuristics. Added for MarVl: a compile runs only on an
-explicit request, on a MarVl-created project folder, one at a time, with shell escape off
+editor), Ghostscript greyscale, EPS heuristics. Added for Kykloma: a compile runs only on an
+explicit request, on a Kykloma-created project folder, one at a time, with shell escape off
 (``-no-shell-escape``; MiKTeX ``--disable-write18``) and, on TeX Live, kpathsea's paranoid
 file access (``openin_any=p``, ``openout_any=p``: no absolute paths, no parent directories,
 no dot files), bounded terminal output, a per-pass and a total deadline, and a cancel that
@@ -40,6 +40,8 @@ import sys
 import threading
 import time
 from uuid import uuid4
+
+from kykloma import legacy
 
 ENGINES = (('xelatex', 'XeLaTeX'), ('pdflatex', 'pdfLaTeX'), ('lualatex', 'LuaLaTeX'))
 ENGINE_NAMES = dict(ENGINES)
@@ -119,7 +121,7 @@ def platform_name():
 
 
 def folder_bytes(root):
-    """Bytes of the regular files under root, links not followed, dot entries (.marvl, which
+    """Bytes of the regular files under root, links not followed, dot entries (.kykloma, which
     TeX may not write under openout_any=p) skipped; at most WATCH_ENTRIES entries looked at."""
     total, seen, stack = 0, 0, [str(root)]
     while stack:
@@ -202,10 +204,10 @@ def _hint(msg):
         return H('Δεν βρέθηκε το αρχείο «%s». Έλεγξε το όνομα και τον φάκελο.' % m.group(1),
                  'The file "%s" was not found. Check its name and folder.' % m.group(1))
     if 'monospace font does not contain' in msg:  # D158: \texttt / verbatim in a Greek document
-        return H('Η γραμματοσειρά σταθερού πλάτους (\\texttt, verbatim) δεν έχει ελληνικά. Τα νέα έγγραφα του MarVl την ορίζουν· σε παλιότερο '
+        return H('Η γραμματοσειρά σταθερού πλάτους (\\texttt, verbatim) δεν έχει ελληνικά. Τα νέα έγγραφα του Kykloma την ορίζουν· σε παλιότερο '
                  'βάλε μετά το \\setotherlanguage: \\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase] και '
                  '\\newfontfamily\\greekfonttt{DejaVu Sans Mono}[Scale=MatchLowercase] (στα Windows: Consolas).',
-                 'The monospaced font (\\texttt, verbatim) has no Greek. New MarVl documents set one; in an older one add after '
+                 'The monospaced font (\\texttt, verbatim) has no Greek. New Kykloma documents set one; in an older one add after '
                  '\\setotherlanguage: \\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase] and '
                  '\\newfontfamily\\greekfonttt{DejaVu Sans Mono}[Scale=MatchLowercase] (on Windows: Consolas).')
     if 'Undefined control sequence' in msg:
@@ -215,8 +217,8 @@ def _hint(msg):
         return H('Λείπει γραμματοσειρά. Με πλήρες TeX Live / MiKTeX υπάρχουν όλες του προτύπου· αλλιώς βάλε άλλη με \\setmainfont{…}.',
                  'A font is missing. A full TeX Live / MiKTeX has every font of the template; otherwise choose another with \\setmainfont{…}.')
     if "I can't write on file" in msg or 'Not writing to' in msg:
-        return H('Η μηχανή δεν μπορεί να γράψει αυτό το αρχείο: κλείσε το PDF αν είναι ανοιχτό αλλού. Το MarVl δεν επιτρέπει εγγραφές έξω από τον φάκελο του εγγράφου.',
-                 'The engine cannot write this file: close the PDF if it is open elsewhere. MarVl allows no writes outside the document folder.')
+        return H('Η μηχανή δεν μπορεί να γράψει αυτό το αρχείο: κλείσε το PDF αν είναι ανοιχτό αλλού. Το Kykloma δεν επιτρέπει εγγραφές έξω από τον φάκελο του εγγράφου.',
+                 'The engine cannot write this file: close the PDF if it is open elsewhere. Kykloma allows no writes outside the document folder.')
     if 'Missing $ inserted' in msg:
         return H('Μαθηματικό σύμβολο (π.χ. _ ή ^) έξω από $…$, ή ένα $ που δεν έκλεισε.',
                  'A math symbol (e.g. _ or ^) outside $…$, or a $ that was not closed.')
@@ -314,7 +316,7 @@ def parse_warnings(log):
 
 # ------------------------------------------------------------------- compiling
 class LatexRunner:
-    """One compile at a time for the whole MarVl session; results kept per document."""
+    """One compile at a time for the whole Kykloma session; results kept per document."""
 
     def __init__(self, detect=find_tex):
         self.detect_fn = detect
@@ -358,7 +360,7 @@ class LatexRunner:
                 raise Busy('a compile is running')
             job = {'id': uuid4().hex, 'doc': doc_id, 'engine': engine, 'step': 'start', 'started': time.time(), 'cancelled': False}
             self.current = job
-        threading.Thread(target=self._compile, args=(job, Path(folder), main, exe, tex, clean), name='marvl-latex', daemon=True).start()
+        threading.Thread(target=self._compile, args=(job, Path(folder), main, exe, tex, clean), name='kykloma-latex', daemon=True).start()
         return {'id': job['id']}
 
     def cancel(self, job_id):
@@ -479,7 +481,7 @@ class LatexRunner:
             return h.hexdigest()
 
         def stopped(rc):
-            """The errors of a pass stopped by MarVl (cancel, time, size), else None."""
+            """The errors of a pass stopped by Kykloma (cancel, time, size), else None."""
             if rc == -2:
                 return [{'message': 'cancelled', 'hint': H('Η μεταγλώττιση σταμάτησε.', 'The compile was stopped.')}]
             if rc == -3:
@@ -573,13 +575,13 @@ class LatexRunner:
                 self.current = None
 
     def _keep_pdf(self, root, base, warnings):
-        """Copy the fresh PDF to <root>/.marvl/last.pdf (the last successful one); its SHA-256.
-        Its SyncTeX file goes first to <root>/.marvl/sync-<SHA-256 of the PDF>.gz (T007 slice
+        """Copy the fresh PDF to <root>/.kykloma/last.pdf (the last successful one); its SHA-256.
+        Its SyncTeX file goes first to <root>/.kykloma/sync-<SHA-256 of the PDF>.gz (T007 slice
         8, D144), so a mapping is always read for the PDF it was made with; older ones go."""
         source = root / (base + '.pdf')
         if not source.is_file() or source.is_symlink():
             return None
-        keep = root / '.marvl'
+        keep = legacy.hidden(root)
         keep.mkdir(mode=0o700, exist_ok=True)
         # Copied and hashed in chunks (D151): the PDF may be large (bounded by FILES_LIMIT).
         part = keep / ('last.pdf.%s.part' % uuid4().hex)

@@ -1,10 +1,10 @@
 """The PDF viewer's install button in a Python that has no PDF renderer (USER D230, D231).
 
-REAL: a fresh virtual environment (only pip in it) runs MarVl's server; the test presses the
+REAL: a fresh virtual environment (only pip in it) runs Kykloma's server; the test presses the
 button's route (POST /api/pdf-renderer/install), which runs pip with the pinned hashes into
 kykloma/api/pdf-runtime and, on Windows/macOS, the pinned pdfium.wasm; then a page is rendered by
-the sandboxed worker of that same Python (`python -I`, MARVL_PDF_PATH). This is the owner's
-Windows case of D230 (1): wasmtime not in the Python that runs MarVl. Network: PyPI and
+the sandboxed worker of that same Python (`python -I`, KYKLOMA_PDF_PATH). This is the owner's
+Windows case of D230 (1): wasmtime not in the Python that runs Kykloma. Network: PyPI and
 raw.githubusercontent.com. CI: the Portable WASM workflow, on its three runners.
 
     python -m tools.pdf_runtime_e2e           # removes the installed folder afterwards
@@ -44,7 +44,7 @@ def child(workspace, keep):
     server = Server(workspace)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
-    auth = {'X-Marvl-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
+    auth = {'X-Kykloma-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
 
     def req(path, method='GET', body=None):
         connection = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=10)

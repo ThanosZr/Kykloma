@@ -96,7 +96,7 @@ def sample_points(cycles):
 
 
 def os_windows():
-    """Visible top-level OS windows titled 'MarVl…', or None when not observable."""
+    """Visible top-level OS windows titled 'Kykloma…', or None when not observable."""
     if sys.platform.startswith('linux') and os.environ.get('DISPLAY') and shutil.which('xwininfo'):
         for attempt in range(5):
             try:  # a window destroyed during the tree query makes xwininfo fail (BadWindow): retry
@@ -107,7 +107,7 @@ def os_windows():
                 if attempt == 4:
                     raise
                 time.sleep(.05)
-        return sorted(line.split()[0] for line in raw.splitlines() if line.strip().startswith('0x') and '"MarVl' in line)
+        return sorted(line.split()[0] for line in raw.splitlines() if line.strip().startswith('0x') and '"Kykloma' in line)
     if os.name == 'nt':
         import ctypes
         from ctypes import wintypes
@@ -121,7 +121,7 @@ def os_windows():
                 if n:
                     buf = ctypes.create_unicode_buffer(n + 1)
                     user32.GetWindowTextW(hwnd, buf, n + 1)
-                    if buf.value.startswith('MarVl'):
+                    if buf.value.startswith('Kykloma'):
                         found.append(int(hwnd))
             return True
         user32.EnumWindows(each, 0)
@@ -137,7 +137,7 @@ class Session:
         self.proc = self.browser = None
         self.started = time.perf_counter()  # launch to "Local cache loaded" (startup evidence)
         # Windows may still hold profile files briefly after the browser exits.
-        self.profile = tempfile.TemporaryDirectory(prefix='marvl-soak-profile-', ignore_cleanup_errors=True)
+        self.profile = tempfile.TemporaryDirectory(prefix='kykloma-soak-profile-', ignore_cleanup_errors=True)
         try:
             self._start(pw, server, mode, extra_args)
         except BaseException:
@@ -653,7 +653,7 @@ def idle_probe(pw, server, refs, mode, seconds, kinds='mixed'):
 
 @contextmanager
 def fresh_server():
-    with tempfile.TemporaryDirectory(prefix='marvl-soak-') as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-soak-') as root:
         root = Path(root).resolve(strict=True)
         refs = seed(root)[:2]  # alpha and beta are cached; the third reference is deliberately missing
         with running_server(root) as server:
@@ -691,7 +691,7 @@ def main(argv=None):
     from playwright.sync_api import sync_playwright
     # The in-process server's portable worker writes redacted failure categories (stage,
     # exception class, trap/OS code); no effect on the Linux native worker.
-    os.environ['MARVL_PDF_DIAGNOSTICS'] = '1'
+    os.environ['KYKLOMA_PDF_DIAGNOSTICS'] = '1'
     started = time.perf_counter()
     report = {'window_soak': 'running', 'mode': args.mode, 'platform': platform.platform(), 'python': platform.python_version(),
               'arm': args.arm, 'switches': list(ARMS[args.arm]), 'layout': args.layout, 'not_applicable': NOT_APPLICABLE, 'cells': [],

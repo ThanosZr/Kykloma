@@ -1,4 +1,4 @@
-"""The Mplas Git workflow inside MarVl (T008/T009, USER D135): roles, solution states, the
+"""The Mplas Git workflow inside Kykloma (T008/T009, USER D135): roles, solution states, the
 submission of a document as a pull request, the coordinator's confirmation key and the Forum post.
 
 Pure parts (no I/O): ``model`` (roles file, the state of a pull request from GitHub's own
@@ -7,7 +7,7 @@ records), ``key`` (the confirmation key and its check), ``package`` (what a subm
 (``github``: the REST adapter; ``auth``: device code / token sign-in and the OS keyring) run only
 in the Python backend, never in the page, and only towards GitHub's own hosts.
 
-The rules are enforced by GitHub (protection rules, required reviews, code owners); MarVl reads
+The rules are enforced by GitHub (protection rules, required reviews, code owners); Kykloma reads
 GitHub's records to show the state and to compute the key, so an approval counts wherever it was
-made (MarVl, github.com, GitHub Mobile) and nothing depends on MarVl's own UI alone.
+made (Kykloma, github.com, GitHub Mobile) and nothing depends on Kykloma's own UI alone.
 """

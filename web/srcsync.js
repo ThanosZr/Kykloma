@@ -10,12 +10,12 @@
 // The source line that is reached is shown by a short-lived band over the textarea; the cursor is
 // put at the start of the line (nothing is selected, so typing never replaces text).
 const syncWords={en:{toPdf:'⇢ PDF',toPdfTitle:'Show the line at the cursor in the PDF (Ctrl+J)',toPreview:'⇢ Preview',toPreviewTitle:'Show the line at the cursor in the preview (Ctrl+J)',
-    compileFirst:'Compile first: the PDF and its map to the source come from the last successful compile.',noMap:'This PDF has no map to the source (compiled before this version of MarVl): compile again.',
+    compileFirst:'Compile first: the PDF and its map to the source come from the last successful compile.',noMap:'This PDF has no map to the source (compiled before this version of Kykloma): compile again.',
     notFound:'Nothing in the PDF comes from this line or the lines near it.',notFoundPdf:'No source line found for that point.',
     pdfHint:'Double click on the page: go to the line of the source.',previewHint:'Double click in the preview: go to the line of the source.',
     atLine:'{f}, line {l}',failed:'The request failed.',stale:'The source changed after the last compile; the PDF shows the compiled version.'},
 el:{toPdf:'⇢ PDF',toPdfTitle:'Δείξε τη γραμμή του κέρσορα στο PDF (Ctrl+J)',toPreview:'⇢ Προεπισκόπηση',toPreviewTitle:'Δείξε τη γραμμή του κέρσορα στην προεπισκόπηση (Ctrl+J)',
-    compileFirst:'Μεταγλώττισε πρώτα: το PDF και η αντιστοίχισή του με την πηγή βγαίνουν από την τελευταία επιτυχή μεταγλώττιση.',noMap:'Αυτό το PDF δεν έχει αντιστοίχιση με την πηγή (μεταγλωττίστηκε πριν από αυτή την έκδοση του MarVl): μεταγλώττισε ξανά.',
+    compileFirst:'Μεταγλώττισε πρώτα: το PDF και η αντιστοίχισή του με την πηγή βγαίνουν από την τελευταία επιτυχή μεταγλώττιση.',noMap:'Αυτό το PDF δεν έχει αντιστοίχιση με την πηγή (μεταγλωττίστηκε πριν από αυτή την έκδοση του Kykloma): μεταγλώττισε ξανά.',
     notFound:'Τίποτα στο PDF δεν προέρχεται από αυτή τη γραμμή ή τις κοντινές της.',notFoundPdf:'Δεν βρέθηκε γραμμή της πηγής για εκείνο το σημείο.',
     pdfHint:'Διπλό κλικ στη σελίδα: μετάβαση στη γραμμή της πηγής.',previewHint:'Διπλό κλικ στην προεπισκόπηση: μετάβαση στη γραμμή της πηγής.',
     atLine:'{f}, γραμμή {l}',failed:'Το αίτημα απέτυχε.',stale:'Η πηγή άλλαξε μετά την τελευταία μεταγλώττιση· το PDF δείχνει τη μεταγλωττισμένη εκδοχή.'}};

@@ -1,6 +1,6 @@
 """Disposable portable worker; no native PDF parser or runtime download.
 
-Diagnostic mode (MARVL_PDF_DIAGNOSTICS=1 in the environment the parent builds): a failure
+Diagnostic mode (KYKLOMA_PDF_DIAGNOSTICS=1 in the environment the parent builds): a failure
 writes one redacted JSON line to stderr before exiting with code 1. It names the stage,
 the exception class (allowlisted), a wasmtime trap code, an OS error code, and a slug only
 for the fixed messages of trusted host code. It never contains exception text, paths,
@@ -47,8 +47,8 @@ class Progress:
 
 def use_path():
     # USER D230: `python -I` ignores the user's site-packages; the host names the folders of the
-    # renderer's packages (MarVl's own pdf-runtime folder or a user install) in MARVL_PDF_PATH.
-    for entry in reversed([p for p in os.environ.get('MARVL_PDF_PATH', '').split(os.pathsep) if p and os.path.isabs(p)]):
+    # renderer's packages (Kykloma's own pdf-runtime folder or a user install) in KYKLOMA_PDF_PATH.
+    for entry in reversed([p for p in os.environ.get('KYKLOMA_PDF_PATH', '').split(os.pathsep) if p and os.path.isabs(p)]):
         if entry not in sys.path:
             sys.path.insert(1, entry)
 
@@ -126,7 +126,7 @@ if __name__ == '__main__':
     try:
         main(progress)
     except Exception as error:
-        if os.environ.get('MARVL_PDF_DIAGNOSTICS') == '1':
+        if os.environ.get('KYKLOMA_PDF_DIAGNOSTICS') == '1':
             try:
                 sys.stderr.write(json.dumps(record(error, progress.current()), separators=(',', ':')) + '\n')
                 sys.stderr.flush()

@@ -7,7 +7,7 @@ opening the view; choosing its PDF; the preview of every file that becomes publi
 two reviewers and the coordinator in turn and approving the same revision; the state and the
 confirmation key; the publication (merge); the Forum post text with the key; the key check
 (valid, and invalid after a change of one character). No page errors, and the page makes no
-request to anywhere but MarVl (GitHub is called only by the backend).
+request to anywhere but Kykloma (GitHub is called only by the backend).
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -90,7 +90,7 @@ def run(browser, server, fake, root):
         out['owner_guide'] = '10 steps; App page in the organization, upload page; what to send after step 8; kit refusal in Greek'
         owner.locator('summary').click()
         sign_in(page, fake, 'Solver')
-        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'marvl-workflow-signed-in.png'), full_page=True)
+        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'kykloma-workflow-signed-in.png'), full_page=True)
         # The editor's Submit button opens the view with this document.
         page.evaluate("id => dockOpen('editor', id)", doc['id'])
         page.locator('[data-wf-submit]').first.click()
@@ -109,7 +109,7 @@ def run(browser, server, fake, root):
         expect(prepare).to_be_disabled()
         card.locator('[data-wf-consent]').check()
         expect(prepare).to_be_enabled()
-        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'marvl-workflow-preview.png'), full_page=True)
+        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'kykloma-workflow-preview.png'), full_page=True)
         prepare.click()
         item = view.locator('[data-wf-outbox] .wf-row').first
         expect(item).to_contain_text('έτοιμο, δεν στάλθηκε')
@@ -118,11 +118,11 @@ def run(browser, server, fake, root):
         repo = fake.repos['org/sandbox']
         head = repo.refs['submissions/' + json.loads(page.evaluate("() => JSON.stringify(wf.outbox[0].branch)")).split('/', 1)[1]]
         files = sorted(repo.trees[repo.commits[head]['tree']])
-        require(FOLDER + '/lysi.pdf' in files and FOLDER + '/lysi/main.md' in files and FOLDER + '/lysi/marvl.json' in files, 'files on the fake: %r' % files)
+        require(FOLDER + '/lysi.pdf' in files and FOLDER + '/lysi/main.md' in files and FOLDER + '/lysi/kykloma.json' in files, 'files on the fake: %r' % files)
         detail = view.locator('[data-wf-detail="1"]')
         expect(detail).to_contain_text('υποβλήθηκε')
         out['pull_request'] = 1
-        # Two reviewers and the coordinator approve the same revision, each signed in on this MarVl.
+        # Two reviewers and the coordinator approve the same revision, each signed in on this Kykloma.
         for login in ('RevA', 'RevB', 'Coord'):
             sign_in(page, fake, login)
             view.locator('[data-wf-review]').get_by_role('button', name='Ανανέωση').first.click()
@@ -133,9 +133,9 @@ def run(browser, server, fake, root):
             expect(detail).to_contain_text('@' + login + ' · APPROVED')
         expect(detail).to_contain_text('έτοιμο για δημοσίευση')
         key = detail.locator('[data-wf-key]')
-        expect(key.locator('code')).to_contain_text('MarVl MVK1-')
+        expect(key.locator('code')).to_contain_text('Kykloma MVK1-')
         line = key.locator('code').text_content()
-        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'marvl-workflow-ready.png'), full_page=True)
+        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'kykloma-workflow-ready.png'), full_page=True)
         # The PR's QR code for a phone: drawn on a canvas; decoded back where OpenCV is installed.
         detail.get_by_role('button', name='QR για κινητό').click()
         canvas = detail.locator('[data-wf-qr] canvas')
@@ -172,7 +172,7 @@ def run(browser, server, fake, root):
         verify.locator('textarea').fill(text.replace(k, changed))
         verify.locator('[data-wf-check]').click()
         expect(verify.locator('[data-wf-verdict]')).to_have_attribute('data-wf-verdict', 'invalid')
-        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'marvl-workflow-published.png'), full_page=True)
+        page.screenshot(path=os.path.join(tempfile.gettempdir(), 'kykloma-workflow-published.png'), full_page=True)
         out['key'] = k
         require(not errors, 'page errors %r' % errors[:3])
         require(not foreign, 'non-local requests from the page %r' % foreign[:3])
@@ -187,15 +187,15 @@ def main():
     from tools.synthetic_cache import offline_public_sources, seed
     from kykloma.workflow.auth import Credentials, MemoryStore
     fake = FakeGitHub().start()
-    os.environ['MARVL_GITHUB_TEST_BASE'] = fake.base
+    os.environ['KYKLOMA_GITHUB_TEST_BASE'] = fake.base
     repo = fake.add_repo(REPO, 'Owner')
     for login in ('Solver', 'RevA', 'RevB', 'Coord'):
         repo.permissions[login.lower()] = 'write'
     repo.code_owners = {'coord'}
     from kykloma.workflow import sandbox
-    fake.put_file(REPO, '.marvl/roles.json', json.dumps(sandbox.roles_file(['Coord'], ['RevA', 'RevB'], maintainers=['Owner'])).encode(), 'Owner')
+    fake.put_file(REPO, '.kykloma/roles.json', json.dumps(sandbox.roles_file(['Coord'], ['RevA', 'RevB'], maintainers=['Owner'])).encode(), 'Owner')
     try:
-        with tempfile.TemporaryDirectory(prefix='marvl-workflow-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+        with tempfile.TemporaryDirectory(prefix='kykloma-workflow-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
             seed(root)
             browser = launch_engine(playwright)
             try:
@@ -208,7 +208,7 @@ def main():
             finally:
                 browser.close()
     finally:
-        os.environ.pop('MARVL_GITHUB_TEST_BASE', None)
+        os.environ.pop('KYKLOMA_GITHUB_TEST_BASE', None)
         fake.stop()
     print(json.dumps({'workflow_e2e': 'passed', 'github': 'FAKE (tools.fake_github, mock)', **result}, ensure_ascii=False))
     return 0

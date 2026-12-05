@@ -197,7 +197,7 @@ def main():
               'deadline_s': 20, 'samples': []}
     unrelated = unrelated_files(files)
     report['unrelated_first_read'] = read_throughput(unrelated) if unrelated else 'no unrelated large files found'
-    with tempfile.TemporaryDirectory(prefix='marvl-cold-') as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-cold-') as root:
         user_cache = Path(root) / 'xdg-cache'
         user_cache.mkdir()
         for label in ('A first start as found', 'B warm', 'C after page-cache drop', 'D warm',

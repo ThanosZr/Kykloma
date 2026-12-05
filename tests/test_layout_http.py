@@ -25,7 +25,7 @@ class LayoutHTTP(unittest.TestCase):
                             return response.status, json.loads(response.read())
                         finally:
                             conn.close()
-                    auth = {'X-Marvl-Session': server.secret}
+                    auth = {'X-Kykloma-Session': server.secret}
                     write = {**auth, 'Origin': server.origin, 'Content-Type': 'application/json'}
                     self.assertEqual(req()[0], 403)
                     self.assertEqual(req(headers={**auth, 'Origin': 'https://invalid.example'})[0], 403)

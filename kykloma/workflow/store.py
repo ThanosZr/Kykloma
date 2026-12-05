@@ -2,7 +2,7 @@
 
 - ``github`` (id ``current``): the sandbox repository ``owner/name`` and the GitHub App's client
   ID (both public values the owner gives; no secret is ever stored here), and whether GitHub
-  pages open in the system browser or the MarVl GitHub window (R56 pattern, own profile,
+  pages open in the system browser or the Kykloma GitHub window (R56 pattern, own profile,
   temporary unless the person keeps the sign-in).
 - ``outbox`` (id ``sub-<12 hex>``): one prepared submission of a document: where it goes, the
   fingerprint of the exact files the person consented to (revision guard before sending), the

@@ -1,10 +1,10 @@
-# The runtime of MarVl's optional local models (USER D240): the Navigator's models (D222) and
+# The runtime of Kykloma's optional local models (USER D240): the Navigator's models (D222) and
 # image -> LaTeX (D243). Every wheel PyPI serves for Windows, macOS and Linux is pinned by its
 # SHA-256 (python -m tools.pdf_runtime_pin). Wheels only; installed with --no-deps (the packages'
 # own dependencies are not needed to run a model).
 #
-# The install button of image -> LaTeX installs these with the Python that runs MarVl, into
-# MarVl's own folder (marvl/model-runtime). By hand, with the same Python:
+# The install button of image -> LaTeX installs these with the Python that runs Kykloma, into
+# Kykloma's own folder (kykloma/model-runtime). By hand, with the same Python:
 #     python -m pip install --no-deps -r requirements-models.txt
 --only-binary :all:
 --require-hashes

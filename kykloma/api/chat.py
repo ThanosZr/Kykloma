@@ -1,14 +1,14 @@
-"""Store and HTTP routes of the MarVl chat (USER D186, D185; model in kykloma.community.chat).
+"""Store and HTTP routes of the Kykloma chat (USER D186, D185; model in kykloma.community.chat).
 
 The log is community data: ``<root>/community/chat.sqlite3`` holds the events, nothing else; it
-is the part that a later transport would replicate (MARVL_CHAT.md). The person's own side is
+is the part that a later transport would replicate (KYKLOMA_CHAT.md). The person's own side is
 private: ``<root>/private/chat.json`` keeps the author key of the pseudonym and the view
 preferences (followed courses, last read message per channel, collapsed categories) and, since
 D202, the Ed25519 seed of the person's signing key, the blocked pseudonyms and whether the chat
 connects with peers on the local network (`lan`, off until the person turns it on). The network
 code is in kykloma.community.lan; this module only stores, folds and serves events to it.
 
-Every route needs the session header and MarVl's exact Origin (checked by the server like every
+Every route needs the session header and Kykloma's exact Origin (checked by the server like every
 private API), takes strict JSON (no floats, no duplicate keys) and exact fields.
 """
 import hashlib
@@ -357,7 +357,7 @@ class ChatAPI:
         with self.lock:
             prefs = self.prefs()
             model.require(prefs['author'] not in request.get('blocked', ()), 'one does not block oneself')
-            model.require(not request.get('relay') or self.relay_url(), 'no relay address in this MarVl')
+            model.require(not request.get('relay') or self.relay_url(), 'no relay address in this Kykloma')
             value = {**prefs, **request}
             self._write_prefs(value)
             self._prefs = value

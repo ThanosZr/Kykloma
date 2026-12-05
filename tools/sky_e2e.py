@@ -8,7 +8,7 @@ from tools.browser_e2e import running_server
 
 def main():
     from playwright.sync_api import sync_playwright, expect
-    with tempfile.TemporaryDirectory(prefix='marvl-sky-e2e-') as root, sync_playwright() as pw, running_server(Path(root).resolve()) as server:
+    with tempfile.TemporaryDirectory(prefix='kykloma-sky-e2e-') as root, sync_playwright() as pw, running_server(Path(root).resolve()) as server:
         browser=launch_engine(pw)
         try:
             context=browser.new_context(viewport={'width':1280,'height':800},reduced_motion='reduce');page=context.new_page();errors=[];foreign=[]

@@ -1,4 +1,4 @@
-"""Developer-only Chromium acceptance of "What MarVl does" and the Greek Navigator (USER D216),
+"""Developer-only Chromium acceptance of "What Kykloma does" and the Greek Navigator (USER D216),
 fully offline, on the synthetic seeded snapshot (headless; no OS window identity claimed).
 
 The sidebar button (its symbol is not part of its name; its words are its tooltip) opens one
@@ -8,7 +8,7 @@ there is a tour, "Show me"; the state of this computer is read (the GitHub workf
 by keyboard: → and ← between steps, Tab stays in the bubble, Esc closes it and the focus
 returns. In Greek: the view and the button; the Navigator corrects a typo and says so ("Μήπως
 εννοείς…;"), answers as written on request, names a feature, proposes the next steps, which ask
-again; nothing changes before a click. No request leaves MarVl's origin, no page error.
+again; nothing changes before a click. No request leaves Kykloma's origin, no page error.
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -56,8 +56,8 @@ def run(browser, server):
             ax = cdp.send('Accessibility.getPartialAXTree', {'nodeId': node, 'fetchRelatives': False})['nodes']
             name = next((n.get('name', {}).get('value') for n in ax if n.get('role', {}).get('value') == 'button'), None)
             cdp.detach()
-            require(name == 'What MarVl does', 'accessible name %r' % name)
-        require(page.evaluate('() => document.getElementById("features").title') == 'What MarVl does', 'tooltip')
+            require(name == 'What Kykloma does', 'accessible name %r' % name)
+        require(page.evaluate('() => document.getElementById("features").title') == 'What Kykloma does', 'tooltip')
         require(page.evaluate('() => getComputedStyle(document.getElementById("features"), "::before").content').startswith('"✨"'), 'the symbol')
         button.click()
         view = page.locator('.feat-root')
@@ -109,8 +109,8 @@ def run(browser, server):
         require(page.evaluate('() => document.activeElement?.dataset.featShow') == 'coursemap', 'the focus returns to "Show me"')
         # In Greek: the view and the button.
         page.locator('#lang').select_option('el')
-        expect(page.locator('#features')).to_have_text('Τι κάνει το MarVl')
-        expect(page.locator('.feat-root h2')).to_have_text('✨ Τι κάνει το MarVl')
+        expect(page.locator('#features')).to_have_text('Τι κάνει το Kykloma')
+        expect(page.locator('.feat-root h2')).to_have_text('✨ Τι κάνει το Kykloma')
         expect(page.locator('[data-feature=github] .feat-badge')).to_have_text('Δοκιμαστικό (MOCK)')
         # The Navigator in Greek: a typo corrected and said, as written on request; nothing runs.
         page.locator('#navigator').click()
@@ -128,8 +128,8 @@ def run(browser, server):
         expect(answer.locator('.navigator-item')).to_have_count(1)
         answer = ask(page, 'anoixe ta eiserxomena')
         require(answer.locator('.navigator-corrected').count() == 0, 'greeklish is not a typo')
-        # What MarVl does, a feature by name, the next steps (they ask again).
-        answer = ask(page, 'τι κάνει το marvl;')
+        # What Kykloma does, a feature by name, the next steps (they ask again).
+        answer = ask(page, 'τι κάνει το kykloma;')
         expect(answer).to_have_attribute('data-intent', 'features')
         answer = ask(page, 'πώς ανεβάζω pdf;')
         expect(answer).to_have_attribute('data-feature', 'import')
@@ -156,7 +156,7 @@ def run(browser, server):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-features-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-features-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

@@ -1,13 +1,13 @@
-name: MarVl image to LaTeX model
+name: Kykloma image to LaTeX model
 # USER D240 (30/11/2026): image -> LaTeX with an optional local model (kykloma/ocr_model.py,
 # Pix2Text-MFR in ONNX, MIT). Measured here because huggingface.co is reachable from GitHub's
 # runners: the pins (the repository's commit, each file's size and SHA-256 from the Hub's own
-# metadata), then MarVl's own installer checks every byte against them, MarVl's engine runs the model
+# metadata), then Kykloma's own installer checks every byte against them, Kykloma's engine runs the model
 # on the CPU and reads the synthetic formulas of fixtures/ocr_formulas.json (written before any
-# measurement). Nothing here is a release: no model file is committed or distributed by MarVl.
+# measurement). Nothing here is a release: no model file is committed or distributed by Kykloma.
 on:
   push:
-    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
+    branches: ['lab-kykloma-*']  # USER D302, D310: the lab branches under the app's name
     paths:
       - 'kykloma/ocr_model.py'
       - 'kykloma/api/ocr_http.py'
@@ -43,8 +43,8 @@ jobs:
         run: python -m unittest tests.test_ocr_model -v
       - name: Pins from Hugging Face's own metadata
         run: python -m tools.ocr_model_pin --out "$RUNNER_TEMP/ocr-pins.json"
-      - name: MarVl's installer and engine on the synthetic formulas
-        run: python -m tools.ocr_model_eval --root "$RUNNER_TEMP/marvl-ocr" --pins "$RUNNER_TEMP/ocr-pins.json" --out "$RUNNER_TEMP/ocr-eval.json"
+      - name: Kykloma's installer and engine on the synthetic formulas
+        run: python -m tools.ocr_model_eval --root "$RUNNER_TEMP/kykloma-ocr" --pins "$RUNNER_TEMP/ocr-pins.json" --out "$RUNNER_TEMP/ocr-eval.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

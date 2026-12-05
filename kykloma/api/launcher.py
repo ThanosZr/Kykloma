@@ -1,5 +1,5 @@
-"""MarVl's window: a Chromium-family browser as an app window with a fresh, isolated profile
-each launch; without one, MarVl's own window with the system's web view (USER D256/D257,
+"""Kykloma's window: a Chromium-family browser as an app window with a fresh, isolated profile
+each launch; without one, Kykloma's own window with the system's web view (USER D256/D257,
 `embedded.py`), else the default browser in a tab."""
 import json
 import os
@@ -18,25 +18,25 @@ from .server import Server
 from .settings import launch_options
 from .startup_profile import StartupProfile
 
-# D076 (PROPOSED, opt-in setting): MarVl app windows have no omnibox, so Chromium's WebUI
+# D076 (PROPOSED, opt-in setting): Kykloma app windows have no omnibox, so Chromium's WebUI
 # omnibox popup (drawn in the shared top-chrome renderer) is replaced by the native one.
 NATIVE_OMNIBOX = '--disable-features=WebUIOmniboxPopup,WebUIOmniboxAimPopup,WebUIOmniboxFullPopup'
-# USER D256/D257: what a person sees when MarVl chose its window by itself.
+# USER D256/D257: what a person sees when Kykloma chose its window by itself.
 FALLBACK = {
-    'window': 'No Chromium-family browser found: MarVl opens in its own window (the system web view).',
-    'tab': ('No Chromium-family browser found: MarVl opens in your default browser. '
+    'window': 'No Chromium-family browser found: Kykloma opens in its own window (the system web view).',
+    'tab': ('No Chromium-family browser found: Kykloma opens in your default browser. '
             'For its own window instead: pip install -r requirements-window.txt'),
 }
-NO_WINDOW = ('MarVl\'s own window needs pywebview and the system web view '
+NO_WINDOW = ('Kykloma\'s own window needs pywebview and the system web view '
              '(pip install -r requirements-window.txt; on Linux also WebKitGTK or Qt WebEngine).')
-REPLAYED = ('MarVl stopped: its one-time launch ticket was used twice, so another local process '
-            'may have read the browser command line. Start MarVl again.')
+REPLAYED = ('Kykloma stopped: its one-time launch ticket was used twice, so another local process '
+            'may have read the browser command line. Start Kykloma again.')
 
 
 def find_browser(env=None, platform=None):
     env = os.environ if env is None else env
     platform = sys.platform if platform is None else platform
-    override = env.get('MARVL_BROWSER')
+    override = env.get('KYKLOMA_BROWSER')
     if override:
         return shutil.which(override) or (override if Path(override).is_file() else None)
     candidates = []
@@ -61,10 +61,10 @@ def find_browser(env=None, platform=None):
 
 
 def choose_host(tab=False, window=False, env=None, platform=None):
-    """USER D257: where MarVl shows itself. ('app', exe): a Chromium-family browser as an app
-    window (the tested path: its own profile, separate windows); ('window', gui): MarVl's own
+    """USER D257: where Kykloma shows itself. ('app', exe): a Chromium-family browser as an app
+    window (the tested path: its own profile, separate windows); ('window', gui): Kykloma's own
     window with the system's web view; ('tab', None): the default browser. `--browser` and
-    `--window` choose; otherwise in that order. An explicit MARVL_BROWSER that does not exist
+    `--window` choose; otherwise in that order. An explicit KYKLOMA_BROWSER that does not exist
     is an error, never a silent fallback. Returns (None, message) when the choice cannot be met."""
     env = os.environ if env is None else env
     if tab:
@@ -75,8 +75,8 @@ def choose_host(tab=False, window=False, env=None, platform=None):
     exe = find_browser(env, platform)
     if exe:
         return 'app', exe
-    if env.get('MARVL_BROWSER'):
-        return None, 'MARVL_BROWSER names no browser on this computer.'
+    if env.get('KYKLOMA_BROWSER'):
+        return None, 'KYKLOMA_BROWSER names no browser on this computer.'
     gui = embedded.backend(platform, env)
     return ('window', gui) if gui else ('tab', None)
 
@@ -94,7 +94,7 @@ def launch_switches(options):
 class NativeApp:
     """Separate ephemeral Chromium app profile/window, sharing only the loopback engine."""
     def __init__(self, exe, origin, ticket, geometry, switches=()):
-        self.profile = tempfile.TemporaryDirectory(prefix='marvl-window-')
+        self.profile = tempfile.TemporaryDirectory(prefix='kykloma-window-')
         try:
             args = command(exe, origin+'/#native:'+ticket, self.profile.name, switches)
             args += ['--window-position='+str(geometry['x'])+','+str(geometry['y']),
@@ -120,17 +120,17 @@ class NativeApp:
 def smoke_data_root(env, smoke):
     """Data root of a `--smoke-browser` check, or None for the account's default.
 
-    Only the smoke check reads MARVL_SMOKE_DATA_ROOT: a startup measurement
+    Only the smoke check reads KYKLOMA_SMOKE_DATA_ROOT: a startup measurement
     (tools.startup_benchmark) gives every sample a fresh, empty data root through it on every
     platform, so the measurement never reads or writes a person's private data root and the
     browser discovery keeps the real environment (a per-user Chrome under LOCALAPPDATA).
     The value must be an existing absolute directory; a normal launch ignores it."""
-    value = env.get('MARVL_SMOKE_DATA_ROOT') if smoke else None
+    value = env.get('KYKLOMA_SMOKE_DATA_ROOT') if smoke else None
     if not value:
         return None
     path = Path(value)
     if not path.is_absolute() or not path.is_dir():
-        raise ValueError('MARVL_SMOKE_DATA_ROOT must name an existing absolute directory')
+        raise ValueError('KYKLOMA_SMOKE_DATA_ROOT must name an existing absolute directory')
     return path
 
 
@@ -149,7 +149,7 @@ def packaged_tls(data_root, platform=None):
 
 
 def launch(tab=False, lang='en', smoke=False, window=False):
-    profile_startup = smoke and os.environ.get('MARVL_STARTUP_PROFILE') == '1'
+    profile_startup = smoke and os.environ.get('KYKLOMA_STARTUP_PROFILE') == '1'
     phases = {}
     last = time.perf_counter()
 
@@ -171,7 +171,7 @@ def launch(tab=False, lang='en', smoke=False, window=False):
     try:
         data_root = smoke_data_root(os.environ, smoke)
     except ValueError as error:
-        print('MarVl smoke check: %s.' % error, file=sys.stderr)
+        print('Kykloma smoke check: %s.' % error, file=sys.stderr)
         return 2
     packaged_tls(data_root)
     s = Server(data_root)
@@ -187,13 +187,13 @@ def launch(tab=False, lang='en', smoke=False, window=False):
     thread.start()
     phase('server_thread_ms')
     proc = None
-    profile = tempfile.TemporaryDirectory(prefix='marvl-profile-')
+    profile = tempfile.TemporaryDirectory(prefix='kykloma-profile-')
     phase('profile_creation_ms')
     # D080: only a one-time ticket goes into the browser's command line, never the session.
     url = s.origin + '/#boot:' + s.issue_launch_ticket() + ':' + lang
     # D064: separate windows are same-realm auxiliary documents of this app window. The
     # earlier separate-Chromium host stays available only behind an explicit flag.
-    if host == 'app' and not smoke and os.environ.get('MARVL_NATIVE_WINDOWS') == '1':
+    if host == 'app' and not smoke and os.environ.get('KYKLOMA_NATIVE_WINDOWS') == '1':
         s.native_windows.launch = lambda ticket, geometry: NativeApp(exe, s.origin, ticket, geometry, switches)
     failure = None
     win = None
@@ -231,7 +231,7 @@ def launch(tab=False, lang='en', smoke=False, window=False):
                 phases.update(s.startup_profile.snapshot())
                 last = time.perf_counter()
             if smoke:
-                print('MarVl browser readiness confirmed' + ('' if host == 'app' else ' (%s)' % ('own window: ' + detail if win else 'default browser')))
+                print('Kykloma browser readiness confirmed' + ('' if host == 'app' else ' (%s)' % ('own window: ' + detail if win else 'default browser')))
                 return 0
             while not s.stop.wait(0.1):
                 if gone():
@@ -263,7 +263,7 @@ def launch(tab=False, lang='en', smoke=False, window=False):
         return 0
     except (OSError, RuntimeError, ValueError):
         failure = failure or 'launcher_error'
-        print(REPLAYED if failure == 'launch_ticket_replay' else 'MarVl launch failed; check browser availability or use --browser.', file=sys.stderr)
+        print(REPLAYED if failure == 'launch_ticket_replay' else 'Kykloma launch failed; check browser availability or use --browser.', file=sys.stderr)
         return 2
     finally:
         phase('ready_to_shutdown_ms')
@@ -274,7 +274,7 @@ def launch(tab=False, lang='en', smoke=False, window=False):
         s.forum_window.shutdown()
         s.github_window.shutdown()
         s.discord_window.shutdown()
-        s.chat.shutdown()  # D202: the local-network chat stops with MarVl
+        s.chat.shutdown()  # D202: the local-network chat stops with Kykloma
         s.server_close()
         s.scheduler.close()
         s.navigator_models.close()  # D222: the idle unload timer of the optional model

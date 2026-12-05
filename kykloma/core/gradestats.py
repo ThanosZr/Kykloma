@@ -1,7 +1,7 @@
 """Grade statistics per course and exam (track G, USER D320–D322, D323); pure, no I/O.
 
-The data format ``kykloma-gradestats-v1`` is the one KyKloMA's infrastructure publishes (G2) and the
-person's KyKloMA reads (G0, G3). It holds aggregates only, never a person's grade:
+The data format ``kykloma-gradestats-v1`` is the one Kykloma's infrastructure publishes (G2) and the
+person's Kykloma reads (G0, G3). It holds aggregates only, never a person's grade:
 
     {"format": "kykloma-gradestats-v1",
      "course": "3173",                      # the study guide's course number (catalogue id ntua-ece:course:3173)

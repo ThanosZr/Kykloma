@@ -9,7 +9,7 @@ import sqlite3
 import sys
 from uuid import uuid4
 
-from kykloma import portable
+from kykloma import legacy, portable
 from .records import FIELDS, encode, ident
 
 SCHEMA_VERSION = 2
@@ -45,7 +45,7 @@ def default_root():
     else:
         candidate = Path(os.environ.get('XDG_DATA_HOME') or Path.home() / '.local' / 'share')
         base = candidate if candidate.is_absolute() else Path.home() / '.local' / 'share'
-    return base / 'MarVl'
+    return legacy.moved(base / 'Kykloma', base / legacy.DATA_FOLDER)  # D330: moved once, on first use
 
 
 @dataclass(frozen=True)
@@ -113,7 +113,7 @@ def migrate(db, target=SCHEMA_VERSION):
         if not 0 <= version <= target <= SCHEMA_VERSION or app != (APPLICATION_ID if version else 0):
             raise ValueError('unsupported library schema')
         if not version and db.execute("SELECT 1 FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'").fetchone():
-            raise ValueError('not an empty MarVl database')
+            raise ValueError('not an empty Kykloma database')
         for number in range(version + 1, target + 1):
             for sql in MIGRATIONS[number]:
                 db.execute(sql)
@@ -129,7 +129,7 @@ def check(db):
         raise ValueError('unsupported backup schema')
     if db.execute('PRAGMA integrity_check').fetchone()[0] != 'ok' or db.execute('PRAGMA foreign_key_check').fetchone():
         raise ValueError('invalid backup integrity')
-    # Backups are local MarVl files, not arbitrary SQLite imports. Reject added
+    # Backups are local Kykloma files, not arbitrary SQLite imports. Reject added
     # executable schema objects and unexpected table/index definitions.
     version = db.execute('PRAGMA user_version').fetchone()[0]
     expected = {('table', 'revisions'), ('table', 'heads'), ('index', 'revision_history')}

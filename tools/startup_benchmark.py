@@ -2,7 +2,7 @@
 
 Each sample is one `run.py --smoke-browser` start of the production --app window with a
 fresh browser profile (the launcher always creates one) and a fresh empty data root on
-every platform, passed as MARVL_SMOKE_DATA_ROOT (read only by the smoke check). The
+every platform, passed as KYKLOMA_SMOKE_DATA_ROOT (read only by the smoke check). The
 environment is otherwise left as it is: overriding LOCALAPPDATA hid a per-user Chrome on
 Windows, and on macOS the samples used, and wrote into, the account's private data root
 (iteration 08 review R-14).
@@ -25,10 +25,10 @@ def measure_start(sample_root, batch, iteration, extra_env=None):
     """One fresh-profile, fresh-data-root start of run.py --smoke-browser; returns the sample.
 
     Ready is the first stdout line; lifetime ends at process exit; the launcher prints its
-    redacted phase profile (MARVL_STARTUP_PROFILE=1) after shutdown.
+    redacted phase profile (KYKLOMA_STARTUP_PROFILE=1) after shutdown.
     """
     os.makedirs(sample_root, exist_ok=True)
-    env = dict(os.environ, MARVL_STARTUP_PROFILE='1', MARVL_SMOKE_DATA_ROOT=os.path.abspath(sample_root), **(extra_env or {}))
+    env = dict(os.environ, KYKLOMA_STARTUP_PROFILE='1', KYKLOMA_SMOKE_DATA_ROOT=os.path.abspath(sample_root), **(extra_env or {}))
     start = time.perf_counter()
     proc = subprocess.Popen([sys.executable, '-u', 'run.py', '--smoke-browser'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, text=True)
     lines = queue.Queue()
@@ -40,7 +40,7 @@ def measure_start(sample_root, batch, iteration, extra_env=None):
     reader.start()
     try:
         timestamp, line = lines.get(timeout=30)
-        if line != 'MarVl browser readiness confirmed':
+        if line != 'Kykloma browser readiness confirmed':
             # Only output our structured redacted diagnostic, never browser stderr.
             diagnostic = json.loads(line) if line and line.startswith('{') else {'failure':'no readiness output'}
             print(json.dumps({'startup_failure':diagnostic,'batch':batch,'iteration':iteration}), flush=True)
@@ -61,7 +61,7 @@ def measure_start(sample_root, batch, iteration, extra_env=None):
 
 def profile_batch(batch, count=20):
     samples = []
-    with tempfile.TemporaryDirectory(prefix='marvl-startup-', ignore_cleanup_errors=True) as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-startup-', ignore_cleanup_errors=True) as root:
         for index in range(count):
             # Each sample has a separate empty data root as well as a fresh browser profile.
             sample = measure_start(str(Path(root) / str(index)), batch, index+1)

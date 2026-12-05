@@ -16,7 +16,7 @@ const context={lang:'en',connected:true,active:null,reading:false,session:'synth
     fetch:(path,options)=>path==='/api/pdf-cancel'?(cancellations.push(JSON.parse(options.body)),Promise.resolve({ok:true,body:{cancel:()=>{releasedBodies++;return Promise.resolve();}}})):new Promise(resolve=>requests.push({path,options,resolve}))};
 vm.createContext(context);vm.runInContext(fs.readFileSync('web/pdf_viewer.js','utf8'),context);
 const view=id=>({id,ref:{snapshot:'a'.repeat(64),path:id+'.pdf',blob:'b'.repeat(40)},page:1,zoom:100});
-const response=(page,zoom=100)=>({ok:true,status:200,headers:{get:k=>({'X-Marvl-Pages':'2','X-Marvl-Page':String(page),'Content-Type':'image/png'})[k]},blob:async()=>({size:8,zoom})});
+const response=(page,zoom=100)=>({ok:true,status:200,headers:{get:k=>({'X-Kykloma-Pages':'2','X-Kykloma-Page':String(page),'Content-Type':'image/png'})[k]},blob:async()=>({size:8,zoom})});
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 (async()=>{
     const a=view('a'),b=view('b'),pa=new Element('div'),pb=new Element('div');context.pdfPanel(pa,a);context.pdfPanel(pb,b);
@@ -51,13 +51,13 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
     assert.equal(pd.dataset.pdfReady,undefined);assert.equal(tries,2);assert.match(statusOf(pd),/^Preview unavailable/);
     // USER D173 (D176): a renderer that is not installed is named, with what to run; other 503s stay generic.
     // USER D230: the button installs the packages too (pip with pinned hashes); the manual command names requirements-pdf.txt.
-    for(const [missing,expected] of [['runtime_asset',/^The PDF renderer is not installed on this computer\. Press “Install the PDF renderer”.*pip install -r requirements-pdf\.txt and python -m tools\.install_pdf_wasm/],['runtime',/^The PDF renderer’s package is not installed for the Python that runs MarVl\. Press “Install the PDF renderer”.*requirements-pdf\.txt/],['asset',/^The PDF renderer \(pdfium\.wasm\) is not installed/],['seccomp',/libseccomp/],['package',/^This packaged MarVl has no PDF renderer yet: .*run MarVl from its source folder/],['bogus',/^Preview unavailable/],[null,/^Preview unavailable/]]){
+    for(const [missing,expected] of [['runtime_asset',/^The PDF renderer is not installed on this computer\. Press “Install the PDF renderer”.*pip install -r requirements-pdf\.txt and python -m tools\.install_pdf_wasm/],['runtime',/^The PDF renderer’s package is not installed for the Python that runs Kykloma\. Press “Install the PDF renderer”.*requirements-pdf\.txt/],['asset',/^The PDF renderer \(pdfium\.wasm\) is not installed/],['seccomp',/libseccomp/],['package',/^This packaged Kykloma has no PDF renderer yet: .*run Kykloma from its source folder/],['bogus',/^Preview unavailable/],[null,/^Preview unavailable/]]){
         const e=view('e-'+missing),pe=new Element('div');context.pdfPanel(pe,e);
         requests.at(-1).resolve({ok:false,status:503,headers:{get:()=>null},json:async()=>missing===null?{error:'request rejected'}:{error:'request rejected',renderer:missing}});for(let i=0;i<4;i++)await flush();
         assert.match(statusOf(pe),expected,String(missing));const named=['runtime_asset','runtime','asset','seccomp','package'].includes(missing);assert.equal(pe.dataset.pdfError,named?'renderer:'+missing:'status:503');
         const controlsOf=pe.children.find(x=>x.className==='pdf-controls').children,installButton=controlsOf.find(x=>x.dataset.pdf==='install'),externalButton=controlsOf.find(x=>x.dataset.pdf==='external');
         assert.equal(installButton.hidden,!['runtime_asset','runtime','asset'].includes(missing),'install button where the packages or the asset are missing: '+missing);
-        // USER D231 (3): Chromium's viewer is offered only while MarVl's renderer is missing (a package included).
+        // USER D231 (3): Chromium's viewer is offered only while Kykloma's renderer is missing (a package included).
         assert.equal(externalButton.hidden,!named,'Chromium viewer only when the renderer is missing: '+missing);
         if(missing==='asset'){const jobs=[];context.runJob=async(p,b)=>{jobs.push([p,b]);return {state:'succeeded',result:{sha256:'a'.repeat(64)}};};await installButton.onclick();assert.equal(JSON.stringify(jobs),JSON.stringify([['/api/pdf-renderer/install',{}]]));assert.equal(installButton.hidden,true,'a new preview request hides it');context.runJob=async()=>{};}
         if(missing==='runtime'){
@@ -83,7 +83,7 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
         assert.match(statusOf(pe),/^Το πακέτο του renderer PDF δεν είναι εγκατεστημένο/);pe.cleanup();
         const e2=view('e-el-package'),pp=new Element('div');context.pdfPanel(pp,e2);
         requests.at(-1).resolve({ok:false,status:503,headers:{get:()=>null},json:async()=>({renderer:'package'})});for(let i=0;i<4;i++)await flush();
-        assert.match(statusOf(pp),/^Αυτή η πακεταρισμένη έκδοση του MarVl δεν έχει ακόμη renderer PDF/);
+        assert.match(statusOf(pp),/^Αυτή η πακεταρισμένη έκδοση του Kykloma δεν έχει ακόμη renderer PDF/);
         assert.equal(pp.children.find(x=>x.className==='pdf-controls').children.find(x=>x.dataset.pdf==='install').hidden,true,'no install button in a package');pp.cleanup();context.lang='en';}
     pc.cleanup();pd.cleanup();
     console.log('PDF viewer: independent state, stale response, request and URL lifecycle assertions passed');

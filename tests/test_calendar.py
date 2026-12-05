@@ -59,7 +59,7 @@ class OpenCalendarRouteTests(unittest.TestCase):
                         return r.status, r.read()
                     finally:
                         conn.close()
-                write = {'X-Marvl-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
+                write = {'X-Kykloma-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
                 status, body = post({'title': 'Εξέταση · Demo', 'start': '2027-01-18T08:30', 'hours': 3}, write)
                 self.assertEqual((status, json.loads(body)), (200, {'opened': True, 'where': 'browser', 'host': 'calendar.google.com'}))
                 for _ in range(100):

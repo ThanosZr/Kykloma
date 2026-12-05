@@ -1,5 +1,5 @@
-"""A fake GitHub for MarVl's workflow tests (MOCK, T008/T009). Not GitHub, not evidence of a real
-integration: it implements only the REST calls and device-code sign-in MarVl uses, in memory, on a
+"""A fake GitHub for Kykloma's workflow tests (MOCK, T008/T009). Not GitHub, not evidence of a real
+integration: it implements only the REST calls and device-code sign-in Kykloma uses, in memory, on a
 loopback address, so the workflow can be exercised end to end without a network or an account.
 
 What it does like GitHub (from GitHub's documentation, not measured against github.com): git blob
@@ -61,7 +61,7 @@ class Repo:
 
 
 class FakeGitHub:
-    """Start with `start()`; `base` is the address for MARVL_GITHUB_TEST_BASE."""
+    """Start with `start()`; `base` is the address for KYKLOMA_GITHUB_TEST_BASE."""
 
     def __init__(self):
         self.tokens, self.devices, self.refresh_tokens = {}, {}, {}

@@ -84,7 +84,7 @@ class Scheduler:
             self.jobs[key] = j
             self.pending.append(j)
             if len(self.threads) < self.workers and len(self.pending)+self.active > len(self.threads):
-                t = threading.Thread(target=self._worker, name='marvl-job', daemon=True)
+                t = threading.Thread(target=self._worker, name='kykloma-job', daemon=True)
                 self.threads.append(t)
                 t.start()
             self._trim()

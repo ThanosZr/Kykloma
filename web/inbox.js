@@ -1,42 +1,42 @@
 'use strict';
-// R56 downloads Inbox (T006-A iteration 11, USER choice). One private folder that the MarVl
-// Forum window downloads into, and that a person can drop or import files into. MarVl lists
+// R56 downloads Inbox (T006-A iteration 11, USER choice). One private folder that the Kykloma
+// Forum window downloads into, and that a person can drop or import files into. Kykloma lists
 // it (kykloma/api/inbox.py) and never opens or runs a file by itself: each action is explicit:
 // preview a PDF in the sandboxed renderer, attach a file to a course (a private copy), or
 // discard it. File names are shown as text only. Polling is bounded: every 3 s while the
 // Forum window is open, every 10 s while an Inbox view is shown, otherwise not at all.
 const INBOX_MAX=64*1024*1024; // = kykloma.api.inbox.MAX_FILE
-const inboxWords={en:{title:'Inbox',intro:'Files you download in the MarVl Forum window, or drop here. MarVl never opens or runs a file by itself: preview a PDF, attach a file to a course, or discard it.',
-    drop:'Drop files here, or choose files…',dropHint:'You can also drop files anywhere in MarVl.',choose:'Choose files',folder:'Folder',reveal:'Show folder',refresh:'Refresh',empty:'The Inbox is empty.',
-    modeBrowser:'Forum links open in your browser. Files you download there can be dropped here.',useWindow:'Use the MarVl Forum window',
+const inboxWords={en:{title:'Inbox',intro:'Files you download in the Kykloma Forum window, or drop here. Kykloma never opens or runs a file by itself: preview a PDF, attach a file to a course, or discard it.',
+    drop:'Drop files here, or choose files…',dropHint:'You can also drop files anywhere in Kykloma.',choose:'Choose files',folder:'Folder',reveal:'Show folder',refresh:'Refresh',empty:'The Inbox is empty.',
+    modeBrowser:'Forum links open in your browser. Files you download there can be dropped here.',useWindow:'Use the Kykloma Forum window',
     running:'Forum window: open ({n} profile). Its downloads come here.',closed:'Forum window: closed.',p_temporary:'temporary',p_kept:'kept sign-in',
-    openForum:'Open the Forum window',forget:'Forget the Forum sign-in',forgotten:'The stored Forum sign-in was deleted.',forgetBusy:'Close the Forum window first.',noBrowser:'The Forum window needs the Chromium browser that MarVl started with; links open in your browser instead.',
+    openForum:'Open the Forum window',forget:'Forget the Forum sign-in',forgotten:'The stored Forum sign-in was deleted.',forgetBusy:'Close the Forum window first.',noBrowser:'The Forum window needs the Chromium browser that Kykloma started with; links open in your browser instead.',
     preview:'Preview',attach:'Attach to a course…',attachNow:'Attach',cancel:'Cancel',discard:'Discard',confirm:'Discard for good?',keep:'Keep',
     course:'Course',year:'Year',period:'Period',problem:'Problem (optional, e.g. Θέμα 3)',any:'—',attached:'Attached: {n}',attachedOk:'Attached as a private copy.',duplicate:'Already attached there.',
     discarded:'Discarded.',imported:'Added to the Inbox: {n}',tooLarge:'Too large for the Inbox (at most 64 MiB): {n}',error:'The Inbox request failed.',busy:'Busy, try again.',
     s_settling:'still being written…',s_pending:'checking…',s_too_large:'over 64 MiB: listed only',s_unreadable:'cannot be read',s_empty:'empty file',
-    w_runnable:'a program or script: MarVl never runs it',w_mismatch:'the name and the content disagree (PDF)',
+    w_runnable:'a program or script: Kykloma never runs it',w_mismatch:'the name and the content disagree (PDF)',
     m_pdf:'PDF',m_image:'image',m_document:'document',m_archive:'archive',m_text:'text',m_program:'program',m_other:'file',
     from:'from {n}',fromForum:'from the Forum',skipped:'{n} other file(s) not listed (name not valid text, or over the limit).',
     yourFiles:'Your files',noFiles:'No files yet. Attach files from the Inbox.',openInbox:'Open the Inbox',remove:'Remove',removeConfirm:'Remove the private copy?',removed:'Removed.',privateSource:'Private file (Inbox or attached)',
-    forumCard:'Inbox',forumCardText:'Downloads of the Forum window go to the Inbox; you can also drop files there.',forumCardBrowser:'Choose the MarVl Forum window in Settings to have downloads go to the Inbox, or drop files into the Inbox.',
+    forumCard:'Inbox',forumCardText:'Downloads of the Forum window go to the Inbox; you can also drop files there.',forumCardBrowser:'Choose the Kykloma Forum window in Settings to have downloads go to the Inbox, or drop files into the Inbox.',
     asStatement:'Statement of a solution…',toFigures:'Into a LaTeX solution…',mdNew:'New Markdown solution…',document:'Document',setStatement:'Use as statement',addFigure:'Add to figures/',create:'Create',
     noDocs:'No documents yet: create one in Documents.',noLatex:'No LaTeX solution yet: create one in Documents.',statementOk:'Statement of “{n}” set; it opens beside the editor.',figureOk:'Added {n}.',mdOk:'New solution: {n}',
     mdTooLarge:'Too large to edit (at most 1 MiB).',statementOf:'Statement of: {n}',optional:'(optional)'},
-el:{title:'Εισερχόμενα (Inbox)',intro:'Αρχεία που κατεβάζεις στο παράθυρο Forum του MarVl ή που αφήνεις εδώ. Το MarVl δεν ανοίγει και δεν εκτελεί ποτέ μόνο του ένα αρχείο: προβολή PDF, επισύναψη σε μάθημα ή απόρριψη.',
-    drop:'Άφησε αρχεία εδώ ή διάλεξε αρχεία…',dropHint:'Μπορείς να αφήσεις αρχεία και οπουδήποτε στο MarVl.',choose:'Επιλογή αρχείων',folder:'Φάκελος',reveal:'Εμφάνιση φακέλου',refresh:'Ανανέωση',empty:'Τα Εισερχόμενα είναι άδεια.',
-    modeBrowser:'Οι σύνδεσμοι του Forum ανοίγουν στον browser σου. Όσα κατεβάζεις εκεί μπορείς να τα αφήσεις εδώ.',useWindow:'Χρήση του παραθύρου Forum του MarVl',
+el:{title:'Εισερχόμενα (Inbox)',intro:'Αρχεία που κατεβάζεις στο παράθυρο Forum του Kykloma ή που αφήνεις εδώ. Το Kykloma δεν ανοίγει και δεν εκτελεί ποτέ μόνο του ένα αρχείο: προβολή PDF, επισύναψη σε μάθημα ή απόρριψη.',
+    drop:'Άφησε αρχεία εδώ ή διάλεξε αρχεία…',dropHint:'Μπορείς να αφήσεις αρχεία και οπουδήποτε στο Kykloma.',choose:'Επιλογή αρχείων',folder:'Φάκελος',reveal:'Εμφάνιση φακέλου',refresh:'Ανανέωση',empty:'Τα Εισερχόμενα είναι άδεια.',
+    modeBrowser:'Οι σύνδεσμοι του Forum ανοίγουν στον browser σου. Όσα κατεβάζεις εκεί μπορείς να τα αφήσεις εδώ.',useWindow:'Χρήση του παραθύρου Forum του Kykloma',
     running:'Παράθυρο Forum: ανοιχτό (profile: {n}). Οι λήψεις του έρχονται εδώ.',closed:'Παράθυρο Forum: κλειστό.',p_temporary:'προσωρινό',p_kept:'με αποθηκευμένη σύνδεση',
-    openForum:'Άνοιγμα του παραθύρου Forum',forget:'Διαγραφή της σύνδεσης στο Forum',forgotten:'Η αποθηκευμένη σύνδεση στο Forum διαγράφηκε.',forgetBusy:'Κλείσε πρώτα το παράθυρο Forum.',noBrowser:'Το παράθυρο Forum χρειάζεται τον Chromium browser με τον οποίο ξεκίνησε το MarVl· οι σύνδεσμοι ανοίγουν στον browser σου.',
+    openForum:'Άνοιγμα του παραθύρου Forum',forget:'Διαγραφή της σύνδεσης στο Forum',forgotten:'Η αποθηκευμένη σύνδεση στο Forum διαγράφηκε.',forgetBusy:'Κλείσε πρώτα το παράθυρο Forum.',noBrowser:'Το παράθυρο Forum χρειάζεται τον Chromium browser με τον οποίο ξεκίνησε το Kykloma· οι σύνδεσμοι ανοίγουν στον browser σου.',
     preview:'Προβολή',attach:'Επισύναψη σε μάθημα…',attachNow:'Επισύναψη',cancel:'Άκυρο',discard:'Απόρριψη',confirm:'Οριστική απόρριψη;',keep:'Κράτησέ το',
     course:'Μάθημα',year:'Έτος',period:'Περίοδος',problem:'Θέμα (προαιρετικά, π.χ. Θέμα 3)',any:'—',attached:'Επισυνάφθηκε: {n}',attachedOk:'Επισυνάφθηκε ως ιδιωτικό αντίγραφο.',duplicate:'Είναι ήδη επισυναμμένο εκεί.',
     discarded:'Απορρίφθηκε.',imported:'Προστέθηκε στα Εισερχόμενα: {n}',tooLarge:'Πολύ μεγάλο για τα Εισερχόμενα (έως 64 MiB): {n}',error:'Το αίτημα των Εισερχομένων απέτυχε.',busy:'Απασχολημένο, δοκίμασε ξανά.',
     s_settling:'γράφεται ακόμη…',s_pending:'έλεγχος…',s_too_large:'πάνω από 64 MiB: μόνο στη λίστα',s_unreadable:'δεν διαβάζεται',s_empty:'κενό αρχείο',
-    w_runnable:'πρόγραμμα ή script: το MarVl δεν το εκτελεί ποτέ',w_mismatch:'το όνομα και το περιεχόμενο διαφωνούν (PDF)',
+    w_runnable:'πρόγραμμα ή script: το Kykloma δεν το εκτελεί ποτέ',w_mismatch:'το όνομα και το περιεχόμενο διαφωνούν (PDF)',
     m_pdf:'PDF',m_image:'εικόνα',m_document:'έγγραφο',m_archive:'συμπιεσμένο',m_text:'κείμενο',m_program:'πρόγραμμα',m_other:'αρχείο',
     from:'από {n}',fromForum:'από το Forum',skipped:'{n} ακόμη αρχείο(α) δεν εμφανίζονται (όνομα μη έγκυρο κείμενο ή πάνω από το όριο).',
     yourFiles:'Τα αρχεία σου',noFiles:'Δεν υπάρχουν ακόμη αρχεία. Επισύναψε αρχεία από τα Εισερχόμενα.',openInbox:'Άνοιγμα των Εισερχομένων',remove:'Αφαίρεση',removeConfirm:'Αφαίρεση του ιδιωτικού αντιγράφου;',removed:'Αφαιρέθηκε.',privateSource:'Ιδιωτικό αρχείο (Εισερχόμενα ή επισυναμμένο)',
-    forumCard:'Εισερχόμενα',forumCardText:'Οι λήψεις του παραθύρου Forum πηγαίνουν στα Εισερχόμενα· μπορείς επίσης να αφήσεις αρχεία εκεί.',forumCardBrowser:'Διάλεξε το παράθυρο Forum του MarVl στις Ρυθμίσεις για να πηγαίνουν οι λήψεις στα Εισερχόμενα, ή άφησε αρχεία στα Εισερχόμενα.',
+    forumCard:'Εισερχόμενα',forumCardText:'Οι λήψεις του παραθύρου Forum πηγαίνουν στα Εισερχόμενα· μπορείς επίσης να αφήσεις αρχεία εκεί.',forumCardBrowser:'Διάλεξε το παράθυρο Forum του Kykloma στις Ρυθμίσεις για να πηγαίνουν οι λήψεις στα Εισερχόμενα, ή άφησε αρχεία στα Εισερχόμενα.',
     asStatement:'Εκφώνηση λύσης…',toFigures:'Σε λύση LaTeX…',mdNew:'Νέα λύση Markdown…',document:'Έγγραφο',setStatement:'Ορισμός ως εκφώνηση',addFigure:'Προσθήκη στο figures/',create:'Δημιουργία',
     noDocs:'Δεν υπάρχουν ακόμη έγγραφα: φτιάξε ένα στα Έγγραφα.',noLatex:'Δεν υπάρχει ακόμη λύση LaTeX: φτιάξε μία στα Έγγραφα.',statementOk:'Ορίστηκε η εκφώνηση της «{n}»· ανοίγει δίπλα στον editor.',figureOk:'Προστέθηκε το {n}.',mdOk:'Νέα λύση: {n}',
     mdTooLarge:'Πολύ μεγάλο για επεξεργασία (έως 1 MiB).',statementOf:'Εκφώνηση της: {n}',optional:'(προαιρετικά)'}};
@@ -95,7 +95,7 @@ async function inboxImport(files){
     for(const f of list){
         if(!f.size||f.size>INBOX_MAX){inboxSay('tooLarge',f.name);inboxDrawAll();continue;}
         try{
-            const r=await fetch('/api/inbox/import',{method:'POST',headers:{'X-Marvl-Session':session,'Content-Type':'application/octet-stream','X-Marvl-Name':encodeURIComponent(f.name)},body:f,credentials:'omit',cache:'no-store'});
+            const r=await fetch('/api/inbox/import',{method:'POST',headers:{'X-Kykloma-Session':session,'Content-Type':'application/octet-stream','X-Kykloma-Name':encodeURIComponent(f.name)},body:f,credentials:'omit',cache:'no-store'});
             if(!r.ok)throw Object.assign(Error('import failed'),{status:r.status});
             added.push((await r.json()).name);inboxSay('imported',added.join(', '));
         }catch(e){inboxSay(e.status===429?'busy':'error');}
@@ -103,7 +103,7 @@ async function inboxImport(files){
     await inboxRefresh();
 }
 function inboxFilesDropped(e){return [...(e.dataTransfer?.types||[])].includes('Files');}
-// A file dropped anywhere in MarVl goes to the Inbox (and never navigates the app window
+// A file dropped anywhere in Kykloma goes to the Inbox (and never navigates the app window
 // away to the file, which Chromium would otherwise do).
 function inboxDropBoot(doc=document){
     doc.addEventListener('dragover',e=>{if(inboxFilesDropped(e)){e.preventDefault();e.dataTransfer.dropEffect='copy';}});

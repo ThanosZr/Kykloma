@@ -1,0 +1,89 @@
+# Kykloma · Στήσιμο του sandbox για τη ροή GitHub του Mplas (USER D135/D136, D141–D143, D171)
+
+Οδηγός για τον ιδιοκτήτη. Τα ίδια βήματα υπάρχουν και μέσα στο Kykloma: **Ροή GitHub → «Για τον ιδιοκτήτη: στήσιμο του sandbox, βήμα-βήμα»** (στο τέλος της καρτέλας). Εκεί κάθε βήμα έχει κουμπί που ανοίγει την ακριβή σελίδα του GitHub, συμπληρωμένη όπου γίνεται. Όλα γίνονται με κλικ, χωρίς git.
+
+Τίποτα μυστικό δεν μπαίνει στο Kykloma ή στο repository: δεν χρειάζεται client secret ούτε private key του App. Το repository του Mplas (`ece-ntua-exam-solutions/Problems-Solutions`) δεν αγγίζεται. «github.com» σημαίνει ότι το βήμα γίνεται στο GitHub. Όλα τα άλλα γίνονται στο Kykloma, στην καρτέλα **«Ροή GitHub»**, που ανοίγει από το κουμπί του αριστερού πάνελ κάτω από τα «Έγγραφα». Αν το κουμπί λείπει, τρέχει παλιότερη έκδοση: άνοιξε το Kykloma από το branch `lab-kykloma-0.9.0-workflow`.
+
+## Τι καθορίζει τις επιλογές (D137, D142)
+- Ένα fine-grained token **δεν** μπορεί να συνεισφέρει σε repository όπου ο κάτοχός του είναι απλός (εξωτερικός) collaborator. Σε **organization** τα μέλη μπορούν να χρησιμοποιήσουν και token. Το GitHub App (κωδικός συσκευής) δουλεύει και στις δύο περιπτώσεις.
+- Σε organization υπάρχουν teams, οπότε το GitHub μπορεί να απαιτεί εγκρίσεις από συγκεκριμένα teams. Το repository του Mplas είναι ήδη σε organization.
+- **Οι όροι του GitHub επιτρέπουν έναν δωρεάν λογαριασμό ανά άτομο.** Ένα άτομο μπορεί να έχει επιπλέον έναν machine account, μόνο για αυτοματοποιημένες εργασίες. Άρα οι 4 ρόλοι μιας πλήρους δοκιμής είναι **4 διαφορετικά άτομα** με δικούς τους λογαριασμούς: εσύ και 3 συμφοιτητές. Όχι λογαριασμοί δοκιμής από το ίδιο άτομο.
+- Ένα GitHub App με «Only on this account» εγκαθίσταται μόνο στον λογαριασμό που το κατέχει. Για sandbox σε organization, το App φτιάχνεται **στις ρυθμίσεις του organization**, όχι του προσωπικού σου λογαριασμού.
+- Η φόρμα του App συμπληρώνεται από το link (όνομα, homepage, webhook, δικαιώματα, ορατότητα). Το **Enable Device Flow** όμως δεν συμπληρώνεται από link και τσεκάρεται με το χέρι.
+
+**Πρόταση:** sandbox σε δωρεάν organization (π.χ. `kykloma-sandbox`). Το στήσιμο του ιδιοκτήτη στις 28/11/2026: organization `kykloma-sandbox` και public repository `kykloma-sandbox/kykloma-solutions-sandbox` με README (βήματα 1–2 έτοιμα).
+
+## Βήμα 0 · Ποιος κάνει τι
+- Εσύ: maintainer και συντονιστής.
+- Συμφοιτητής Α: λύτης.
+- Συμφοιτητές Β και Γ: ελεγκτές. Ο συντονιστής δεν μετρά ποτέ και ως ελεγκτής.
+
+Τα βήματα 1–8 τα κάνεις μόνος σου. Από τους άλλους χρειάζεσαι μόνο τα usernames τους στο βήμα 4, και τους ίδιους στα βήματα 9–10.
+
+**Πριν από το βήμα 4** χρειάζεσαι τα usernames των δύο ελεγκτών (Β και Γ) και τη συναίνεσή τους: μπαίνουν στο `.kykloma/roles.json`, που είναι δημόσιο. Το δικό σου username δεν μπαίνει στους ελεγκτές. Η φόρμα του βήματος 4 αρνείται ρόλους με τους οποίους κανένα pull request δεν θα μπορούσε να εγκριθεί (D171).
+
+## Βήματα
+1. **Organization (github.com).** Κουμπί «Νέο organization (δωρεάν)» ή https://github.com/account/organizations/new?plan=free.
+   - Organization name: `kykloma-sandbox`. Contact email: το δικό σου. «My personal account» → Next.
+   - Στα μέλη: «Skip this step».
+   - Έτοιμο όταν βλέπεις τη σελίδα `github.com/kykloma-sandbox`.
+2. **Repository (github.com).** Κουμπί «Νέο repository» ή https://github.com/new?owner=kykloma-sandbox&name=kykloma-solutions-sandbox&visibility=public.
+   - Owner: το organization. Repository name: `kykloma-solutions-sandbox`. **Public**. Add README: On → Create repository.
+   - Αν το repository είναι ήδη στις Ρυθμίσεις (βήμα 3), η φόρμα ανοίγει συμπληρωμένη.
+   - Μόνο συνθετικό ή αδειοδοτημένο περιεχόμενο: το repository είναι δημόσιο.
+3. **Το repository στο Kykloma.** Ροή GitHub → κουτί «Ρυθμίσεις (τις δίνει ο ιδιοκτήτης)». Αν είναι κλειστό, πάτα τον τίτλο του.
+   - «Sandbox repository (owner/όνομα)»: `kykloma-sandbox/kykloma-solutions-sandbox` → «Αποθήκευση». Πρέπει να γράψει «Αποθηκεύτηκε.».
+   - Το Client ID μπαίνει στο βήμα 7.
+4. **Αρχεία του sandbox (Kykloma → github.com).** Ροή GitHub → «Για τον ιδιοκτήτη», βήμα 4.
+   - Συμπλήρωσε: Maintainer (εσύ) το **δικό σου username**, όχι το organization. Συντονιστές: το username σου. Ελεγκτές: τα usernames των Β και Γ, χωρισμένα με κόμμα, όχι το δικό σου (ο συντονιστής δεν μετρά ποτέ και ως ελεγκτής). Λύτες: κενό.
+   - Πάτα «Δημιουργία αρχείων». Γράφει «Δημιουργήθηκαν στο …» και ανοίγει ο φάκελος. Στα Windows ο φάκελος είναι `%LOCALAPPDATA%\Kykloma\sandbox-kit`. Αν δεν ανοίξει: Win+R → αυτή η διαδρομή → Enter.
+   - Μετά «Ανέβασμα αρχείων» (https://github.com/kykloma-sandbox/kykloma-solutions-sandbox/upload/main) → σύρε μαζί τα `README.md`, `.kykloma` και `.github`. **Όχι** το `rulesets`. Το νέο `README.md` αντικαθιστά το παλιό.
+   - «Commit directly to the main branch» → Commit changes.
+   - Αν οι φάκελοι με τελεία δεν ανεβαίνουν: Add file → Create new file → όνομα `.kykloma/roles.json` → επικόλληση του περιεχομένου. Το ίδιο για τα `.github/CODEOWNERS` και `.github/pull_request_template.md`.
+   - Έτοιμο όταν στη σελίδα του repo φαίνονται τα `.github`, `.kykloma` και `README.md`.
+   - **Πριν από το βήμα 5:** μετά τους κανόνες ούτε εσύ δεν γράφεις απευθείας στο main.
+5. **Κανόνες (github.com).** Κουμπί «Rulesets του sandbox» ή https://github.com/kykloma-sandbox/kykloma-solutions-sandbox/settings/rules.
+   - New ruleset ▾ → **Import a ruleset** → `sandbox-kit/rulesets/kykloma-default-branch.json`.
+   - Έλεγξε: Enforcement status **Active**, Bypass list **κενό** (οι κανόνες ισχύουν και για τον admin) → Create.
+   - Ξανά με το `kykloma-submission-branches.json`. Εκεί το Bypass list έχει «Repository admin» → Create.
+   - Έτοιμο όταν η λίστα δείχνει «Kykloma: default branch» και «Kykloma: submission branches», και τα δύο Active.
+   - Σημείωσε για τη συνεδρία ανάπτυξης αν το Import δέχτηκε και τα δύο αρχεία (αν έβγαλε σφάλμα, το κείμενό του αυτούσιο) και τι δείχνει το Bypass list του δεύτερου. Αυτά δεν τα βλέπει όποιος διαβάζει χωρίς σύνδεση (S1b/S2b στο `KYKLOMA_SANDBOX_TEST.md`).
+   - Για αλλαγή αργότερα (π.χ. ρόλοι): ruleset → Disabled → αλλαγή → ξανά Active.
+   - Σε organization, προαιρετικά: στο ruleset του κύριου κλάδου πρόσθεσε απαίτηση εγκρίσεων από teams (2 από το team ελεγκτών, 1 από το team συντονιστών).
+6. **GitHub App, στο organization (github.com).** Κουμπί «Νέο GitHub App (στο organization)». Ανοίγει τη `https://github.com/organizations/kykloma-sandbox/settings/apps/new?…` συμπληρωμένη με:
+   - όνομα `Kykloma Sandbox (kykloma-sandbox)`, homepage `https://github.com/ThanosZr/M-KyKloMA`,
+   - webhook off, Contents και Pull requests: Read and write, Only on this account.
+
+   Εσύ:
+   - Τσέκαρε το **Enable Device Flow** (απαραίτητο· δεν συμπληρώνεται από link).
+   - Άφησε τσεκαρισμένο το «Expire user authorization tokens» και ατσέκαρτο το «Request user authorization (OAuth) during installation». Callback URL κενό.
+   - Έλεγξε: Webhook «Active» ατσέκαρτο, Repository permissions Contents και Pull requests «Read and write», «Only on this account» → **Create GitHub App**. Αν το όνομα είναι πιασμένο, πρόσθεσε το username σου.
+   - Σημείωσε το **Client ID** (ξεκινά με `Iv`· δεν είναι το App ID).
+   - **Μην** πατήσεις «Generate a new client secret» ή «Generate a private key»· αγνόησε μήνυμα για private key. Αν η εγκατάσταση αρνηθεί χωρίς private key, σταμάτα και πες το στη συνεδρία ανάπτυξης.
+   - Install App → Install (δίπλα στο organization) → Only select repositories → `kykloma-solutions-sandbox` → Install.
+
+   Το κουμπί «Τα Apps του organization» ξαναβρίσκει το App αργότερα. Για sandbox σε προσωπικό λογαριασμό υπάρχει το «App για sandbox σε προσωπικό λογαριασμό».
+7. **Client ID και σύνδεση (Kykloma).** Ρυθμίσεις → «Client ID του GitHub App» → «Αποθήκευση».
+   - Κουτί «Σύνδεση» → «Σύνδεση με GitHub (κωδικός συσκευής)» → «Αντιγραφή» → «Άνοιγμα github.com/login/device» → επικόλληση → Continue → Authorize.
+   - Έτοιμο όταν γράφει «Συνδεδεμένος ως @…» και πού φυλάσσεται η σύνδεση (στα Windows: Διαχείριση διαπιστευτηρίων).
+   - Η σύνδεση λήγει σε 8 ώρες και το Kykloma την ανανεώνει μόνο του για περίπου 6 μήνες.
+8. **Πρώτο πραγματικό pull request (Kykloma, μόνο εσύ).**
+   - Έγγραφα → «Νέο έγγραφο» με συνθετικό κείμενο → «Εκτύπωση / PDF» → Αποθήκευση ως PDF.
+   - Μετά «⇪ Υποβολή» → «Φάκελος θέματος στο repository» → «Επιλογή PDF» → «Προεπισκόπηση όσων θα σταλούν».
+   - «Κατάλαβα ότι…» → «Προετοιμασία (outbox)» → «Οι υποβολές μου» → «Αποστολή ως pull request» → «Άνοιγμα στο GitHub».
+   - Αναμένεται: branch `submissions/…`, merge μπλοκαρισμένο (θέλει 3 εγκρίσεις· ο συντάκτης δεν μετρά).
+   - **Μην το κλείσεις**: δώσε το link στη συνεδρία ανάπτυξης για έλεγχο.
+9. **Τα άλλα άτομα (github.com).** Κουμπί «Άτομα του organization» → Invite member (ρόλος Member).
+   - Όταν αποδεχτούν: «Συνεργάτες του sandbox» → Add people → ρόλος **Write**.
+   - Τα usernames πρέπει να είναι αυτά του `roles.json` (βήμα 4).
+   - Αν κάποιος χρησιμοποιήσει token και φαίνεται pending: Settings του organization → Personal access tokens → έγκριση.
+10. **Πλήρης δοκιμή.**
+    - Λύτης: Kykloma 0.9.0 (ZIP του branch, Python 3.11+, Chrome ή Edge, `python run.py --lang el`), ίδιο repository και Client ID, σύνδεση, «⇪ Υποβολή».
+    - Ελεγκτές: δεν χρειάζονται Kykloma. Στο pull request (link ή QR) → Files changed → Review changes → Approve, στο github.com ή στο GitHub Mobile. Η έγκριση μετρά όπου κι αν έγινε, γιατί το Kykloma διαβάζει την κατάσταση από το GitHub.
+    - Συντονιστής: «Για έλεγχο» → «Έγκριση αυτής της έκδοσης» (μπαίνει το κλειδί στην έγκριση) → «Δημοσίευση (merge)» → «Ετοιμασία της ανάρτησης». Σε δοκιμή όχι ανάρτηση στο Forum.
+    - Οποιοσδήποτε: «Έλεγχος κλειδιού».
+
+## Τι χρειάζεται η συνεδρία ανάπτυξης μετά
+Το όνομα του repository, το Client ID (δημόσιο· **ποτέ** client secret, private key ή token στη συνομιλία), τα usernames με τους ρόλους, το link του pull request του βήματος 8, όσα σημείωσες στο βήμα 5, και αν επιτρέπεται να διαβάζει το sandbox. Τα ίδια γράφει και το Kykloma κάτω από τα βήματα («Τι στέλνεις στη συνεδρία ανάπτυξης»). Η συνεδρία δεν συνδέεται ως κανένας από τους λογαριασμούς. Διαβάζει μόνο τα δημόσια στοιχεία των pull requests για να επιβεβαιώσει ότι οι κανόνες ισχύουν, και γράφει στο sandbox μόνο με ρητή έγκριση. Η τεκμηρίωση αλλάζει από MOCK σε REAL μόνο μετά από αυτόν τον έλεγχο (T009/T010 gate).
+
+Ο έλεγχος γίνεται με `python -m tools.sandbox_readback --pull <link του pull request> --out αναφορά.json` (D166, `KYKLOMA_SANDBOX_TEST.md`). Κάνει μόνο αναγνώσεις, χωρίς token, και συγκρίνει αρχεία, κανόνες και εγκρίσεις με όσα περιμένει το Kykloma. Μπορείς να το τρέξεις και εσύ από τον φάκελο του Kykloma και να στείλεις την αναφορά. Η αναφορά περιέχει τα usernames των τεσσάρων ατόμων, γι' αυτό δεν μπαίνει στο repository χωρίς τη συναίνεσή τους.

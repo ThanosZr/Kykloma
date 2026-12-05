@@ -1,6 +1,6 @@
 """HTTP routes and store of the private drawings on PDF pages (USER D231 (4); kykloma.core.ink).
 
-The same rules as the comments (kykloma.api.annotations): the session header and MarVl's exact
+The same rules as the comments (kykloma.api.annotations): the session header and Kykloma's exact
 Origin, one Library record per PDF written with the expected revision (a stale writer gets 409,
 never a silent overwrite), nothing leaves this computer and the PDF is never changed.
 """

@@ -25,8 +25,8 @@ class WorkspaceIntegration(unittest.TestCase):
                     finally:
                         conn.close()
                 self.assertEqual(request({})[0], 403)
-                self.assertEqual(request({'X-Marvl-Session':server.secret,'Origin':'https://invalid.example'})[0], 403)
-                status, data = request({'X-Marvl-Session':server.secret})
+                self.assertEqual(request({'X-Kykloma-Session':server.secret,'Origin':'https://invalid.example'})[0], 403)
+                status, data = request({'X-Kykloma-Session':server.secret})
                 self.assertEqual(status, 200)
                 self.assertIsNone(data['snapshot'])
                 self.assertEqual(data['courses'], [])

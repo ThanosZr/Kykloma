@@ -3,7 +3,7 @@
 Only GitHub's own hosts are called (https://api.github.com for the API, https://github.com for
 the device code sign-in), with a timeout, a bounded response and no redirect to anywhere else;
 the page never sees a token and keeps ``connect-src 'self'``. The tests (and nothing else) may
-point both at a fake GitHub on a loopback address with ``MARVL_GITHUB_TEST_BASE`` — results
+point both at a fake GitHub on a loopback address with ``KYKLOMA_GITHUB_TEST_BASE`` — results
 against it are mock results, never evidence of a real integration.
 
 A submission is one commit made through the Git Database API (blobs, a tree, a commit, a branch
@@ -20,6 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from kykloma import legacy
 from kykloma.workflow import model
 from kykloma.workflow.key import git_blob_sha
 
@@ -44,8 +45,8 @@ class GitHubError(Exception):
 
 
 def bases():
-    """(api, web) base addresses; a loopback fake only through MARVL_GITHUB_TEST_BASE."""
-    test = os.environ.get('MARVL_GITHUB_TEST_BASE', '')
+    """(api, web) base addresses; a loopback fake only through KYKLOMA_GITHUB_TEST_BASE."""
+    test = os.environ.get('KYKLOMA_GITHUB_TEST_BASE', '')
     if test:
         if not TEST_BASE.fullmatch(test):
             raise GitHubError(0, 'invalid test base')
@@ -63,7 +64,7 @@ class Http:
 
     def __init__(self):
         handlers = [_NoRedirect()]
-        if not os.environ.get('MARVL_GITHUB_TEST_BASE'):
+        if not os.environ.get('KYKLOMA_GITHUB_TEST_BASE'):
             handlers.append(urllib.request.HTTPSHandler(context=ssl.create_default_context()))
         self.opener = urllib.request.build_opener(*handlers)
 
@@ -71,7 +72,7 @@ class Http:
         api, web = bases()
         if not (url.startswith(api + '/') or url.startswith(web + '/')):
             raise GitHubError(0, 'host not allowed')
-        headers = {'Accept': accept, 'User-Agent': 'MarVl', 'X-GitHub-Api-Version': API_VERSION}
+        headers = {'Accept': accept, 'User-Agent': 'Kykloma', 'X-GitHub-Api-Version': API_VERSION}
         data = None
         if body is not None:
             if form:
@@ -107,7 +108,7 @@ def _message(value):
 
 
 def normalize_pull(p):
-    """The fields MarVl uses of a GitHub pull request object."""
+    """The fields Kykloma uses of a GitHub pull request object."""
     return {'number': p['number'], 'state': p['state'], 'merged': bool(p.get('merged') or p.get('merged_at')),
             'draft': bool(p.get('draft')), 'author': p['user']['login'], 'head': p['head']['sha'], 'head_ref': p['head']['ref'],
             'head_repo': (p['head'].get('repo') or {}).get('full_name'), 'base': p['base']['ref'], 'base_sha': p['base']['sha'],
@@ -218,13 +219,23 @@ class Client:
 
     def roles(self, repo, ref):
         """The roles file at `ref` (a commit or branch); ValueError if missing or invalid."""
-        status, value = self.http.request('GET', '%s%s/contents/.marvl/roles.json?ref=%s' % (bases()[0], self._repo(repo), urllib.parse.quote(ref, safe='')),
-                                          token=self.token)
-        if status == 404:
-            raise ValueError('the repository has no .marvl/roles.json')
-        if status != 200 or type(value) is not dict or value.get('encoding') != 'base64' or not isinstance(value.get('content'), str):
-            raise GitHubError(status, _message(value))
-        raw = base64.b64decode(value['content'])
+        found = []
+        for path in ('.kykloma/roles.json', legacy.ROLES_PATH):
+            status, value = self.http.request('GET', '%s%s/contents/%s?ref=%s' % (bases()[0], self._repo(repo), path, urllib.parse.quote(ref, safe='')),
+                                              token=self.token)
+            if status == 404:
+                continue
+            if status != 200 or type(value) is not dict or value.get('encoding') != 'base64' or not isinstance(value.get('content'), str):
+                raise GitHubError(status, _message(value))
+            found.append(value)
+        # A sandbox made before D330 has its roles under the earlier name, protected by its own
+        # code-owner line: one file is read, and two are refused (D330), so a pull request that adds
+        # the other name can never stand in for the maintainer's file.
+        if not found:
+            raise ValueError('the repository has no .kykloma/roles.json')
+        if len(found) > 1:
+            raise ValueError('the repository has two roles files')
+        raw = base64.b64decode(found[0]['content'])
         if len(raw) > 65536:
             raise ValueError('roles file too large')
         return model.validate_roles(json.loads(raw.decode('utf-8')))

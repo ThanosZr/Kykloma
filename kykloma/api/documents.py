@@ -1,6 +1,6 @@
 """HTTP routes of the private study documents (T007 slice 1, USER D099).
 
-All of them need the session header and MarVl's exact Origin like every private API. Bodies
+All of them need the session header and Kykloma's exact Origin like every private API. Bodies
 are strict JSON (no duplicate keys, no floats); a file save may be up to WRITE_LIMIT bytes,
 every other request at most 16 KiB. An image for a LaTeX project is sent as raw bytes.
 """
@@ -31,7 +31,7 @@ FROM_INBOX = {'name', 'sha256', 'title', 'course_id', 'course_title', 'year', 'p
 # Install guides opened in the system browser by key; the client never sends an address.
 GUIDES = {'miktex': 'https://miktex.org/download', 'texlive': 'https://tug.org/texlive/',
           'texlive-windows': 'https://tug.org/texlive/windows.html', 'mactex': 'https://tug.org/mactex/',
-          # T007 slice 4 (D124): ChatGPT in the system browser; MarVl sends it nothing.
+          # T007 slice 4 (D124): ChatGPT in the system browser; Kykloma sends it nothing.
           'chatgpt': 'https://chatgpt.com/'}
 
 
@@ -173,9 +173,9 @@ def statement(s, data):
 
 def import_asset(handler):
     """Raw bytes of one image/PDF for a LaTeX project's figures/ folder; the file name in
-    X-Marvl-Name (percent-encoded UTF-8) and the document id in X-Marvl-Document."""
+    X-Kykloma-Name (percent-encoded UTF-8) and the document id in X-Kykloma-Document."""
     s = handler.server
-    length, name, doc = handler.one('Content-Length'), handler.one('X-Marvl-Name'), handler.one('X-Marvl-Document')
+    length, name, doc = handler.one('Content-Length'), handler.one('X-Kykloma-Name'), handler.one('X-Kykloma-Document')
     if (handler.headers.get_all('Transfer-Encoding') or not length or not length.isascii() or not length.isdecimal()
             or len(length) > len(str(MAX_ASSET)) or not 1 <= int(length) <= MAX_ASSET
             or handler.one('Content-Type') != 'application/octet-stream' or not name or len(name) > 1024 or not name.isascii()

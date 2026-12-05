@@ -5,7 +5,7 @@
 // listeners, requests and unsaved work, and only adopts their DOM into that document.
 // One engine, one browser process tree, no polling and no child session protocol.
 // The earlier separate-Chromium host (NativeApp) stays available behind the launcher
-// flag MARVL_NATIVE_WINDOWS=1 until the new path passes physical desktop acceptance.
+// flag KYKLOMA_NATIVE_WINDOWS=1 until the new path passes physical desktop acceptance.
 const windowRecords = new Map(), // legacy native child windows (flag only), by view id
   windowHints = new Map(), // runtime geometry hints (v3 migration, legacy native path)
   windowLimit = 4;
@@ -27,7 +27,7 @@ let windowClosing = false,
   childTimer = null,
   childLast = null,
   childReturning = false;
-// USER D257: where MarVl runs ('app': a Chromium app window, 'window': MarVl's own window with the
+// USER D257: where Kykloma runs ('app': a Chromium app window, 'window': Kykloma's own window with the
 // system web view, which opens no other windows, 'tab': a browser tab), from the ready reply.
 let appHost = "app";
 let windowNative = false,
@@ -279,7 +279,7 @@ function auxOpen(g, started) {
   let win = null;
   try {
     // Fixed same-origin page; no session, view or path in the URL.
-    win = window.open("/viewhost.html", "marvl-" + g.id + "-" + crypto.randomUUID().slice(0, 8), windowsFeatures(g.geometry));
+    win = window.open("/viewhost.html", "kykloma-" + g.id + "-" + crypto.randomUUID().slice(0, 8), windowsFeatures(g.geometry));
   } catch {}
   if (!win) {
     auxFailures.blocked++;
@@ -314,7 +314,7 @@ function auxCheck(host) {
   host.timer = setTimeout(() => auxCheck(host), AUX_CHECK_MS);
 }
 // Called by /viewhost.js in the new window (same origin) once its document is parsed.
-globalThis.marvlAuxReady = function (w) {
+globalThis.kyklomaAuxReady = function (w) {
   const host = [...auxHosts.values()].find((h) => h.win === w && h.state === "opening");
   if (!host) {
     try {
@@ -454,7 +454,7 @@ function auxProbe(w) {
     r.script = script ? script.responseStatus || "loaded" : "none";
     r.resources = entries.length;
     r.styles = d.styleSheets?.length ?? null;
-    r.waiting = d.getElementById("aux-wait")?.textContent?.startsWith("MarVl:") ?? null;
+    r.waiting = d.getElementById("aux-wait")?.textContent?.startsWith("Kykloma:") ?? null;
   } catch {}
   return r;
 }
@@ -512,7 +512,7 @@ function windowsRenderTitles() {
     if (h.state !== "open" || !h.doc) continue;
     const g = dockGroup(h.g),
       t = g && dockTabs().find((v) => v.id === g.active);
-    h.doc.title = (typeof appName === "function" ? appName() : "MarVl") + " — " + (t ? dockTitle(t) : ww("floating"));
+    h.doc.title = (typeof appName === "function" ? appName() : "Kykloma") + " — " + (t ? dockTitle(t) : ww("floating"));
     h.doc.documentElement.lang = lang;
   }
 }
@@ -643,7 +643,7 @@ function windowShutdown() {
     if (rec.native)
       fetch("/api/windows/close", {
         method: "POST",
-        headers: { "X-Marvl-Session": session, "Content-Type": "application/json" },
+        headers: { "X-Kykloma-Session": session, "Content-Type": "application/json" },
         body: JSON.stringify({ id: rec.t.id }),
         keepalive: true,
         credentials: "omit",
@@ -864,7 +864,7 @@ function childChanged() {
 }
 function childRender() {
   if (!childView) return;
-  document.title = (typeof appName === "function" ? appName() : "MarVl") + " — " + dockTitle(childView);
+  document.title = (typeof appName === "function" ? appName() : "Kykloma") + " — " + dockTitle(childView);
   $("exit").textContent = ww("dock");
   const target = $("left"),
     t = childView,
@@ -904,15 +904,15 @@ function nativeDropType(event) {
   return (
     windowNative &&
     [...windowRecords.values()].some((r) => r.native && r.ready) &&
-    Array.from(event.dataTransfer?.types || []).some((t) => t === "application/x-marvl-native-dock" || t === "text/plain")
+    Array.from(event.dataTransfer?.types || []).some((t) => t === "application/x-kykloma-native-dock" || t === "text/plain")
   );
 }
 function nativeDrop(event, target, before) {
   if (!nativeDropType(event)) return false;
-  const value = event.dataTransfer.getData("application/x-marvl-native-dock") || event.dataTransfer.getData("text/plain");
+  const value = event.dataTransfer.getData("application/x-kykloma-native-dock") || event.dataTransfer.getData("text/plain");
   const [prefix, id, drag] = value.split("|"),
     rec = windowRecords.get(id);
-  if (prefix !== "MARVL-DOCK" || !rec?.native || rec.drag !== drag) return false;
+  if (prefix !== "KYKLOMA-DOCK" || !rec?.native || rec.drag !== drag) return false;
   event.preventDefault();
   event.stopPropagation();
   nativeRequestReturn(rec, { target, before, drag });
@@ -936,8 +936,8 @@ async function nativeChildBoot() {
     handle.id = "native-drag";
     handle.draggable = true;
     handle.ondragstart = (e) => {
-      const payload = "MARVL-DOCK|" + childView.id + "|" + nativeDrag;
-      e.dataTransfer.setData("application/x-marvl-native-dock", payload);
+      const payload = "KYKLOMA-DOCK|" + childView.id + "|" + nativeDrag;
+      e.dataTransfer.setData("application/x-kykloma-native-dock", payload);
       e.dataTransfer.setData("text/plain", payload);
       e.dataTransfer.effectAllowed = "move";
       childChanged();
@@ -974,7 +974,7 @@ async function nativeChildBoot() {
         const body = JSON.stringify(childState());
         fetch("/api/window-return", {
           method: "POST",
-          headers: { "X-Marvl-Session": session, "Content-Type": "application/json" },
+          headers: { "X-Kykloma-Session": session, "Content-Type": "application/json" },
           body,
           keepalive: true,
           credentials: "omit",

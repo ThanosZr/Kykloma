@@ -1,5 +1,5 @@
 """Developer-only Chromium acceptance of the editor's abilities in the PDF preview and of the
-renderer install from inside MarVl (USER D230, D231), offline, on the synthetic seeded snapshot
+renderer install from inside Kykloma (USER D230, D231), offline, on the synthetic seeded snapshot
 plus a synthetic three-page text PDF (Helvetica, no upstream bytes), with the real local renderer.
 
 Checks: the toolbar; Ctrl+F finds a word with its accents ignored on the shown page and a word on a
@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 from tools.browser_e2e import require, running_server
 from tools.e2e_wait import wait_js
 
-FOLDER = '1o_Εξάμηνο/MarVl_Synthetic_PDF/2026/KΑΝ'
+FOLDER = '1o_Εξάμηνο/Kykloma_Synthetic_PDF/2026/KΑΝ'
 PAGES = [[(60, 700, 20, 'Th\xe9venin equivalent'), (60, 660, 14, 'Source and series resistance')],
          [(60, 700, 20, 'Norton equivalent')],
          [(60, 700, 20, 'Kirchhoff current law'), (60, 400, 14, 'Sum of currents is zero')]]
@@ -187,7 +187,7 @@ def run(browser, server, root, headed=False):
         expect(viewer.locator('.pt-stroke')).to_have_count(2)
         expect(viewer.locator('.pt-note')).to_have_text('Λάθος πρόσημο εδώ')
         viewer.locator('.pdf-viewport').evaluate('v => { v.scrollTop = 0; }')
-        viewer.screenshot(path=str(Path(tempfile.gettempdir()) / 'marvl-pdftools-view.png'))
+        viewer.screenshot(path=str(Path(tempfile.gettempdir()) / 'kykloma-pdftools-view.png'))
         # Eraser on the pen stroke, then Undo.
         bar.locator('[data-pt-mode=erase]').click()
         image = centred()
@@ -266,7 +266,7 @@ def run(browser, server, root, headed=False):
                 patch.object(server_module, 'renderer_missing', side_effect=missing), patch.object(pdf_runtime, 'install', side_effect=install):
             later = open_pdf('later.pdf')
             status = later.locator('.pdf-status')
-            expect(status).to_contain_text('Το πακέτο του renderer PDF δεν είναι εγκατεστημένο για την Python που τρέχει το MarVl')
+            expect(status).to_contain_text('Το πακέτο του renderer PDF δεν είναι εγκατεστημένο για την Python που τρέχει το Kykloma')
             expect(later).to_have_attribute('data-pdf-error', 'renderer:runtime')
             external, installer = later.locator('[data-pdf=external]'), later.locator('[data-pdf=install]')
             expect(external).to_be_visible()
@@ -286,7 +286,7 @@ def run(browser, server, root, headed=False):
                     window.wait_for_timeout(100)
                 else:
                     raise AssertionError('Chrome PDF viewer frame not found: %r' % [f.url[:60] for f in window.frames])
-                window.screenshot(path=str(Path(tempfile.gettempdir()) / 'marvl-pdftools-chromium-viewer.png'))
+                window.screenshot(path=str(Path(tempfile.gettempdir()) / 'kykloma-pdftools-chromium-viewer.png'))
                 out['chromium_viewer'] = 'Chrome PDF viewer frame'
             out['chromium_window'] = 'served once as application/pdf'
             window.close()
@@ -307,8 +307,8 @@ def main(argv=None):
     parser.add_argument('--chrome', help='a real Chrome, headed (e.g. under xvfb-run), to see its PDF viewer')
     args = parser.parse_args(argv)
     from tools.synthetic_cache import offline_public_sources, seed
-    os.environ['MARVL_OCR_FAKE_MODEL'] = '1'  # USER D240: the MOCK image → LaTeX model (no weights)
-    with tempfile.TemporaryDirectory(prefix='marvl-pdftools-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    os.environ['KYKLOMA_OCR_FAKE_MODEL'] = '1'  # USER D240: the MOCK image → LaTeX model (no weights)
+    with tempfile.TemporaryDirectory(prefix='kykloma-pdftools-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         seed_text(root)
         browser = playwright.chromium.launch(executable_path=args.chrome, headless=False) if args.chrome else launch_engine(playwright)

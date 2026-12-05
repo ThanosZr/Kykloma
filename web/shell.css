@@ -1,10 +1,10 @@
-/* D3 (USER D274, D285 (2), D290, D299–D305, D308): the new KyKloMA shell of the approved D1 mockup, over the
-   same views and the same page: nothing moves in the DOM, every button, list and view is the one MarVl has.
-   Shown with html[data-shell=new] (Settings → «Διάταξη» → «Νέα»); MarVl's own layout stays the default
+/* D3 (USER D274, D285 (2), D290, D299–D305, D308): the new Kykloma shell of the approved D1 mockup, over the
+   same views and the same page: nothing moves in the DOM, every button, list and view is the one Kykloma has.
+   Shown with html[data-shell=new] (Settings → «Διάταξη» → «Νέα»); Kykloma's own layout stays the default
    until the owner approves «Νέα» and its checks pass. The colours are written here as literals and turned
    into variables of web/theme.css by tools/theme_build.py, so the dark theme follows. */
 
-/* The mark: MarVl's in «Κλασική», KyKloMA's (the M ribbon on the sky-blue tile, the name, who it is for) in «Νέα». */
+/* The mark: the classic one in «Κλασική», the new one (the M ribbon on the sky-blue tile, the name, who it is for) in «Νέα». */
 .brand-k{display:none}
 html[data-shell=new] header .brand-mark,html[data-shell=new] header .brand-word{display:none}
 html[data-shell=new] header .brand-k{display:flex;align-items:center;gap:9px}
@@ -43,7 +43,7 @@ html[data-shell=new] aside{background:var(--k-eaf4fc);border-right-color:var(--k
   html[data-shell=new] aside>nav>button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 0 var(--k-b9d4e8),0 7px 14px var(--k-17344d29);background:linear-gradient(180deg,var(--k-ffffff),var(--k-d9ecfa))}
   html[data-shell=new] aside>nav>button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--k-b9d4e8),0 2px 6px var(--k-17344d1f)}
   html[data-shell=new] aside>nav>button:focus-visible{outline:2px solid var(--k-1f86c7);outline-offset:2px}
-  /* MarVl's pink for «active» (D290 (2)), with the mockup's mark at the left. */
+  /* Kykloma's pink for «active» (D290 (2)), with the mockup's mark at the left. */
   html[data-shell=new] aside>nav>button[aria-pressed=true]{background:linear-gradient(180deg,var(--k-fdf2f8),var(--k-fbcfe8));border-color:var(--k-db2777)}
   html[data-shell=new] aside>nav>button[aria-pressed=true]::after{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--k-db2777)}
   html[data-shell=new] aside>nav>button.menu-peek{outline-offset:3px}
@@ -196,7 +196,7 @@ details.k-stats-classic>summary{cursor:pointer;font-weight:650}
 
 /* ---------------------------------------------------------------- «Νέα» closer to Discord, as the mockup (USER 19:50):
    the rail's tiles like servers (a white face on its edge, the symbol itself, the active one in the logo's pink with
-   the mark at the left, the corners rounding on hover), the home tile KyKloMA's own mark; the sidebar without the
+   the mark at the left, the corners rounding on hover), the home tile Kykloma's own mark; the sidebar without the
    loading line and with «Ανοιχτά» as a category. */
 @media (min-width:901px){
   html[data-shell=new] aside>nav{gap:10px;background:var(--k-d3e6f5)}
@@ -272,17 +272,24 @@ html[data-shell=new] header .brand:hover .kw .pulse{opacity:1;animation:kw-trace
 html[data-shell=new] header .brand:hover .kw .kw-node{animation:kw-node .8s ease-in-out infinite}
 html[data-shell=new] header .brand:hover .kw .kw-bolt{animation:kw-bolt .9s steps(1,end) infinite}
 html[data-shell=new] header .brand:hover .kw .kw-bolt2{animation-delay:.45s}
+/* D330: K, L, M are the circuit's nodes (Κύκλωμα Λύσεων Μαθημάτων); on hover they light one after another. */
+.kw .kw-pin{transform-box:fill-box;transform-origin:center}
+html[data-shell=new] header .brand:hover .kw .kw-pin{animation:kw-pin 1.2s ease-in-out infinite}
+html[data-shell=new] header .brand:hover .kw .kw-pin2{animation-delay:.2s}
+html[data-shell=new] header .brand:hover .kw .kw-pin3{animation-delay:.4s}
 html[data-shell=new] header .brand:hover .kw,html[data-shell=new] header .brand:hover .mk,html[data-shell=new] aside>nav>#home:hover .k-home-mark{animation:kw-glow 2.4s steps(1,end) infinite}
 html[data-shell=new] header .brand:hover .mk .traces,html[data-shell=new] aside>nav>#home:hover .k-home-mark .traces{animation:none;stroke-opacity:.9}
 html[data-shell=new] aside>nav>#home:hover .k-home-mark .sheen{opacity:1;animation:mk-sheen 1.7s ease-in-out infinite}
 html[data-shell=new] aside>nav>#home:hover .k-home-mark .orbit{animation:mk-spin 7s linear infinite}
 @keyframes kw-run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes kw-pin{0%,60%,100%{transform:scale(1)}25%{transform:scale(1.4)}}
 @keyframes kw-trace{from{stroke-dashoffset:126}to{stroke-dashoffset:0}}
 @keyframes kw-node{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.5)}}
 @keyframes kw-bolt{0%{opacity:1}14%{opacity:0}24%{opacity:.9}36%,100%{opacity:0}}
 @keyframes kw-glow{0%{filter:drop-shadow(0 0 2px var(--k-8fdcff))}10%{filter:drop-shadow(0 0 5px var(--k-c9f0ff)) drop-shadow(0 0 11px var(--k-56b4e9))}14%{filter:drop-shadow(0 0 1px var(--k-8fdcff))}20%{filter:drop-shadow(0 0 6px var(--k-e8f9ff)) drop-shadow(0 0 13px var(--k-56b4e9))}34%,100%{filter:drop-shadow(0 0 3px var(--k-8fdcff)) drop-shadow(0 0 7px var(--k-56b4e966))}}
 @media (prefers-reduced-motion:reduce){
   html[data-shell=new] header .kw .kw-spark,html[data-shell=new] header .mk .traces{animation:none!important}
+  html[data-shell=new] header .brand:hover .kw .kw-pin{animation:none!important}
   html[data-shell=new] header .brand:hover .kw .kw-spark,html[data-shell=new] header .brand:hover .kw .pulse,html[data-shell=new] header .brand:hover .kw .kw-node,html[data-shell=new] header .brand:hover .kw .kw-bolt{animation:none!important;opacity:0}
   html[data-shell=new] header .brand:hover .kw,html[data-shell=new] header .brand:hover .mk,html[data-shell=new] aside>nav>#home:hover .k-home-mark{animation:none!important;filter:drop-shadow(0 0 4px var(--k-8fdcff))}
 }

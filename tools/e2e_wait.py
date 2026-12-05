@@ -1,6 +1,6 @@
-"""Waiting for a condition in a MarVl page from the browser checks (D130).
+"""Waiting for a condition in a Kykloma page from the browser checks (D130).
 
-MarVl's pages have a strict Content-Security-Policy (`script-src 'self'`, no 'unsafe-eval').
+Kykloma's pages have a strict Content-Security-Policy (`script-src 'self'`, no 'unsafe-eval').
 Playwright 1.51 (the version the CI installs) evaluates a `wait_for_function` predicate
 with `eval` inside the page: the first check runs inside the DevTools call, where Chrome
 allows it, but every later check runs from `requestAnimationFrame`, where the page's CSP

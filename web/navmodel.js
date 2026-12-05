@@ -23,7 +23,7 @@ const nmEl = () => typeof lang === 'string' && lang === 'el';
 const nmw = (k, n, y) => { const s = NM_WORDS[nmEl() ? 'el' : 'en'][k] ?? k; return s.replace('{n}', n === undefined ? '' : String(n)).replace('{y}', y === undefined ? '' : String(y)); };
 // A model answers only above this similarity and this distance from the request's other scores
 // (z, in standard deviations), chosen per model on the development sets by tools/navigator_model_eval.py
-// (navigator-model run 46384154006, D228; MARVL_OPTIMIZATION.md OPT-051).
+// (navigator-model run 46384154006, D228; KYKLOMA_OPTIMIZATION.md OPT-051).
 const NM_FLOOR = { 'e5-small': { score: 0.90, z: 5.0 }, 'e5-base': { score: 0.88, z: 4.0 }, 'e5-large': { score: 0.84, z: 3.5 }, 'test-fake': { score: 0.30, z: 0 } };
 const nmAbove = (x, model) => { const f = NM_FLOOR[model] || { score: 0.9, z: 0 }; return x.score >= f.score && (x.z ?? Infinity) >= f.z; };
 let nmState = null, nmSent = new Map(), nmPoll = null;

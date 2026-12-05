@@ -1,12 +1,12 @@
-"""Developer-only Chromium acceptance of the chat between two MarVl copies on one network
+"""Developer-only Chromium acceptance of the chat between two Kykloma copies on one network
 (USER D200, threat model D202), headless, on the synthetic seeded snapshot.
 
-Two real MarVl servers, each with its own data root, run in this process; their local-network
+Two real Kykloma servers, each with its own data root, run in this process; their local-network
 nodes beacon to each other on 127.0.0.1 (each with its own discovery port) and serve on
 127.0.0.1 only. Two pages, one per copy: each person turns the connection on from the chat (the
 dialog says what it means); a message written in one copy appears in the other without a reload;
 a pseudonym change and a deletion travel too; Block in the second copy hides the first person's
-messages and Unblock brings them back. The pages make no request outside their own MarVl.
+messages and Unblock brings them back. The pages make no request outside their own Kykloma.
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -46,7 +46,7 @@ def connect(page, chat):
     chip.click()
     dialog = page.locator('dialog.chat-dialog[open]')
     expect(dialog).to_contain_text('no server, no account')
-    expect(dialog).to_contain_text('sees that this computer runs MarVl')
+    expect(dialog).to_contain_text('sees that this computer runs Kykloma')
     dialog.locator('[data-chat-lan-yes]').click()
     expect(chip).to_have_attribute('data-chat-lan', 'on')
     expect(chat.locator('.chat-me-sub')).to_contain_text('On this network')
@@ -122,7 +122,7 @@ def run(browser, roots, out):
         page_b.locator('dialog.chat-dialog[open] [data-chat-lan-off]').click()
         expect(chat_b.locator('[data-chat-lan]')).to_have_attribute('data-chat-lan', 'off')
         require(servers[1].chat.lan is None, 'the node stopped')
-        require(not foreign, 'no request outside MarVl: %r' % foreign[:3])
+        require(not foreign, 'no request outside Kykloma: %r' % foreign[:3])
         require(not errors, 'no page error: %r' % errors[:3])
         out.update(events_a=servers[0].chat.state()['events'], events_b=servers[1].chat.state()['events'])
 
@@ -131,7 +131,7 @@ def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
     out = {}
-    with tempfile.TemporaryDirectory(prefix='marvl-chat-lan-a-') as a, tempfile.TemporaryDirectory(prefix='marvl-chat-lan-b-') as b, \
+    with tempfile.TemporaryDirectory(prefix='kykloma-chat-lan-a-') as a, tempfile.TemporaryDirectory(prefix='kykloma-chat-lan-b-') as b, \
             sync_playwright() as playwright, offline_public_sources():
         seed(a)
         seed(b)

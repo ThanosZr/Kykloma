@@ -1,4 +1,4 @@
-"""A folder opened from MarVl comes up maximized and in front on Windows (D265, D266).
+"""A folder opened from Kykloma comes up maximized and in front on Windows (D265, D266).
 
 The Win32 calls are recorded by a fake; the real result on a Windows computer is measured by
 tools/reveal_probe.py (the owner's computer; an observation on the CI's Windows runner)."""
@@ -10,7 +10,7 @@ from unittest import mock
 from kykloma.api import reveal as module
 from kykloma.api.reveal import SW_SHOWMAXIMIZED, bring_forward, front, pick, reveal, title_matches
 
-FOLDER = PureWindowsPath(r'D:\MarVl data\Μαθήματα')
+FOLDER = PureWindowsPath(r'D:\Kykloma data\Μαθήματα')
 
 
 class Clock:

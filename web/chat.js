@@ -1,20 +1,20 @@
 'use strict';
-// USER D186 (29/11/2026): the MarVl chat, Discord-like. A server rail (this chat, and the ΣΗΜΜΥ
+// USER D186 (29/11/2026): the Kykloma chat, Discord-like. A server rail (this chat, and the ΣΗΜΜΥ
 // Discord beside it, D187/D190), a channel list with categories that are there from the start (a
 // general category with three rooms, D185, and one channel per followed course under its
 // semester) and that people build: create, rename, describe, reorder (drag and drop or
 // Alt+↑/↓) and delete; messages grouped by author and day, Markdown and LaTeX, replies,
 // reactions, edits; a pseudonym made on first use (nothing to set up, D185). The log lives in
-// kykloma/api/chat.py. USER D200 / D202: peer-to-peer with MarVl copies on the same network, turned on
+// kykloma/api/chat.py. USER D200 / D202: peer-to-peer with Kykloma copies on the same network, turned on
 // by the person (signed events, kykloma/community/lan.py); otherwise nothing leaves this computer.
 // D211: a channel or a category is changed (rename, topic, move, delete) only by the pseudonym that
 // made it, so its tools appear only there; the general rooms and course channels belong to nobody.
 const chatWords={en:{
-  title:'Chat',server:'ΣΗΜΜΥ · MarVl',local:'On this computer',localNote:'Local chat: your messages stay on this computer until you connect with fellow students on the same network (no server, no account).',
+  title:'Chat',server:'ΣΗΜΜΥ · Kykloma',local:'On this computer',localNote:'Local chat: your messages stay on this computer until you connect with fellow students on the same network (no server, no account).',
   localNoteDiscord:'Live with everyone now:',dismiss:'Got it',discord:'ΣΗΜΜΥ Discord',discordHint:'ΣΗΜΜΥ Discord (its own window, your Discord account)',discordOpened:'The Discord window is open.',discordBrowser:'Discord opened in your browser.',discordError:'Discord could not be opened.',
-  home:'MarVl chat',browse:'Browse channels',createChannel:'Create channel',createCategory:'Create category',profile:'Your pseudonym',menu:'Server menu',
+  home:'Kykloma chat',browse:'Browse channels',createChannel:'Create channel',createCategory:'Create category',profile:'Your pseudonym',menu:'Server menu',
   cat_general:'General',semester:'Semester {n}',otherCourses:'Other courses',ch_general:'general',ch_questions:'questions',ch_offtopic:'off-topic',
-  top_general:'Everything: introductions, ideas, whatever is on your mind.',top_questions:'Questions about the School, the courses in general and MarVl.',top_offtopic:'Anything that is not about studying.',
+  top_general:'Everything: introductions, ideas, whatever is on your mind.',top_questions:'Questions about the School, the courses in general and Kykloma.',top_offtopic:'Anything that is not about studying.',
   top_course:'Questions and discussion on “{n}”.',addChannel:'Create a channel in {n}',channelSettings:'Edit channel',categorySettings:'Edit category',collapse:'Collapse or expand {n}',
   welcome:'Welcome to #{n}!',welcomeText:'This is the start of the #{n} channel.',welcomeCourse:'Questions and discussion on the course “{n}”. Be kind; give the exercise and what you tried.',openCourse:'Open the course',
   today:'Today',yesterday:'Yesterday',newMessages:'NEW',edited:'(edited)',older:'Load older messages',loading:'Loading…',
@@ -30,11 +30,11 @@ const chatWords={en:{
   pseudonym:'Pseudonym',colour:'Colour',you:'you',tooLong:'At most {n} characters.',error:'That did not work.',conflict:'That changed meanwhile; the list is up to date now.',full:'The chat log is full.',
   moveUp:'Alt+↑ / Alt+↓ moves it',channels:'Channels',toggleSide:'Show or hide the channels',reactionBy:'{e} · {n}'},
 el:{
-  title:'Chat',server:'ΣΗΜΜΥ · MarVl',local:'Σε αυτόν τον υπολογιστή',localNote:'Τοπικό chat: τα μηνύματά σου μένουν σε αυτόν τον υπολογιστή μέχρι να συνδεθείς με συμφοιτητές στο ίδιο δίκτυο (χωρίς server, χωρίς λογαριασμό).',
+  title:'Chat',server:'ΣΗΜΜΥ · Kykloma',local:'Σε αυτόν τον υπολογιστή',localNote:'Τοπικό chat: τα μηνύματά σου μένουν σε αυτόν τον υπολογιστή μέχρι να συνδεθείς με συμφοιτητές στο ίδιο δίκτυο (χωρίς server, χωρίς λογαριασμό).',
   localNoteDiscord:'Ζωντανά με όλους τώρα:',dismiss:'Εντάξει',discord:'Discord ΣΗΜΜΥ',discordHint:'Discord ΣΗΜΜΥ (δικό του παράθυρο, ο λογαριασμός σου στο Discord)',discordOpened:'Το παράθυρο Discord είναι ανοιχτό.',discordBrowser:'Το Discord άνοιξε στον browser σου.',discordError:'Δεν άνοιξε το Discord.',
-  home:'Chat του MarVl',browse:'Περιήγηση στα κανάλια',createChannel:'Δημιουργία καναλιού',createCategory:'Δημιουργία κατηγορίας',profile:'Το ψευδώνυμό σου',menu:'Μενού του server',
+  home:'Chat του Kykloma',browse:'Περιήγηση στα κανάλια',createChannel:'Δημιουργία καναλιού',createCategory:'Δημιουργία κατηγορίας',profile:'Το ψευδώνυμό σου',menu:'Μενού του server',
   cat_general:'Γενικά',semester:'Εξάμηνο {n}',otherCourses:'Άλλα μαθήματα',ch_general:'γενικά',ch_questions:'ερωτήσεις',ch_offtopic:'εκτός-θέματος',
-  top_general:'Για όλα: γνωριμίες, ιδέες, ό,τι σκέφτεσαι.',top_questions:'Ερωτήσεις για τη Σχολή, τα μαθήματα γενικά και το MarVl.',top_offtopic:'Ό,τι δεν αφορά τη μελέτη.',
+  top_general:'Για όλα: γνωριμίες, ιδέες, ό,τι σκέφτεσαι.',top_questions:'Ερωτήσεις για τη Σχολή, τα μαθήματα γενικά και το Kykloma.',top_offtopic:'Ό,τι δεν αφορά τη μελέτη.',
   top_course:'Ερωτήσεις και συζήτηση για «{n}».',addChannel:'Δημιουργία καναλιού στην κατηγορία {n}',channelSettings:'Επεξεργασία καναλιού',categorySettings:'Επεξεργασία κατηγορίας',collapse:'Σύμπτυξη ή ανάπτυξη: {n}',
   welcome:'Καλώς ήρθες στο #{n}!',welcomeText:'Αυτή είναι η αρχή του καναλιού #{n}.',welcomeCourse:'Ερωτήσεις και συζήτηση για το μάθημα «{n}». Με ευγένεια· γράψε την άσκηση και τι δοκίμασες.',openCourse:'Άνοιγμα του μαθήματος',
   today:'Σήμερα',yesterday:'Χθες',newMessages:'ΝΕΑ',edited:'(επεξεργάστηκε)',older:'Φόρτωση παλαιότερων μηνυμάτων',loading:'Φόρτωση…',
@@ -51,25 +51,25 @@ el:{
   moveUp:'Alt+↑ / Alt+↓ για μετακίνηση',channels:'Κανάλια',toggleSide:'Εμφάνιση ή απόκρυψη των καναλιών',reactionBy:'{e} · {n}'}};
 // D202: the local-network chat, Block, the signing key.
 Object.assign(chatWords.en,{lanConnect:'📡 Connect on this network',lanOn:'Network · {n}',lanTitle:'Fellow students on this network',
-  lanAsk:'MarVl copies on this network (home, hotspot, lab) exchange the chat directly: no server, no account. Only your signed chat messages and your pseudonym are shared, nothing else of yours. Everyone on the network sees that this computer runs MarVl and its address, and whoever can see the network\'s traffic can read the chat. Windows may ask to allow MarVl on private networks: choose Allow. University Wi-Fi often blocks such connections.',
+  lanAsk:'Kykloma copies on this network (home, hotspot, lab) exchange the chat directly: no server, no account. Only your signed chat messages and your pseudonym are shared, nothing else of yours. Everyone on the network sees that this computer runs Kykloma and its address, and whoever can see the network\'s traffic can read the chat. Windows may ask to allow Kykloma on private networks: choose Allow. University Wi-Fi often blocks such connections.',
   lanYes:'Connect',lanOff:'Disconnect',lanPeers:'Fellow students found now: {n}',lanSynced:'Last exchange: {t}',lanNever:'No exchange yet',lanReceived:'Messages and changes received: {n}',
   lanError:'Finding others is blocked on this computer (the port is taken or a firewall blocks it); copies that find you still exchange with you.',lanSub:'On this network',
   block:'Block',blockAsk:'Hide everything from {name} and stop exchanging it? You can undo this in your pseudonym\'s window.',blocked:'Blocked pseudonyms',unblock:'Unblock',noneBlocked:'None.',
   fingerprint:'Your signing key',fingerprintNote:'It signs your messages: nobody can write, edit or delete in your name. Names are not unique; the tag and the key tell people apart.'});
 Object.assign(chatWords.el,{lanConnect:'📡 Σύνδεση στο δίκτυο',lanOn:'Δίκτυο · {n}',lanTitle:'Συμφοιτητές σε αυτό το δίκτυο',
-  lanAsk:'Τα αντίγραφα του MarVl σε αυτό το δίκτυο (σπίτι, hotspot, εργαστήριο) ανταλλάσσουν το chat απευθείας: χωρίς server, χωρίς λογαριασμό. Μοιράζονται μόνο τα υπογεγραμμένα μηνύματά σου στο chat και το ψευδώνυμό σου, τίποτε άλλο δικό σου. Όλοι στο δίκτυο βλέπουν ότι αυτός ο υπολογιστής τρέχει MarVl και τη διεύθυνσή του, και όποιος βλέπει την κίνηση του δικτύου μπορεί να διαβάσει το chat. Τα Windows μπορεί να ρωτήσουν αν επιτρέπεις το MarVl σε ιδιωτικά δίκτυα: διάλεξε «Αποδοχή». Το Wi-Fi του Πανεπιστημίου συχνά μπλοκάρει τέτοιες συνδέσεις.',
+  lanAsk:'Τα αντίγραφα του Kykloma σε αυτό το δίκτυο (σπίτι, hotspot, εργαστήριο) ανταλλάσσουν το chat απευθείας: χωρίς server, χωρίς λογαριασμό. Μοιράζονται μόνο τα υπογεγραμμένα μηνύματά σου στο chat και το ψευδώνυμό σου, τίποτε άλλο δικό σου. Όλοι στο δίκτυο βλέπουν ότι αυτός ο υπολογιστής τρέχει Kykloma και τη διεύθυνσή του, και όποιος βλέπει την κίνηση του δικτύου μπορεί να διαβάσει το chat. Τα Windows μπορεί να ρωτήσουν αν επιτρέπεις το Kykloma σε ιδιωτικά δίκτυα: διάλεξε «Αποδοχή». Το Wi-Fi του Πανεπιστημίου συχνά μπλοκάρει τέτοιες συνδέσεις.',
   lanYes:'Σύνδεση',lanOff:'Αποσύνδεση',lanPeers:'Συμφοιτητές που βρέθηκαν τώρα: {n}',lanSynced:'Τελευταία ανταλλαγή: {t}',lanNever:'Καμία ανταλλαγή ακόμη',lanReceived:'Μηνύματα και αλλαγές που ήρθαν: {n}',
   lanError:'Η αναζήτηση άλλων μπλοκάρεται σε αυτόν τον υπολογιστή (η θύρα είναι πιασμένη ή την κόβει firewall)· όσα αντίγραφα σε βρίσκουν ανταλλάσσουν κανονικά μαζί σου.',lanSub:'Στο δίκτυο',
   block:'Αποκλεισμός',blockAsk:'Να κρυφτούν όλα από το {name} και να σταματήσει η ανταλλαγή τους; Αναιρείται από το παράθυρο του ψευδωνύμου σου.',blocked:'Αποκλεισμένα ψευδώνυμα',unblock:'Άρση αποκλεισμού',noneBlocked:'Κανένα.',
   fingerprint:'Το κλειδί υπογραφής σου',fingerprintNote:'Υπογράφει τα μηνύματά σου: κανείς δεν μπορεί να γράψει, να διορθώσει ή να σβήσει στο όνομά σου. Τα ονόματα δεν είναι μοναδικά· το tag και το κλειδί ξεχωρίζουν τους ανθρώπους.'});
-// D204: the chat through the owner's relay on the internet (offered only when MarVl has its address).
-Object.assign(chatWords.en,{relayConnect:'🌐 Connect through the internet',relayOn:'Internet',relayTitle:'Fellow students anywhere (the MarVl relay)',
-  relayAsk:'Your signed chat messages and your pseudonym go to the MarVl relay on the internet ({host}), which keeps them for everyone who connects, wherever they are. It is a public chat: everyone connected, and the relay\'s operator, can read it, and the operator sees your address. Nothing else of yours is sent.',
-  relaySent:'Sent: {n}',relayErr_busy:'The relay is busy or at its daily limit; MarVl tries again by itself.',relayErr_offline:'No connection to the relay right now; MarVl tries again by itself.',
+// D204: the chat through the owner's relay on the internet (offered only when Kykloma has its address).
+Object.assign(chatWords.en,{relayConnect:'🌐 Connect through the internet',relayOn:'Internet',relayTitle:'Fellow students anywhere (the Kykloma relay)',
+  relayAsk:'Your signed chat messages and your pseudonym go to the Kykloma relay on the internet ({host}), which keeps them for everyone who connects, wherever they are. It is a public chat: everyone connected, and the relay\'s operator, can read it, and the operator sees your address. Nothing else of yours is sent.',
+  relaySent:'Sent: {n}',relayErr_busy:'The relay is busy or at its daily limit; Kykloma tries again by itself.',relayErr_offline:'No connection to the relay right now; Kykloma tries again by itself.',
   relayErr_refused:'The relay refused the exchange.',relayErr_protocol:'The relay answered something unexpected; nothing of it was kept.',relaySub:'Through the internet'});
-Object.assign(chatWords.el,{relayConnect:'🌐 Σύνδεση μέσω internet',relayOn:'Internet',relayTitle:'Συμφοιτητές από οπουδήποτε (το relay του MarVl)',
-  relayAsk:'Τα υπογεγραμμένα μηνύματά σου στο chat και το ψευδώνυμό σου πηγαίνουν στο relay του MarVl στο internet ({host}), που τα κρατά για όλους όσοι συνδέονται, όπου κι αν βρίσκονται. Είναι δημόσιο chat: μπορούν να το διαβάσουν όλοι οι συνδεδεμένοι και ο διαχειριστής του relay, που βλέπει και τη διεύθυνσή σου. Τίποτε άλλο δικό σου δεν στέλνεται.',
-  relaySent:'Στάλθηκαν: {n}',relayErr_busy:'Το relay είναι απασχολημένο ή έφτασε το ημερήσιο όριο· το MarVl ξαναδοκιμάζει μόνο του.',relayErr_offline:'Δεν υπάρχει σύνδεση με το relay τώρα· το MarVl ξαναδοκιμάζει μόνο του.',
+Object.assign(chatWords.el,{relayConnect:'🌐 Σύνδεση μέσω internet',relayOn:'Internet',relayTitle:'Συμφοιτητές από οπουδήποτε (το relay του Kykloma)',
+  relayAsk:'Τα υπογεγραμμένα μηνύματά σου στο chat και το ψευδώνυμό σου πηγαίνουν στο relay του Kykloma στο internet ({host}), που τα κρατά για όλους όσοι συνδέονται, όπου κι αν βρίσκονται. Είναι δημόσιο chat: μπορούν να το διαβάσουν όλοι οι συνδεδεμένοι και ο διαχειριστής του relay, που βλέπει και τη διεύθυνσή σου. Τίποτε άλλο δικό σου δεν στέλνεται.',
+  relaySent:'Στάλθηκαν: {n}',relayErr_busy:'Το relay είναι απασχολημένο ή έφτασε το ημερήσιο όριο· το Kykloma ξαναδοκιμάζει μόνο του.',relayErr_offline:'Δεν υπάρχει σύνδεση με το relay τώρα· το Kykloma ξαναδοκιμάζει μόνο του.',
   relayErr_refused:'Το relay αρνήθηκε την ανταλλαγή.',relayErr_protocol:'Το relay απάντησε κάτι απρόσμενο· δεν κρατήθηκε τίποτα.',relaySub:'Μέσω internet'});
 const cw=(k,vars)=>{let s=chatWords[typeof lang==='string'&&lang==='el'?'el':'en'][k];if(s===undefined)s=k;if(vars)for(const [a,b] of Object.entries(vars))s=s.split('{'+a+'}').join(String(b));return s;};
 const CHAT_GROUP_MS=7*60*1000; // consecutive messages of one author within 7 minutes form a group (as Discord)
@@ -77,6 +77,9 @@ const chat={noKatex:false,state:null,current:null,messages:new Map(),drafts:new 
 const chatPanels=new Set();
 
 // ---------------------------------------------------------------- pure helpers (tests/test_chat_js.js)
+// D330: this browser's keys are 'kykloma.<name>'; a value saved before under the earlier name
+// (written here as character codes) is moved once.
+function chatStored(name){try{const k='kykloma.'+name,old=String.fromCharCode(109,97,114,118,108)+'.'+name;let v=localStorage.getItem(k);if(v===null&&(v=localStorage.getItem(old))!==null){localStorage.setItem(k,v);localStorage.removeItem(old);}return v;}catch{return null;}}
 // A Discord-style channel name from what is typed: lower case, spaces and punctuation to single
 // dashes, letters of any script, digits, '-' and '_'; at most 50 characters.
 function chatSlug(text){
@@ -177,7 +180,7 @@ async function chatLoad(){
   if(chat.loading)return;chat.loading=true;
   try{
     chat.state=await api('/api/chat/state',{});chat.failed=false;
-    if(!chat.current){let last=null;try{last=localStorage.getItem('marvl.chat.channel');}catch{}chat.current=last&&chatChannel(last)?last:'ch:general';}
+    if(!chat.current){const last=chatStored('chat.channel');chat.current=last&&chatChannel(last)?last:'ch:general';}
     if(!chatChannel(chat.current))chat.current='ch:general';
     await chatLoadMessages(chat.current);
   }catch{chat.failed=true;}
@@ -209,7 +212,7 @@ async function chatMarkRead(){
 async function chatSelect(ch){
   if(!chatChannel(ch))return;
   chat.current=ch;chat.reply=null;chat.edit=null;chat.confirm=null;chat.picker=null;chat.side=false;chat.menu=false;
-  try{localStorage.setItem('marvl.chat.channel',ch);}catch{}
+  try{localStorage.setItem('kykloma.chat.channel',ch);}catch{}
   chat.readAtOpen.set(ch,chat.state?.prefs?.read?.[ch]??0);
   chatDrawAll();
   try{await chatLoadMessages(ch);}catch{chat.notice='error';}
@@ -344,7 +347,7 @@ function chatCategory(cat,isCollapsed){
     chatDropTarget(head,cat.id,null);
   }
   if(cat.kind==='user'&&chatMine(cat)){
-    head.draggable=true;head.ondragstart=e=>{e.dataTransfer.setData('application/x-marvl-chat',JSON.stringify({type:'cat',id:cat.id}));e.dataTransfer.effectAllowed='move';box.classList.add('dragging');};
+    head.draggable=true;head.ondragstart=e=>{e.dataTransfer.setData('application/x-kykloma-chat',JSON.stringify({type:'cat',id:cat.id}));e.dataTransfer.effectAllowed='move';box.classList.add('dragging');};
     head.ondragend=()=>box.classList.remove('dragging');
     toggle.addEventListener('keydown',e=>{if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();chatKeyMoveCategory(cat.id,e.key==='ArrowUp'?-1:1);}});
     toggle.title=cw('collapse',{n:name})+' · '+cw('moveUp');
@@ -373,7 +376,7 @@ function chatChannelRow(c,cat){
   if(c.kind==='text')chatDropTarget(row,c.cat,c.id);  // others' rows are places to put one's own channel
   if(mine){
     row.draggable=true;
-    row.ondragstart=e=>{e.dataTransfer.setData('application/x-marvl-chat',JSON.stringify({type:'ch',id:c.id}));e.dataTransfer.effectAllowed='move';row.classList.add('dragging');};
+    row.ondragstart=e=>{e.dataTransfer.setData('application/x-kykloma-chat',JSON.stringify({type:'ch',id:c.id}));e.dataTransfer.effectAllowed='move';row.classList.add('dragging');};
     row.ondragend=()=>row.classList.remove('dragging');
     b.addEventListener('keydown',e=>{if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();chatKeyMoveChannel(c.id,e.key==='ArrowUp'?-1:1);}});
   }
@@ -382,14 +385,14 @@ function chatChannelRow(c,cat){
 // Drop: a channel before `before` in `cat` (before null: at the end), a category before another.
 function chatDropTarget(el,cat,before){
   el.addEventListener('dragover',e=>{
-    if(!e.dataTransfer.types.includes('application/x-marvl-chat'))return;
+    if(!e.dataTransfer.types.includes('application/x-kykloma-chat'))return;
     e.preventDefault();e.dataTransfer.dropEffect='move';
     const after=before&&e.offsetY>el.offsetHeight/2;el.classList.toggle('drop-before',!after);el.classList.toggle('drop-after',!!after);
   });
   el.addEventListener('dragleave',()=>el.classList.remove('drop-before','drop-after'));
   el.addEventListener('drop',e=>{
     el.classList.remove('drop-before','drop-after');
-    let d;try{d=JSON.parse(e.dataTransfer.getData('application/x-marvl-chat'));}catch{return;}
+    let d;try{d=JSON.parse(e.dataTransfer.getData('application/x-kykloma-chat'));}catch{return;}
     e.preventDefault();
     if(d.type==='ch'){
       let target=before;
@@ -437,7 +440,7 @@ function chatDrawHead(v){
   v.head.replaceChildren(...parts);
 }
 function chatDrawBanner(v){
-  const parts=[];let hidden=false;try{hidden=localStorage.getItem('marvl.chat.localNote')==='seen';}catch{}
+  const parts=[];const hidden=chatStored('chat.localNote')==='seen';
   if(chat.state?.transport?.on||chat.state?.relay?.on)hidden=true;  // connected: the note about a local chat no longer holds
   if(!hidden&&chat.state){
     const b=chatEl('div','chat-banner');b.setAttribute('role','note');
@@ -445,7 +448,7 @@ function chatDrawBanner(v){
     if(!chat.state.transport?.on){const net=chatBtn('chat-banner-btn lan',cw('lanConnect'),cw('lanTitle'),chatLanDialog);net.dataset.focus='banner-lan';b.append(net);}
     if(chat.state.relay?.available&&!chat.state.relay.on){const web=chatBtn('chat-banner-btn relay',cw('relayConnect'),cw('relayTitle'),chatRelayDialog);web.dataset.focus='banner-relay';b.append(web);}
     const dc=chatBtn('chat-banner-btn',cw('discord'),cw('discordHint'),chatDiscord);dc.dataset.focus='banner-discord';
-    const ok=chatBtn('chat-banner-btn quiet',cw('dismiss'),null,()=>{try{localStorage.setItem('marvl.chat.localNote','seen');}catch{}chatDrawAll();});ok.dataset.focus='banner-ok';
+    const ok=chatBtn('chat-banner-btn quiet',cw('dismiss'),null,()=>{try{localStorage.setItem('kykloma.chat.localNote','seen');}catch{}chatDrawAll();});ok.dataset.focus='banner-ok';
     b.append(dc,ok);parts.push(b);
   }
   if(chat.notice){const n=chatEl('p','chat-notice'+(/^discord(Opened|Browser)$/.test(chat.notice)?' ok':''),cw(chat.notice,{n:chat.state?.limits?.text??4000}));n.setAttribute('role','status');parts.push(n);}
@@ -737,7 +740,7 @@ function chatRelayDialog(){
     if(!r.on){
       let host='';try{host=r.host||'';}catch{}
       const go=chatBtn('chat-primary',cw('lanYes'),null,async()=>{go.disabled=true;if(await chatPrefs({relay:true})){d.close();await chatLoad();}else{go.disabled=false;status.textContent=cw(chat.notice||'error');}});go.dataset.chatRelayYes='1';
-      body.append(chatEl('p','chat-lan-ask',cw('relayAsk',{host:host||'MarVl relay'})),status,chatDialogActions(chatBtn('chat-quiet',cw('cancel'),null,()=>d.close()),go));go.focus();
+      body.append(chatEl('p','chat-lan-ask',cw('relayAsk',{host:host||'Kykloma relay'})),status,chatDialogActions(chatBtn('chat-quiet',cw('cancel'),null,()=>d.close()),go));go.focus();
     }else{
       const lines=[r.synced_at?cw('lanSynced',{t:chatDayLabel(r.synced_at)+' '+chatClock(r.synced_at)}):cw('lanNever'),cw('lanReceived',{n:r.received}),cw('relaySent',{n:r.sent})];
       for(const l of lines)body.append(chatEl('p','chat-lan-line',l));

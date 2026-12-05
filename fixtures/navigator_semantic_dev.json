@@ -1,6 +1,6 @@
 {
- "schema": "marvl.navigator-corpus.v1",
- "note": "USER D222: the development set of the Navigator's optional model, written in the chat of D222 before any model was measured. Paraphrases of features, views and courses in everyday Greek that avoid the rules' words, and requests outside MarVl that must get no answer by meaning ('nothing': the rules' own fallback, no model answer). It calibrates each model's floor (tools/navigator_model_eval.py); held-out set 2 is measured once, at the floor chosen here. Same outcome tokens as fixtures/navigator_greek_corpus.json, plus 'nothing'. No personal data.",
+ "schema": "kykloma.navigator-corpus.v1",
+ "note": "USER D222: the development set of the Navigator's optional model, written in the chat of D222 before any model was measured. Paraphrases of features, views and courses in everyday Greek that avoid the rules' words, and requests outside Kykloma that must get no answer by meaning ('nothing': the rules' own fallback, no model answer). It calibrates each model's floor (tools/navigator_model_eval.py); held-out set 2 is measured once, at the floor chosen here. Same outcome tokens as fixtures/navigator_greek_corpus.json, plus 'nothing'. No personal data.",
  "items": [
   {
    "g": "paraphrase-feature",

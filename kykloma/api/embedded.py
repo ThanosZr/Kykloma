@@ -1,28 +1,28 @@
-"""MarVl in its own window with the system's web view (USER D256, D257).
+"""Kykloma in its own window with the system's web view (USER D256, D257).
 
 Used when no Chromium-family browser is found (or with `--window`): pywebview (BSD-3-Clause,
 optional, `requirements-window.txt`) shows the loopback page in a native window with the web
 view the system already has: WebView2 on Windows (Chromium; part of Windows 10 and 11),
 WKWebView on macOS (Safari's WebKit), WebKitGTK or Qt WebEngine on Linux. Never the old
-Internet Explorer engine (MSHTML): MarVl needs a current engine, so without WebView2 the
+Internet Explorer engine (MSHTML): Kykloma needs a current engine, so without WebView2 the
 launcher falls back to the default browser instead.
 
 The window is private: nothing is stored after it closes, as with the Chromium app window's
 temporary profile. pywebview's JavaScript bridge is not used: the page talks only to the
-loopback engine, and MarVl's Content Security Policy refuses the bridge's `eval` anyway.
+loopback engine, and Kykloma's Content Security Policy refuses the bridge's `eval` anyway.
 """
 import os
 import sys
 import threading
 import types
 
-TITLE = 'MarVl'
+TITLE = 'Kykloma'
 
 
 def _proxy_tools():
     """pywebview imports `module_property` from proxy_tools, which PyPI has only as a source
     archive (installing it would build and run code). pywebview uses it only for deprecated
-    constants and `webview.screens`, which MarVl never reads; so when proxy_tools is not
+    constants and `webview.screens`, which Kykloma never reads; so when proxy_tools is not
     installed, an equivalent lazy property stands in for it (requirements-window.txt installs
     pywebview with --no-deps)."""
     try:

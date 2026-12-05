@@ -1,7 +1,7 @@
 """D204/D205: the chat through the owner's Cloudflare Worker, without Cloudflare.
 
-The Worker's own code (relay/marvl-chat/src/chat.js: the front door and every check) runs here in
-Node with an in-memory store (relay/marvl-chat/dev/local.js); two MarVl copies with different
+The Worker's own code (relay/kykloma-chat/src/chat.js: the front door and every check) runs here in
+Node with an in-memory store (relay/kykloma-chat/dev/local.js); two Kykloma copies with different
 data roots and no local-network connection talk only through it. Skipped without Node."""
 import hashlib
 import json
@@ -22,7 +22,7 @@ from kykloma.community import ed25519
 from kykloma.community.relay import ENV, relay_url
 
 ROOT = Path(__file__).resolve().parents[1]
-RELAY = ROOT / 'relay' / 'marvl-chat'
+RELAY = ROOT / 'relay' / 'kykloma-chat'
 
 
 def wait(condition, timeout=20):
@@ -36,9 +36,9 @@ def wait(condition, timeout=20):
 
 class Address(unittest.TestCase):
     def test_https_only(self):
-        self.assertEqual(relay_url({ENV: 'https://marvl-chat.example.workers.dev/'}), 'https://marvl-chat.example.workers.dev')
+        self.assertEqual(relay_url({ENV: 'https://kykloma-chat.example.workers.dev/'}), 'https://kykloma-chat.example.workers.dev')
         self.assertEqual(relay_url({ENV: 'http://127.0.0.1:8787'}), 'http://127.0.0.1:8787')
-        for bad in ('http://marvl-chat.example.workers.dev', 'http://localhost:8787', 'http://127.0.0.1', 'ftp://x.org',
+        for bad in ('http://kykloma-chat.example.workers.dev', 'http://localhost:8787', 'http://127.0.0.1', 'ftp://x.org',
                     'https://x.org/path', 'https://x.org/?a=1', 'https://user:pw' + chr(64) + 'x.org', 'https://', 'javascript:alert(1)', ' '):
             self.assertIsNone(relay_url({ENV: bad}), bad)
         with mock.patch('kykloma.community.relay.DEFAULT_URL', ''):
@@ -52,21 +52,24 @@ class Address(unittest.TestCase):
                 api.set_prefs({'relay': True})
 
     def test_the_owners_relay_is_built_in_and_not_contacted_until_turned_on(self):
-        """D210: the deployed Worker's address; offered with nothing to set up, off by default."""
+        """D210: the deployed Worker's address; offered with nothing to set up, off by default.
+        D330: the address of the Worker as the owner deployed it, until it is deployed under the new name."""
+        from kykloma import legacy
         with mock.patch.dict(os.environ, {ENV: ''}):
-            self.assertEqual(relay_url(), 'https://marvl-chat.marvl-ntua.workers.dev')
+            self.assertEqual(relay_url(), legacy.RELAY_URL)
+            self.assertTrue(legacy.RELAY_URL.startswith('https://') and legacy.RELAY_URL.endswith('-ntua.workers.dev'))
         with tempfile.TemporaryDirectory() as root, mock.patch.dict(os.environ, {ENV: ''}):
             api = ChatAPI(root)
-            self.assertEqual(api.state()['relay'], {'mode': 'internet', 'on': False, 'available': True, 'host': 'marvl-chat.marvl-ntua.workers.dev'})
+            self.assertEqual(api.state()['relay'], {'mode': 'internet', 'on': False, 'available': True, 'host': legacy.RELAY_URL[len('https://'):]})
             self.assertIsNone(api.relay)
             api.shutdown()
 
 
 class Fixtures(unittest.TestCase):
-    def test_worker_fixtures_are_marvl_events(self):
-        """relay/marvl-chat/test/fixtures.json: signed by MarVl's code with a fixed test seed."""
+    def test_worker_fixtures_are_kykloma_events(self):
+        """relay/kykloma-chat/test/fixtures.json: signed by Kykloma's code with a fixed test seed."""
         fixtures = json.loads((RELAY / 'test' / 'fixtures.json').read_text(encoding='utf-8'))
-        seed = hashlib.sha256(b'marvl-chat relay test fixture (not a secret)').digest()
+        seed = hashlib.sha256(b'kykloma-chat relay test fixture (not a secret)').digest()
         self.assertEqual(fixtures['author'], ed25519.public_key(seed).hex())
         for eid, text in fixtures['valid'].items():
             event = model.parse(eid, text.encode('utf-8'), verify=True)

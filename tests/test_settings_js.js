@@ -51,7 +51,7 @@ eq(run(`[settingsGroupLabel({kind:'year',key:2}),settingsGroupLabel({kind:'semes
 run("lang='en'");
 
 // Client-side relay check mirrors kykloma/core/settings.py (the server validates again).
-for (const [url, route, ok] of [['', 'maintainer', true], ['', 'relay', false], ['https://marvl-submit.example.workers.dev', 'relay', true],
+for (const [url, route, ok] of [['', 'maintainer', true], ['', 'relay', false], ['https://kykloma-submit.example.workers.dev', 'relay', true],
   ['http://relay.example.org', 'relay', false], ['https://relay.example.org/?q=1', 'maintainer', false], ['https://user' + String.fromCharCode(64) + 'relay.example.org', 'relay', false]])
   eq(run(`settingsValid({...SETTINGS_DEFAULTS, contribution:{route:${JSON.stringify(route)}, relay_url:${JSON.stringify(url)}, license:'CC0-1.0'}})`), ok, url);
 
@@ -142,7 +142,7 @@ for (const [t, want] of [['dark', 'dark'], ['light', 'light'], ['system', 'syste
 }
 for (const l of ['en', 'el']) { context.lang = l; eq(run(`['theme','th_system','th_light','th_dark'].every(k=>sw(k)&&sw(k)!==k)`), true, 'theme words in ' + l); }
 context.lang = 'en';
-// D3: the two layouts, applied as data-shell; anything else reads as MarVl's own.
+// D3: the two layouts, applied as data-shell; anything else reads as Kykloma's own.
 eq(run(`SETTINGS_SHELLS`), ['classic', 'new'], 'the two layouts');
 for (const [v, want] of [['new', 'new'], ['classic', 'classic'], ['discord', 'classic'], [undefined, 'classic']]) {
   eq(run(`(()=>{settingsValue={workspace:{shell:${JSON.stringify(v)}}};settingsShellApply();return [settingsShell(),document.documentElement.dataset.shell];})()`), [want, want], 'shell ' + v);

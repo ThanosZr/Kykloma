@@ -1,13 +1,13 @@
-"""Developer-only acceptance of the new KyKloMA shell (D3, USER D274, D285 (2), D290, D308): offline, on the
-synthetic seeded snapshot, in Chromium, Firefox or WebKit (MARVL_E2E_ENGINE), headless.
+"""Developer-only acceptance of the new Kykloma shell (D3, USER D274, D285 (2), D290, D308): offline, on the
+synthetic seeded snapshot, in Chromium, Firefox or WebKit (KYKLOMA_E2E_ENGINE), headless.
 
-Checks: MarVl's own layout by default; «Νέα» chosen in Settings puts the left menu's buttons in a rail of
+Checks: Kykloma's own layout by default; «Νέα» chosen in Settings puts the left menu's buttons in a rail of
 tiles at the window's left edge (each the same button: its accessible name and action unchanged, its words
-its tooltip), the main area beside the rail, never under it; the KyKloMA mark, the name and who it is for in
+its tooltip), the main area beside the rail, never under it; the Kykloma mark, the name and who it is for in
 the top bar, in Greek and in English, and in the window's title; a course from the sidebar and a view from a
 tile open as before; U2's ▾ at the foot of the rail, its menu inside the window; a separate window takes the
 shell and the name; the dark theme colours the rail; kept after a reload; a narrow window keeps the menu in
-the sidebar; «Κλασική» again gives MarVl's layout and title back; no page error, no request outside MarVl.
+the sidebar; «Κλασική» again gives Kykloma's layout and title back; no page error, no request outside Kykloma.
 
 D3b–D3e and G3 (USER D318–D324), in both themes: every rail tile and symbol explained on hover and on keyboard focus
 (one tooltip, role=tooltip, aria-describedby, no browser title meanwhile, Escape hides it); the sidebar as drawn (the
@@ -73,7 +73,7 @@ def run(browser, server, out):
     expect(page.locator('#state')).to_have_text('Φορτώθηκε η τοπική cache')
     wait_js(page, '() => settingsLoaded === true')
     classic_title = page.title()
-    # MarVl's own layout by default.
+    # Kykloma's own layout by default.
     require(page.evaluate('settingsValue.workspace.shell') == 'classic', 'Κλασική by default')
     expect(page.locator('html')).to_have_attribute('data-shell', 'classic')
     expect(page.locator('header .brand-word')).to_be_visible()
@@ -84,9 +84,9 @@ def run(browser, server, out):
     choose(page, 'new')
     expect(page.locator('header .brand-word')).to_be_hidden()
     expect(page.locator('header .brand-k')).to_be_visible()
-    expect(page.locator('header .brand-k .kgrad')).to_have_text('KyKloMA')
+    expect(page.locator('header .brand-k .kgrad')).to_have_text('KykLoMa')
     expect(page.locator('header .brand-k .k3')).to_have_text('για φοιτητές ΣΗΜΜΥ ΕΜΠ')
-    require(page.title() == 'KyKloMA — για φοιτητές ΣΗΜΜΥ ΕΜΠ', 'the window title: %r' % page.title())
+    require(page.title() == 'Kykloma — για φοιτητές ΣΗΜΜΥ ΕΜΠ', 'the window title: %r' % page.title())
     require(page.evaluate("getComputedStyle(document.querySelector('aside nav')).position") == 'fixed', 'the rail is fixed')
     rail = tiles(page)
     require([t['id'] for t in rail] == [t['id'] for t in before], 'the same buttons in the same order')
@@ -122,7 +122,7 @@ def run(browser, server, out):
     reveal(page)
     page.locator('#lang').select_option('en')
     expect(page.locator('header .brand-k .k3')).to_have_text('for ECE NTUA students')
-    require(page.title() == 'KyKloMA — for ECE NTUA students', 'the title in English: %r' % page.title())
+    require(page.title() == 'Kykloma — for ECE NTUA students', 'the title in English: %r' % page.title())
     reveal(page)
     page.locator('#lang').select_option('el')
     page.keyboard.press('Escape')
@@ -132,7 +132,7 @@ def run(browser, server, out):
         page.locator('#left [data-dock-action="detach"]').first.click()
     aux = popup.value
     aux.wait_for_load_state()
-    wait_js(aux, "() => document.documentElement.dataset.shell === 'new' && document.title.startsWith('KyKloMA — ')", debug='() => [document.documentElement.dataset.shell, document.title]')
+    wait_js(aux, "() => document.documentElement.dataset.shell === 'new' && document.title.startsWith('Kykloma — ')", debug='() => [document.documentElement.dataset.shell, document.title]')
     # The dark theme colours the rail as the mockup does.
     page.evaluate("settingsWorkspaceSave({theme: 'dark'})")
     wait_js(page, "() => document.documentElement.dataset.theme === 'dark'")
@@ -143,7 +143,7 @@ def run(browser, server, out):
     page.goto('about:blank')
     page.goto(url)
     wait_js(page, "() => settingsLoaded === true && document.documentElement.dataset.shell === 'new'")
-    require(page.title().startswith('KyKloMA'), 'the title after a reload')
+    require(page.title().startswith('Kykloma'), 'the title after a reload')
     # A narrow window: the menu stays in the sidebar, the name stays.
     page.set_viewport_size({'width': 860, 'height': 900})
     require(page.evaluate("getComputedStyle(document.querySelector('aside nav')).position") != 'fixed', 'no rail under 900 px')
@@ -153,12 +153,12 @@ def run(browser, server, out):
     choose(page, 'classic')
     expect(page.locator('header .brand-word')).to_be_visible()
     expect(page.locator('header .brand-k')).to_be_hidden()
-    require(page.title() == classic_title, 'MarVl’s title again: %r' % page.title())
+    require(page.title() == classic_title, 'Kykloma’s title again: %r' % page.title())
     require(page.evaluate("getComputedStyle(document.querySelector('aside nav')).position") != 'fixed', 'the menu back in the sidebar')
     context.close()
     require(not errors, 'page errors: %r' % errors)
-    require(not foreign, 'requests outside MarVl: %r' % foreign)
-    out.update({'tiles': len(rail), 'tiles_in_view': len(shown), 'title': 'KyKloMA — για φοιτητές ΣΗΜΜΥ ΕΜΠ', 'separate_window': 'follows', 'reload': 'kept'})
+    require(not foreign, 'requests outside Kykloma: %r' % foreign)
+    out.update({'tiles': len(rail), 'tiles_in_view': len(shown), 'title': 'Kykloma — για φοιτητές ΣΗΜΜΥ ΕΜΠ', 'separate_window': 'follows', 'reload': 'kept'})
 
 
 def tip_of(page, selector):
@@ -189,18 +189,22 @@ def run_d3(browser, server, out, infra_url, theme):
     page.evaluate("(id) => workspaceOpen('course', id)", first_id)
     shown = "(id) => [...document.querySelectorAll('.k-course')].some(e => e.dataset.course === id && e.getClientRects().length)"
     wait_js(page, "() => [...document.querySelectorAll('.panel h2')].some(h => h.getClientRects().length)")
-    require(not page.evaluate(shown, first_id), 'MarVl’s own course page in «Κλασική»')
+    require(not page.evaluate(shown, first_id), 'Kykloma’s own course page in «Κλασική»')
     page.evaluate("settingsWorkspaceSave({shell: 'new'})")
     wait_js(page, "() => document.documentElement.dataset.shell === 'new' && !!document.getElementById('k-me')")
     wait_js(page, shown, first_id)
     # USER 20:21: the header's name is the mockup's wordmark; a faint current on its own, a strong one on hover, none with «reduce motion».
     kw = "header .kw-%s" % ('dark' if theme == 'dark' else 'light')
-    require(page.locator(kw).is_visible() and page.locator('header .kgrad').text_content() == 'KyKloMA', 'the wordmark in the header, the name still read')
+    require(page.locator(kw).is_visible() and page.locator('header .kgrad').text_content() == 'KykLoMa', 'the wordmark in the header, the name still read')
     spark = "getComputedStyle(document.querySelector('%s .kw-spark')).animationName" % kw
     require(page.evaluate(spark) == 'kw-idle', 'a faint current on its own: %r' % page.evaluate(spark))
     page.locator('header .brand').hover()
     wait_js(page, "() => %s === 'kw-run'" % spark)
     require(page.evaluate("getComputedStyle(document.querySelector('%s')).animationName" % kw) == 'kw-glow', 'the glow flickers on hover')
+    # D330: the logo reads KykLoMa; K, L, M (Κύκλωμα Λύσεων Μαθημάτων) are the circuit's nodes and light in turn on hover.
+    pins = page.evaluate("() => [...document.querySelectorAll('%s .kw-pin')].map(p => getComputedStyle(p).animationName)" % kw)
+    require(pins == ['kw-pin'] * 3, "K, L, M light on hover: %r" % pins)
+    require('Κύκλωμα Λύσεων Μαθημάτων' in (page.locator('header .brand').get_attribute('title') or ''), 'the logo explains its K, L, M')
     page.emulate_media(reduced_motion='reduce')
     wait_js(page, "() => %s === 'none'" % spark)
     page.emulate_media(reduced_motion='no-preference')
@@ -323,7 +327,7 @@ def run_d3(browser, server, out, infra_url, theme):
     wait_js(page, "() => settingsInfraState && settingsInfraState.state === 'found'")
     expect(page.locator('#settings-infra-state')).to_contain_text('Βρέθηκε υποδομή')
     page.locator('#settings-close').click()
-    require('Υποδομή: KyKloMA' in page.locator('#k-me .k-who span').text_content(), 'the person’s panel says the infrastructure is found')
+    require('Υποδομή: Kykloma' in page.locator('#k-me .k-who span').text_content(), 'the person’s panel says the infrastructure is found')
     # G3 with it: a course of the synthetic infrastructure.
     page.evaluate("workspaceOpen('course', 'ntua-ece:course:3132')")
     root = page.locator('.k-course[data-course="ntua-ece:course:3132"]:visible').first
@@ -379,7 +383,7 @@ def run_d3(browser, server, out, infra_url, theme):
     require(page.locator('header > .toolbar #settings-open').is_visible() and page.locator('header > #lang').is_visible(), 'the tools back in the header in «Κλασική»')
     context.close()
     require(not errors, 'page errors: %r' % errors)
-    require(not foreign, 'requests outside MarVl: %r' % foreign)
+    require(not foreign, 'requests outside Kykloma: %r' % foreign)
     out['d3_' + theme] = {'tips': 'hover, focus, Escape', 'groups': len(heads), 'stats_rows': rows, 'xlsx_rows': n_rows}
 
 

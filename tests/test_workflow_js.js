@@ -49,7 +49,7 @@ eq(run(`wfTr('the reviewers must be at least 3 people other than the coordinator
 // The owner's guide says what step 4 needs first and what to send after step 8, in both languages (D171).
 for (const l of ['el', 'en']) {
   const w = run(`wfWords.${l}`);
-  assert.ok(w.s0.includes('.marvl/roles.json') && w.s4.includes(l === 'el' ? 'ο συντονιστής δεν μετρά' : 'a coordinator never counts'), l + ' s0/s4'); checks++;
+  assert.ok(w.s0.includes('.kykloma/roles.json') && w.s4.includes(l === 'el' ? 'ο συντονιστής δεν μετρά' : 'a coordinator never counts'), l + ' s0/s4'); checks++;
   assert.ok(w.after.includes('sandbox_readback --pull') && !/github_pat_|ghp_/.test(w.after), l + ' after'); checks++;
   assert.ok(w.s5.includes('Bypass list') && w.s5.includes('Import'), l + ' s5'); checks++;
 }

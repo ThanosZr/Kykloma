@@ -22,7 +22,7 @@ from tools.browser_e2e import require, running_server
 from tools.e2e_wait import wait_js  # D130: no eval in the page (strict CSP)
 from tools.navigator_e2e import ask
 
-SCAN = '1o_Εξάμηνο/MarVl_Synthetic_PDF/2004/ΚΑΝ/scan_2004.png'
+SCAN = '1o_Εξάμηνο/Kykloma_Synthetic_PDF/2004/ΚΑΝ/scan_2004.png'
 
 
 def png(width=400, height=300):
@@ -59,7 +59,7 @@ def near(a, b, what):
 def image_comments(page, root, out):
     """D133: comments on a scanned exam image of the course."""
     from playwright.sync_api import expect
-    page.locator('.dock-tab', has_text='MarVl Synthetic PDF').first.click()
+    page.locator('.dock-tab', has_text='Kykloma Synthetic PDF').first.click()
     page.locator('.org-files').last.locator('.org-file', has_text='scan_2004.png').locator('[data-viewer-open]').click()
     viewer = page.locator('.panel[data-file-ready=image]').last
     expect(viewer).to_have_attribute('data-file-ready', 'image')
@@ -110,14 +110,14 @@ def image_comments(page, root, out):
     near(tip(page, viewer.locator('.ann-pin[data-ann-pin]', has_text='2'), image), (0.25, 0.75), 'first pin back at 0°')
     # The count on the file row, the Organize overview and the course folder copy.
     wait_js(page, "() => [...annSummaries.values()].some(s => s.key.startsWith('img:') && s.count === 3)")
-    page.locator('.dock-tab', has_text='MarVl Synthetic PDF').first.click()
+    page.locator('.dock-tab', has_text='Kykloma Synthetic PDF').first.click()
     expect(page.locator('.org-files').last.locator('.org-file', has_text='scan_2004.png').locator('.org-comments')).to_have_text('💬 3')
     page.locator('#organize').click()
     organize = page.locator('.panel').filter(has=page.locator('#org-proposal'))
     expect(organize.locator('h3', has_text='Σχόλια σε PDF και εικόνες')).to_have_text('Σχόλια σε PDF και εικόνες (2)')
     expect(organize.locator('.org-change', has_text='scan_2004.png')).to_contain_text('3 σχόλια · εικόνα')
     page.evaluate("() => api('/api/course-folders/build', {course: null})")
-    copy = Path(root) / 'Μαθήματα' / '1ο εξάμηνο' / 'MarVl Synthetic PDF' / 'Σχόλια' / 'scan_2004.md'
+    copy = Path(root) / 'Μαθήματα' / '1ο εξάμηνο' / 'Kykloma Synthetic PDF' / 'Σχόλια' / 'scan_2004.md'
     text = copy.read_text(encoding='utf-8')
     require('## Σελίδα' not in text and '- Εδώ η πιθανότητα μετάβασης 0,3. (σημείο 10%, 20%)' in text
             and '- Θέμα 2: λείπει η αρχική κατάσταση. (σημείο 25%, 75%)' in text and 'Markov' in text, 'image folder copy: %r' % text[:400])
@@ -128,7 +128,7 @@ def image_comments(page, root, out):
     expect(answer).to_have_attribute('data-intent', 'search')
     item = answer.locator('.navigator-item').first
     expect(item).to_contain_text('scan_2004.png')
-    expect(item).to_contain_text('σχόλιο σε εικόνα · MarVl Synthetic PDF')
+    expect(item).to_contain_text('σχόλιο σε εικόνα · Kykloma Synthetic PDF')
     item.get_by_role('button', name='Άνοιγμα', exact=True).click()
     viewer = page.locator('.panel[data-file-ready=image]').last
     expect(viewer).to_have_attribute('data-file-ready', 'image')
@@ -211,12 +211,12 @@ def run(browser, server, root, refs):
         expect(notes.locator('[data-ann-mode]')).to_have_text('Όλες οι σελίδες')
         # The file row shows the count; the Organize view lists the PDF; the course folder copy.
         wait_js(page, "() => annSummaries.size === 1 && [...annSummaries.values()][0].count === 2")
-        page.locator('.dock-tab', has_text='MarVl Synthetic PDF').first.click()
+        page.locator('.dock-tab', has_text='Kykloma Synthetic PDF').first.click()
         expect(page.locator('.org-files').last.locator('.org-file', has_text='alpha.pdf').locator('.org-comments')).to_have_text('💬 2')
         page.locator('#organize').click()
         expect(page.locator('.panel').filter(has=page.locator('#org-proposal')).locator('.org-change', has_text='alpha.pdf')).to_contain_text('2 σχόλια · σελίδες 1')
         report = page.evaluate("() => api('/api/course-folders/build', {course: null})")
-        copy = Path(root) / 'Μαθήματα' / '1ο εξάμηνο' / 'MarVl Synthetic PDF' / 'Σχόλια' / 'alpha.md'
+        copy = Path(root) / 'Μαθήματα' / '1ο εξάμηνο' / 'Kykloma Synthetic PDF' / 'Σχόλια' / 'alpha.md'
         text = copy.read_text(encoding='utf-8')
         require('## Σελίδα 1' in text and '- Εδώ λείπει μονάδα μέτρησης. (σημείο 50%, 25%)' in text and 'δύο φορές' in text, 'folder copy: %r' % text[:300])
         out['folder_written'] = report['written']
@@ -244,7 +244,7 @@ def run(browser, server, root, refs):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-annotations-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-annotations-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         refs = seed(root)
         refs.append(seed_image(root))  # D133
         browser = launch_engine(playwright)

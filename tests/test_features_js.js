@@ -1,5 +1,5 @@
 'use strict';
-// Contract of "What MarVl does" (USER D216, web/features.js) and of the Greek Navigator that
+// Contract of "What Kykloma does" (USER D216, web/features.js) and of the Greek Navigator that
 // reads it, without a browser: every feature opens a view that exists (kykloma/core/docking.py
 // KINDS, mounted by web/docking.js) or a page function that is defined, its tour lights up
 // elements of views that exist, its existing guide exists, its words are in Greek and English,
@@ -77,7 +77,7 @@ eq(Object.keys(WORDS.en).sort(), Object.keys(WORDS.el).sort(), 'the view has the
 for (const k of Object.keys(WORDS.en)) ok(WORDS.en[k].trim() && WORDS.el[k].trim(), 'word ' + k + ' in both languages');
 for (const k of ['v_features', 'f_all', 'f_open', 'f_show', 'f_why', 'next_step', 'corrected', 'as_typed', 'doc_new_any', 'doc_new_tex_any'])
   ok(run(`NAV_WORDS.en[${JSON.stringify(k)}]`) && run(`NAV_WORDS.el[${JSON.stringify(k)}]`), 'Navigator word ' + k + ' in both languages');
-ok(read('app.js').includes("words.en.features='What MarVl does';words.el.features='Τι κάνει το MarVl'"), 'the sidebar button in both languages');
+ok(read('app.js').includes("words.en.features='What Kykloma does';words.el.features='Τι κάνει το Kykloma'"), 'the sidebar button in both languages');
 ok(read('index.html').includes('<button id="features" data-label="features">'), 'the sidebar button is in the page');
 // File types: one row per kind of reading, every extension once.
 const exts = FORMATS.flatMap((r) => r.ext);
@@ -126,9 +126,9 @@ for (const f of F) for (const l of ['el', 'en']) {
   ok(r.feature === f.id, `${l} "${f.ask[l]}" -> ${f.id}: ${JSON.stringify(r)}`);
 }
 run("lang='el'");
-let r = ask('τι κάνει το MarVl;');
+let r = ask('τι κάνει το Kykloma;');
 eq(r.intent, 'features'); ok(r.actions.length === 1 && !r.actions[0][1], 'the features view is proposed, not opened');
-r = ask('ti kanei to marvl'); eq(r.intent, 'features', 'greeklish');
+r = ask('ti kanei to kykloma'); eq(r.intent, 'features', 'greeklish');
 r = ask('μετατροπή markdown σε latex'); eq([r.intent, r.feature], ['feature', 'md2tex']);
 ok(r.actions.some((a) => a[0].startsWith('Δείξε μου')) && r.actions.every((a) => !a[1]), 'Open and Show me, no change');
 // "Μήπως εννοείς…;": a typo is corrected and said; greeklish is read silently; as typed on request.

@@ -308,7 +308,7 @@ class ForumWindowProfile(unittest.TestCase):
                                                  'directory_upgrade': True, 'extensions_to_open': ''})
             self.assertEqual(prefs['savefile'], {'default_directory': str(inbox)})
             self.assertTrue(prefs['plugins']['always_open_pdf_externally'])
-            # A kept profile keeps Chromium's other preferences; MarVl's keys are reapplied.
+            # A kept profile keeps Chromium's other preferences; Kykloma's keys are reapplied.
             prefs['browser'] = {'window_placement': {'left': 10}}
             prefs['download']['prompt_for_download'] = True
             prefs['download']['extensions_to_open'] = 'pdf'
@@ -503,7 +503,7 @@ class HTTP(unittest.TestCase):
         self.server = Server(self.temp.name)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
-        self.auth = {'X-Marvl-Session': self.server.secret}
+        self.auth = {'X-Kykloma-Session': self.server.secret}
         self.write = {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
 
     def tearDown(self):
@@ -525,7 +525,7 @@ class HTTP(unittest.TestCase):
 
     def upload(self, name, data, **extra):
         headers = {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/octet-stream',
-                   'X-Marvl-Name': quote(name, safe=''), **extra}
+                   'X-Kykloma-Name': quote(name, safe=''), **extra}
         return self.req('/api/inbox/import', 'POST', data, headers)
 
     def test_inbox_routes(self):
@@ -534,9 +534,9 @@ class HTTP(unittest.TestCase):
         self.assertEqual(self.req('/api/inbox/import', 'POST', b'x', {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/octet-stream'})[0], 400)
         self.assertEqual(self.upload('a.pdf', b'x', **{'Content-Type': 'application/json'})[0], 400)
         self.assertEqual(self.req('/api/inbox/import', 'POST', b'x', {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/octet-stream',
-                                                                      'X-Marvl-Name': '%FF.pdf'})[0], 400)  # not UTF-8
+                                                                      'X-Kykloma-Name': '%FF.pdf'})[0], 400)  # not UTF-8
         self.assertEqual(self.req('/api/inbox/import', 'POST', b'', {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/octet-stream',
-                                                                     'X-Marvl-Name': 'a', 'Content-Length': str(inbox_module.MAX_FILE + 1)})[0], 400)
+                                                                     'X-Kykloma-Name': 'a', 'Content-Length': str(inbox_module.MAX_FILE + 1)})[0], 400)
         data = fixture()
         status, entry = self.upload('Θέμα 2.pdf', data)
         self.assertEqual((status, entry['name'], entry['sha256']), (200, 'Θέμα 2.pdf', sha(data)))
@@ -631,7 +631,7 @@ class HTTP(unittest.TestCase):
         self.assertFalse(self.req('/api/discord/status', 'POST', '{}', self.write)[1]['kept_signin_stored'])
         status, reply = self.req('/api/discord/open', 'POST', json.dumps({'keep': False}), self.write)
         self.assertEqual(reply['window'], 'started')
-        self.assertTrue(Path(started[-1].args[2].split('=', 1)[1]).name.startswith('marvl-discord-'))
+        self.assertTrue(Path(started[-1].args[2].split('=', 1)[1]).name.startswith('kykloma-discord-'))
         self.server.discord_window.shutdown()
         self.assertEqual(self.server.discord_window.leftovers, [])
 

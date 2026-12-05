@@ -6,7 +6,7 @@ import sys
 
 from . import __version__, packaged
 
-REPORT = 'MARVL_REPORT_FILE'
+REPORT = 'KYKLOMA_REPORT_FILE'
 
 
 def quiet_streams():
@@ -19,7 +19,7 @@ def quiet_streams():
 
 def report_stream(env):
     """In a packaged build, `--smoke-browser` and `--package-check` write their lines to the file
-    named by MARVL_REPORT_FILE (an absolute path in an existing folder): tools/build_app.py reads
+    named by KYKLOMA_REPORT_FILE (an absolute path in an existing folder): tools/build_app.py reads
     them there, since a windowed build has no stdout. A normal start and a source checkout ignore it."""
     value = env.get(REPORT)
     if not value or not packaged():
@@ -33,9 +33,9 @@ def report_stream(env):
 
 
 def child_environment(env=None):
-    """PyInstaller points LD_LIBRARY_PATH (Linux) at the bundle for MarVl's own process and keeps
-    the person's value in LD_LIBRARY_PATH_ORIG. Programs that MarVl starts (the browser, TeX, the
-    file manager) get the person's value back, never the bundle's libraries. MarVl itself has
+    """PyInstaller points LD_LIBRARY_PATH (Linux) at the bundle for Kykloma's own process and keeps
+    the person's value in LD_LIBRARY_PATH_ORIG. Programs that Kykloma starts (the browser, TeX, the
+    file manager) get the person's value back, never the bundle's libraries. Kykloma itself has
     loaded its libraries by then (the loader reads the variable at process start)."""
     env = os.environ if env is None else env
     bundle = getattr(sys, '_MEIPASS', None)
@@ -52,7 +52,7 @@ def main(argv=None):
     quiet_streams()
     if packaged():
         child_environment()
-    parser = argparse.ArgumentParser(prog='MarVl' if packaged() else None, description='MarVl — Open Engineering Workspace')
+    parser = argparse.ArgumentParser(prog='Kykloma' if packaged() else None, description='Kykloma — Open Engineering Workspace')
     parser.add_argument('--version', action='version', version=__version__)
     parser.add_argument('--lang', choices=('en', 'el'), default='en')
     modes = parser.add_mutually_exclusive_group()
@@ -60,7 +60,7 @@ def main(argv=None):
     modes.add_argument('--browser', action='store_true', help='explicit system browser fallback')
     modes.add_argument('--smoke-browser', action='store_true', help='launch, await authenticated UI, close')
     parser.add_argument('--window', action='store_true',
-                        help="MarVl's own window with the system web view (pywebview), even if a Chromium browser exists")
+                        help="Kykloma's own window with the system web view (pywebview), even if a Chromium browser exists")
     modes.add_argument('--package-check', action='store_true',
                        help='check what this build needs to start (offline, no window); prints JSON')
     args = parser.parse_args(argv)
@@ -70,11 +70,11 @@ def main(argv=None):
         try:
             report_stream(os.environ)
         except (OSError, ValueError) as error:
-            print('MarVl: %s.' % error, file=sys.stderr)
+            print('Kykloma: %s.' % error, file=sys.stderr)
             return 2
     if args.status:
         message = {'en': 'Application foundation (T002)', 'el': 'Βάση εφαρμογής (T002)'}[args.lang]
-        print(f'MarVl {__version__}: {message}')
+        print(f'Kykloma {__version__}: {message}')
         return 0
     if args.package_check:
         from .package_check import main as check

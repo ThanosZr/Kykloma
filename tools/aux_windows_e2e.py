@@ -45,7 +45,7 @@ def xwindows():
     found = {}
     for line in raw.splitlines():
         line = line.strip()
-        if not line.startswith('0x') or '"MarVl' not in line:
+        if not line.startswith('0x') or '"Kykloma' not in line:
             continue
         geometry = re.search(r'(\d+)x(\d+)[+-]-?\d+[+-]-?\d+\s+([+-]-?\d+)([+-]-?\d+)', line)
         found[line.split()[0]] = {'title': line.split('"')[1], 'width': int(geometry[1]), 'height': int(geometry[2]),
@@ -186,7 +186,7 @@ def main():
     exe = find_browser()
     assert exe, 'Chromium executable absent'
     result = {}
-    with tempfile.TemporaryDirectory(prefix='marvl-aux-e2e-') as root, tempfile.TemporaryDirectory(prefix='marvl-aux-profile-') as profile, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-aux-e2e-') as root, tempfile.TemporaryDirectory(prefix='kykloma-aux-profile-') as profile, offline_public_sources():
         root = Path(root).resolve()
         refs = seed(root)
         with running_server(root) as server:
@@ -236,7 +236,7 @@ def main():
                     main.locator('#left .org-file').filter(has_text='alpha.pdf').get_by_role('button', name='Preview PDF').click()
                     expect(main.locator('#left .panel')).to_have_attribute('data-pdf-ready', '1:100')
                     doc = main.locator('#left .panel').get_attribute('data-panel-view')
-                    main.evaluate('id=>{const p=dockMounts.get(id).panel;p.__marvlNode="same";window.__src=p.querySelector("img").src}', doc)
+                    main.evaluate('id=>{const p=dockMounts.get(id).panel;p.__kyklomaNode="same";window.__src=p.querySelector("img").src}', doc)
 
                     # 1) Drag the PDF tab out of the main window: a real OS window opens there.
                     start = centre(main.locator(f'#left [data-view="{doc}"]'))
@@ -251,12 +251,12 @@ def main():
                     wait(lambda: len(set(xwindows()) - main_ids) == 1, 10, 'aux X11 window')
                     aux_id = (set(xwindows()) - main_ids).pop()
                     x11_aux = xwindows()[aux_id]
-                    assert x11_aux['title'] == 'MarVl — Document · alpha.pdf', x11_aux
+                    assert x11_aux['title'] == 'Kykloma — Document · alpha.pdf', x11_aux
                     aux_frame = aux1.evaluate('[outerWidth - innerWidth, outerHeight - innerHeight, locationbar.visible, location.pathname, location.search, location.hash, sessionStorage.length, localStorage.length, document.cookie, window.name]')
                     assert aux_frame[:2] == main_frame[:2] and aux_frame[2] is False, (aux_frame, main_frame)
                     assert aux_frame[3:9] == ['/viewhost.html', '', '', 0, 0, ''], aux_frame
                     assert server.secret not in aux_frame[9] and server.secret not in aux1.content()
-                    moved = main.evaluate('id=>{const p=dockMounts.get(id).panel;return [p.__marvlNode, p.ownerDocument!==document, p.querySelector("img").src===window.__src, p.dataset.pdfReady]}', doc)
+                    moved = main.evaluate('id=>{const p=dockMounts.get(id).panel;return [p.__kyklomaNode, p.ownerDocument!==document, p.querySelector("img").src===window.__src, p.dataset.pdfReady]}', doc)
                     assert moved == ['same', True, True, '1:100'], moved  # moved, not copied or re-rendered
                     timing = main.evaluate('auxMeasure')
                     after_aux = settle_metrics(proc.pid)
@@ -290,11 +290,11 @@ def main():
                     docks = main.locator('#docks').bounding_box()
                     aux1.locator(f'.dock-head [data-view="{doc}"]').click()  # inactive tabs unmount; state lives on the view
                     expect(aux1.locator(f'.panel[data-panel-view="{doc}"]')).to_have_attribute('data-pdf-ready', '2:125')
-                    main.evaluate('id=>{dockMounts.get(id).panel.__marvlNode="back"}', doc)
+                    main.evaluate('id=>{dockMounts.get(id).panel.__kyklomaNode="back"}', doc)
                     drag(aux1, centre(aux1.locator(f'.dock-head [data-view="{doc}"]')),
                          (o_main['x'] + docks['x'] + 25, o_main['y'] + docks['y'] + docks['height'] / 2))
                     expect(main.locator(f'#left .panel[data-panel-view="{doc}"]')).to_have_attribute('data-pdf-ready', '2:125')
-                    assert main.evaluate('id=>dockMounts.get(id).panel.__marvlNode', doc) == 'back'
+                    assert main.evaluate('id=>dockMounts.get(id).panel.__kyklomaNode', doc) == 'back'
 
                     # 4) Escape cancels a drag that already left the window.
                     pages = len(context.pages)

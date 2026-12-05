@@ -1,7 +1,7 @@
 'use strict';
 // T007 slice 8 (USER D135 (4), D144): a Markdown solution exported to LaTeX. The Markdown is read
 // by the preview's own parser (web/markdown.js, mdParse), so what is exported is what the person
-// sees. This file builds the body only; the preamble is MarVl's LaTeX solution preamble plus the
+// sees. This file builds the body only; the preamble is Kykloma's LaTeX solution preamble plus the
 // packages the export needs, added by the backend (kykloma/documents/templates.py,
 // latex_from_markdown), so one preamble serves both. The cover page of the Markdown document
 // becomes the LaTeX titlepage of web/doctools.js (dtCoverTex).
@@ -11,7 +11,7 @@
 //   lines broken with \\ go in a gathered block, as KaTeX shows them), lists itemize/enumerate
 //   (start number kept, at most four levels each), quotes, fenced code → verbatim, tables →
 //   tabular (alignments kept, header bold), rules, links \href (http, https, mailto only).
-//   Images become a labelled placeholder (a Markdown solution has no image files in MarVl).
+//   Images become a labelled placeholder (a Markdown solution has no image files in Kykloma).
 // Text is escaped for LaTeX; math is copied as written.
 const MT_ENVS=/^\\begin\{(equation|align|gather|multline|flalign|alignat|eqnarray)\*?\}/;
 const MT_SPECIAL={'\\':'\\textbackslash{}','{':'\\{','}':'\\}','$':'\\$','&':'\\&','#':'\\#','_':'\\_','%':'\\%','~':'\\textasciitilde{}','^':'\\textasciicircum{}','"':'\\textquotedbl{}'};
@@ -107,13 +107,13 @@ function mdToTex(src,opts={}){
 
 // ---------------------------------------------------------------- the editor's "⇢ LaTeX"
 const mtWords={en:{open:'⇢ LaTeX',openTitle:'Export this Markdown solution to LaTeX (.tex)',title:'Markdown → LaTeX',close:'Close',
-    intro:'The text, the formulas, the tables and the cover page become a LaTeX file with MarVl’s solution preamble. This Markdown document does not change.',
+    intro:'The text, the formulas, the tables and the cover page become a LaTeX file with Kykloma’s solution preamble. This Markdown document does not change.',
     create:'New LaTeX document from this',copy:'Copy the .tex',copied:'The .tex is on the clipboard.',copyFailed:'Copying was refused; use “New LaTeX document”.',
     created:'Created “{n}”: it opened beside this one; compile it there (XeLaTeX).',working:'Converting…',failed:'The conversion failed.',tooLarge:'The .tex file would be larger than 1 MiB.',
     n_images:'{n} image(s) became a labelled placeholder (a Markdown solution has no image files).',n_links:'{n} link(s) that are not http, https or mailto stayed as text.',
     n_deep:'{n} list(s) nested deeper than LaTeX allows became paragraphs.',n_verbatim:'{n} code block(s) contained \\end{verbatim}; it was changed to \\end {verbatim}.'},
 el:{open:'⇢ LaTeX',openTitle:'Εξαγωγή αυτής της λύσης Markdown σε LaTeX (.tex)',title:'Markdown → LaTeX',close:'Κλείσιμο',
-    intro:'Το κείμενο, οι τύποι, οι πίνακες και το εξώφυλλο γίνονται αρχείο LaTeX με το preamble λύσης του MarVl. Αυτό το έγγραφο Markdown δεν αλλάζει.',
+    intro:'Το κείμενο, οι τύποι, οι πίνακες και το εξώφυλλο γίνονται αρχείο LaTeX με το preamble λύσης του Kykloma. Αυτό το έγγραφο Markdown δεν αλλάζει.',
     create:'Νέο έγγραφο LaTeX από αυτό',copy:'Αντιγραφή του .tex',copied:'Το .tex αντιγράφηκε.',copyFailed:'Η αντιγραφή δεν επιτράπηκε· χρησιμοποίησε το «Νέο έγγραφο LaTeX».',
     created:'Δημιουργήθηκε το «{n}»: άνοιξε δίπλα· μεταγλώττισέ το εκεί (XeLaTeX).',working:'Μετατροπή…',failed:'Η μετατροπή απέτυχε.',tooLarge:'Το αρχείο .tex θα ξεπερνούσε το 1 MiB.',
     n_images:'{n} εικόνα(-ες) έγιναν σημείωση με την περιγραφή τους (μια λύση Markdown δεν έχει αρχεία εικόνων).',n_links:'{n} σύνδεσμος(-οι) που δεν είναι http, https ή mailto έμειναν ως κείμενο.',

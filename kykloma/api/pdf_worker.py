@@ -39,8 +39,8 @@ def sandbox():
 
 def use_path():
     # USER D230: `python -I` ignores the user's site-packages; the host names the folders of the
-    # renderer's packages (MarVl's own pdf-runtime folder or a user install) in MARVL_PDF_PATH.
-    for entry in reversed([p for p in os.environ.get('MARVL_PDF_PATH', '').split(os.pathsep) if p and os.path.isabs(p)]):
+    # renderer's packages (Kykloma's own pdf-runtime folder or a user install) in KYKLOMA_PDF_PATH.
+    for entry in reversed([p for p in os.environ.get('KYKLOMA_PDF_PATH', '').split(os.pathsep) if p and os.path.isabs(p)]):
         if entry not in sys.path:
             sys.path.insert(1, entry)
 

@@ -1,10 +1,10 @@
-"""The chat between MarVl copies on the same local network (USER D200; threat model D202,
-MARVL_CHAT.md "Peer-to-peer on the same network"). Started only when the person turns it on.
+"""The chat between Kykloma copies on the same local network (USER D200; threat model D202,
+KYKLOMA_CHAT.md "Peer-to-peer on the same network"). Started only when the person turns it on.
 
 Discovery: a UDP beacon of at most 300 bytes every few seconds to the multicast group
 239.255.77.77 (TTL 1) and to the IPv4 broadcast address, port 47647. Replication: a separate,
 read-only HTTP server on an ephemeral TCP port serves the signed community events
-(`GET /marvl-chat/v1/summary`, `/bucket/<xx>`, `/events?ids=`); a copy pulls what it lacks from a
+(`GET /kykloma-chat/v1/summary`, `/bucket/<xx>`, `/events?ids=`); a copy pulls what it lacks from a
 peer whose digest differs. Nothing is pushed into a copy; nothing but signed chat events is
 served; every received event is checked (size, canonical JSON, SHA-256 id, signature) before
 `ChatAPI.merge` stores it and folds again.
@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, urlsplit
 from kykloma.community import chat as model
 from kykloma.portable import pairs, reject
 
-APP = 'marvl-chat'
+APP = 'kykloma-chat'
 VERSION = 1
 PORT = 47647
 GROUP = '239.255.77.77'
@@ -40,7 +40,7 @@ MAX_ROUND = 2000
 MAX_BUCKET_IDS = 8192
 BUCKET = re.compile(r'[0-9a-f]{2}')
 HEX16 = re.compile(r'[0-9a-f]{16}')
-PREFIX = '/marvl-chat/v1/'
+PREFIX = '/kykloma-chat/v1/'
 
 
 def private_address(host):
@@ -62,7 +62,7 @@ def beacon(peer, port, events, digest):
 
 
 def parse_beacon(data):
-    """The beacon's fields, or None for anything that is not exactly a MarVl chat beacon."""
+    """The beacon's fields, or None for anything that is not exactly a Kykloma chat beacon."""
     if len(data) > MAX_BEACON:
         return None
     try:
@@ -79,7 +79,7 @@ def parse_beacon(data):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = 'MarVl-chat'
+    server_version = 'Kykloma-chat'
     sys_version = ''
     timeout = TIMEOUT
 
@@ -205,7 +205,7 @@ class LanNode:
         for target in (self.server.serve_forever, self._beacons, self._listen, self._rounds):
             if target is self._listen and self.receiver is None:
                 continue
-            thread = threading.Thread(target=target, daemon=True, name='marvl-lan')
+            thread = threading.Thread(target=target, daemon=True, name='kykloma-lan')
             thread.start()
             self.threads.append(thread)
 

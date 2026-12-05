@@ -147,19 +147,26 @@ const labels = { solver: 'Λύτης', reviewerA: 'Ελεγκτής Α', reviewe
 const tex = '\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n\nΚείμενο.\n\\end{document}\n';
 const apply = (t, c) => run('dtCoverApply(__t,__c,__l)', { __t: t, __c: c, __l: labels });
 const once = apply(tex, cover).text;
-ok(once.includes('\\usepackage{xcolor} % marvl:cover\n\\begin{document}\n% marvl:cover begin'), 'xcolor before \\begin{document}, the block right after it');
+ok(once.includes('\\usepackage{xcolor} % kykloma:cover\n\\begin{document}\n% kykloma:cover begin'), 'xcolor before \\begin{document}, the block right after it');
 ok(once.includes('{\\Huge\\bfseries Σήματα \\& Συστήματα\\par}') && once.includes('\\color[HTML]{7446A7}'), 'escaped title, accent colour');
 ok(once.includes('\\textbf{Ελεγκτής Α:} & — \\\\') && once.includes('\\itshape <b>για φοιτητές</b>'), 'labels and tagline');
 const twice = apply(once, { ...cover, style: 'plain', author: 'Νέος' }).text;
-eq(twice.split('% marvl:cover begin').length, 2, 'applying again replaces the block');
+eq(twice.split('% kykloma:cover begin').length, 2, 'applying again replaces the block');
 eq(twice.split('\\usepackage{xcolor}').length, 2, 'and keeps one xcolor line');
 ok(twice.includes('{\\Large Νέος\\par}') && !twice.includes('Ελεγκτής'), 'the plain style');
 eq(apply(twice, null).text, tex, 'removing the cover gives back the original text exactly');
 const own = '\\documentclass{article}\n\\usepackage[table]{xcolor}\n\\begin{document}\nx\n\\end{document}\n';
-ok(!apply(own, cover).text.includes('% marvl:cover\n\\begin'), 'xcolor already loaded: no second line');
+ok(!apply(own, cover).text.includes('% kykloma:cover\n\\begin'), 'xcolor already loaded: no second line');
 const commented = '\\documentclass{article}\n% \\usepackage{xcolor}\n\\begin{document}\nx\n\\end{document}\n';
-ok(apply(commented, cover).text.includes('\\usepackage{xcolor} % marvl:cover'), 'a commented-out xcolor does not count');
+ok(apply(commented, cover).text.includes('\\usepackage{xcolor} % kykloma:cover'), 'a commented-out xcolor does not count');
 eq(apply('\\documentclass{article}\n% \\begin{document}\n', cover), { error: 'nodoc' }, 'no \\begin{document}');
+// D330: a block and an xcolor line written before the rename carry the earlier name in their
+// marker; they are found, replaced by the new block and removed the same way.
+const earlier = String.fromCharCode(109, 97, 114, 118, 108);
+const before = once.split('kykloma:cover').join(earlier + ':cover');
+const renewed = apply(before, cover).text;
+eq(renewed, once, 'a block under the earlier marker is replaced by the new one, one xcolor line');
+eq(apply(before, null).text, tex, 'and removed again byte for byte');
 const evil = run('dtCoverTex(__c,__l)', { __c: { ...cover, title: '}\\input{/etc/passwd}{', brand: '\\write18{x}' }, __l: labels });
 ok(!/[^\\]\\input\{/.test(evil.replace(/\\textbackslash\{\}/g, '')) && evil.includes('\\textbackslash{}input\\{/etc/passwd\\}'), 'cover text cannot inject TeX');
 eq(run('dtCoverValue(__f)', { __f: { ...cover, title: ' a\n\tb ', accent: 'blue', style: 'x' } }).title, 'a b', 'single-line text');

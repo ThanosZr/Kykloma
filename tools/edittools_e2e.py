@@ -260,7 +260,7 @@ def run(browser, server):
             expect(lta).to_be_focused()
 
         require(not errors, 'no page errors: %r' % errors)
-        require(not foreign, 'no request leaves MarVl: %r' % foreign)
+        require(not foreign, 'no request leaves Kykloma: %r' % foreign)
         return out
     finally:
         context.close()
@@ -271,7 +271,7 @@ def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed as seed_cache
     report = {'edittools_e2e': 'passed', 'source': 'synthetic seeded catalogue', 'network': 'page: none'}
-    with tempfile.TemporaryDirectory(prefix='marvl-edittools-e2e-') as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-edittools-e2e-') as root:
         with sync_playwright() as playwright, offline_public_sources():
             seed_cache(root)
             browser = launch_engine(playwright)

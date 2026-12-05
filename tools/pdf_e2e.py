@@ -16,7 +16,7 @@ def seed_pdf(root):
     cache = PublicCache(root); old, manifest = cache.head(); ctx = Context()
     assert old and manifest
     fixture = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'tests/test_pdf_preview.py'))['fixture']
-    prefix = '1o_Εξάμηνο/MarVl_Synthetic_PDF'
+    prefix = '1o_Εξάμηνο/Kykloma_Synthetic_PDF'
     folder = prefix + '/2026/KΑΝ'
     entries = manifest['mplas']['entries']
     for path in (prefix, folder):
@@ -86,16 +86,16 @@ def prove_backend_cancellation(page, server, ref, ready):
     def start_direct():
         return page.evaluate("""ref=>{
             const request_id=crypto.randomUUID().replaceAll('-','');
-            const headers={'Content-Type':'application/json','X-Marvl-Session':session};
-            window.__marvlCancelTest=fetch('/api/pdf-preview',{method:'POST',headers,body:JSON.stringify({ref,page:1,zoom:100,request_id})}).then(r=>r.status);
+            const headers={'Content-Type':'application/json','X-Kykloma-Session':session};
+            window.__kyklomaCancelTest=fetch('/api/pdf-preview',{method:'POST',headers,body:JSON.stringify({ref,page:1,zoom:100,request_id})}).then(r=>r.status);
             return request_id;
         }""", ref)
 
     def cancel_direct(key):
         result = page.evaluate("""async request_id=>{
-            const response=await fetch('/api/pdf-cancel',{method:'POST',headers:{'Content-Type':'application/json','X-Marvl-Session':session},body:JSON.stringify({request_id})});
+            const response=await fetch('/api/pdf-cancel',{method:'POST',headers:{'Content-Type':'application/json','X-Kykloma-Session':session},body:JSON.stringify({request_id})});
             const ack=await response.json();
-            return [response.status,ack.active,await window.__marvlCancelTest];
+            return [response.status,ack.active,await window.__kyklomaCancelTest];
         }""", key)
         assert result == [200, True, 409], result
 
@@ -155,7 +155,7 @@ def run_pdf(browser, server, refs, expected=None):
         # R50: discover a real revision-bound artifact, not a guessed URL.
         page.keyboard.press('Control+k')
         page.locator('#discovery-filter').select_option('artifact')
-        page.locator('#discovery-query').fill('MarVl Synthetic PDF alpha.pdf')
+        page.locator('#discovery-query').fill('Kykloma Synthetic PDF alpha.pdf')
         result = page.locator('#discovery-results button[data-kind="artifact"]')
         expect(result).to_have_count(1)
         start = time.monotonic()
@@ -174,7 +174,7 @@ def run_pdf(browser, server, refs, expected=None):
         assert ready('left', 1, 150) == [480, 360]
         assert ready('right', 2, 125) == [400, 300]
         denied = page.evaluate('''async refs=>{
-            const post=(ref,token)=>fetch('/api/pdf-preview',{method:'POST',headers:{'Content-Type':'application/json',...(token?{'X-Marvl-Session':session}:{})},body:JSON.stringify({ref,page:1,zoom:100})}).then(r=>r.status);
+            const post=(ref,token)=>fetch('/api/pdf-preview',{method:'POST',headers:{'Content-Type':'application/json',...(token?{'X-Kykloma-Session':session}:{})},body:JSON.stringify({ref,page:1,zoom:100})}).then(r=>r.status);
             return [await post(refs[0],false),await post({...refs[0],blob:'a'.repeat(40)},true),await post(refs[2],true)];
         }''', refs)
         assert denied == [403, 400, 404], denied

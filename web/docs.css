@@ -1,5 +1,5 @@
 /* T007 slice 1 (D099): Documents view, document editor and the Markdown preview. Same
-   palette and controls as the rest of MarVl (app.css); no inline styles (CSP style-src 'self'). */
+   palette and controls as the rest of Kykloma (app.css); no inline styles (CSP style-src 'self'). */
 .docs-head h2{margin-bottom:2px}.docs-intro{margin-top:0;color:var(--k-536d81)}
 .docs-message{margin:4px 0;font-size:.88rem;color:var(--k-815215)}.docs-message:empty{display:none}
 .docs-card{display:grid;gap:8px;padding:10px 12px;margin:10px 0;background:var(--k-f7fafc);border:1px solid var(--line);border-radius:8px}

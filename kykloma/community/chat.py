@@ -1,8 +1,8 @@
-"""The MarVl chat (USER D186, D185): Discord-like categories and text channels, messages under a
+"""The Kykloma chat (USER D186, D185): Discord-like categories and text channels, messages under a
 pseudonym. Pure model: event validation and the fold of an event log into the chat's state. No
 I/O and no network code (S004 P2: how the chat reaches other students is decided later, D185).
 
-The chat is an append-only log of events, so that it can later be replicated between MarVl copies
+The chat is an append-only log of events, so that it can later be replicated between Kykloma copies
 as D184 proposes (every copy folds the same events to the same state). An event is canonical JSON
 
     {"v": 1, "kind": "...", "author": "<32 hex>", "lamport": n, "at": <ms since 1970>, "body": {...}}
@@ -387,7 +387,7 @@ class Chat:
         if m is None or m['deleted'] or self._channel(m['ch']) is None:
             raise Inapplicable('no such message')
         if m['author'] != author:
-            raise Inapplicable('only the author changes a message')  # moderation: MARVL_CHAT.md
+            raise Inapplicable('only the author changes a message')  # moderation: KYKLOMA_CHAT.md
         return m
 
     def _msg_edit(self, eid, b, author, e, seq):

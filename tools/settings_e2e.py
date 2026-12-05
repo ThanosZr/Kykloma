@@ -145,7 +145,7 @@ def session(browser, server, root, first):
         page.locator('#settings-relay').fill('http://relay.example.org')
         page.locator('#settings-save').click()
         expect(page.locator('#settings-status')).to_have_text('The relay route needs an https address.')
-        page.locator('#settings-relay').fill('https://marvl-submit.example.workers.dev')
+        page.locator('#settings-relay').fill('https://kykloma-submit.example.workers.dev')
         page.locator('#settings-license').select_option('CC0-1.0')
         page.locator('#settings-save').click()
         expect(page.locator('#settings-status')).to_have_text('Saved locally')
@@ -171,7 +171,7 @@ def session(browser, server, root, first):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-settings-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-settings-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

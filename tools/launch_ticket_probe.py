@@ -1,13 +1,13 @@
-"""D080 check: what ANOTHER local account can learn from MarVl's browser command line.
+"""D080 check: what ANOTHER local account can learn from Kykloma's browser command line.
 
-Run this as a different, standard account on the same machine while MarVl runs (for
+Run this as a different, standard account on the same machine while Kykloma runs (for
 example a second Windows or macOS user, or `sudo -u <other> python3 -I launch_ticket_probe.py`
 on Linux). It lists Chromium-family processes, reports whether their command lines are
-readable, and for every MarVl launch URL it finds it tries the token it carries, once, as a
+readable, and for every Kykloma launch URL it finds it tries the token it carries, once, as a
 session and as a claim. It prints only booleans, kinds, lengths and HTTP status codes, never
 a token. Expected with D080: `boot` tickets only; 403 as a session; 403 as a claim on Linux
 (owner check), and on other systems a refused or (if the window had not claimed yet) a
-replay that stops MarVl. Expected before D080: kind `session_in_url` and 200.
+replay that stops Kykloma. Expected before D080: kind `session_in_url` and 200.
 """
 import argparse
 import getpass
@@ -38,7 +38,7 @@ def request(port, method, path, token):
     c = http.client.HTTPConnection('127.0.0.1', int(port), timeout=5)
     try:
         c.request(method, path, '{}' if method == 'POST' else None,
-                  {'Host': '127.0.0.1:%s' % port, 'Origin': origin, 'X-Marvl-Session': token, 'Content-Type': 'application/json'})
+                  {'Host': '127.0.0.1:%s' % port, 'Origin': origin, 'X-Kykloma-Session': token, 'Content-Type': 'application/json'})
         response = c.getresponse(); response.read()
         return response.status
     except OSError as error:

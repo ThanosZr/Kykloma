@@ -150,7 +150,7 @@ class API(unittest.TestCase):
             c.close()
 
     def auth(self):
-        return {'X-Marvl-Session': self.s.secret, 'Origin': self.s.origin, 'Content-Type': 'application/json'}
+        return {'X-Kykloma-Session': self.s.secret, 'Origin': self.s.origin, 'Content-Type': 'application/json'}
 
     def test_static_and_headers(self):
         self.assertEqual(self.s.server_address[0], '127.0.0.1')
@@ -167,8 +167,8 @@ class API(unittest.TestCase):
         self.assertEqual(self.req('/api/status')[0], 403)
         self.assertEqual(self.req('/api/status', headers={**self.auth(), 'Origin': 'http://evil.invalid'})[0], 403)
         self.assertEqual(self.req('/api/status', headers={**self.auth(), 'Sec-Fetch-Site': 'cross-site'})[0], 403)
-        self.assertEqual(self.req('/api/status', headers={**self.auth(), 'X-Marvl-Session': 'incorrect'})[0], 403)
-        self.assertEqual(self.req('/api/ready', 'POST', '{}', {'X-Marvl-Session': self.s.secret, 'Content-Type': 'application/json'})[0], 403)
+        self.assertEqual(self.req('/api/status', headers={**self.auth(), 'X-Kykloma-Session': 'incorrect'})[0], 403)
+        self.assertEqual(self.req('/api/ready', 'POST', '{}', {'X-Kykloma-Session': self.s.secret, 'Content-Type': 'application/json'})[0], 403)
         self.assertEqual(self.req('/api/ready', 'OPTIONS', headers=self.auth())[0], 403)
 
     def test_status_version_matches_package(self):
@@ -233,20 +233,20 @@ class LaunchPrivacy(unittest.TestCase):
         self.assertIn('--user-data-dir=a b', args)
         self.assertIn('--app=http://127.0.0.1:1234/', args)
         self.assertNotIn('--no-sandbox', args)
-        self.assertIsNone(find_browser({'MARVL_BROWSER': 'nonexistent-marvl-executable'}))
+        self.assertIsNone(find_browser({'KYKLOMA_BROWSER': 'nonexistent-kykloma-executable'}))
 
     def test_smoke_data_root_only_for_the_smoke_check(self):
         """Iteration 08 review R-14: the startup benchmark gives each sample a fresh data root
-        through MARVL_SMOKE_DATA_ROOT on every platform; only --smoke-browser reads it."""
+        through KYKLOMA_SMOKE_DATA_ROOT on every platform; only --smoke-browser reads it."""
         import tempfile
         with tempfile.TemporaryDirectory() as temp:
             root = str(Path(temp).resolve())
-            self.assertEqual(smoke_data_root({'MARVL_SMOKE_DATA_ROOT': root}, True), Path(root))
-            self.assertIsNone(smoke_data_root({'MARVL_SMOKE_DATA_ROOT': root}, False))  # a normal launch ignores it
+            self.assertEqual(smoke_data_root({'KYKLOMA_SMOKE_DATA_ROOT': root}, True), Path(root))
+            self.assertIsNone(smoke_data_root({'KYKLOMA_SMOKE_DATA_ROOT': root}, False))  # a normal launch ignores it
             self.assertIsNone(smoke_data_root({}, True))
             for bad in ('relative/dir', str(Path(root) / 'missing')):
                 with self.subTest(bad=bad), self.assertRaises(ValueError):
-                    smoke_data_root({'MARVL_SMOKE_DATA_ROOT': bad}, True)
+                    smoke_data_root({'KYKLOMA_SMOKE_DATA_ROOT': bad}, True)
 
     def test_privacy_positive_negative(self):
         self.assertFalse(inspect('kykloma/example.py', b'print(42)'))
@@ -259,12 +259,12 @@ class LaunchPrivacy(unittest.TestCase):
     def test_privacy_relay_source_is_scanned_like_the_rest(self):
         """relay/ (the R58 Worker source, D089) is an allowed root with the same rules: its source
         passes; a key armour, a local secrets file, vendored dependencies or local Workers state are rejected."""
-        self.assertFalse(inspect('relay/marvl-submit/src/relay.js', b'export const a = 1;\n'))
+        self.assertFalse(inspect('relay/kykloma-submit/src/relay.js', b'export const a = 1;\n'))
         armour = ('-' * 5 + 'BEGIN PRIVATE KEY' + '-' * 5 + '\nAAAA\n').encode()
-        for path, data in [('relay/marvl-submit/test/k.js', armour), ('relay/marvl-submit/.dev.vars', b'x'),
-                           ('relay/marvl-submit/.env', b'x'), ('relay/marvl-submit/app.pem', b'x'),
-                           ('relay/marvl-submit/node_modules/x/index.js', b'x'),
-                           ('relay/marvl-submit/.wrangler/state/a.json', b'{}')]:
+        for path, data in [('relay/kykloma-submit/test/k.js', armour), ('relay/kykloma-submit/.dev.vars', b'x'),
+                           ('relay/kykloma-submit/.env', b'x'), ('relay/kykloma-submit/app.pem', b'x'),
+                           ('relay/kykloma-submit/node_modules/x/index.js', b'x'),
+                           ('relay/kykloma-submit/.wrangler/state/a.json', b'{}')]:
             with self.subTest(path=path):
                 self.assertTrue(inspect(path, data))
 

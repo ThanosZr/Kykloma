@@ -8,18 +8,18 @@
 // file manager). (3) ChatGPT: the folder to drag the file from, ready instructions to copy,
 // and the answer pasted back as a Markdown solution. Nothing here sends anything anywhere
 // except the authenticated local API; ChatGPT opens in the system browser on a click.
-const ORG_DRAG = 'application/x-marvl-artifact';
+const ORG_DRAG = 'application/x-kykloma-artifact';
 const ORG_PERIOD = { 'ΚΑΝ': 'regular-unspecified', 'KΑΝ': 'regular-unspecified', 'ΕΠΑΝ': 'resit' }; // repository folders
 const ORG_PERIOD_RAW = { 'regular-unspecified': 'ΚΑΝ', resit: 'ΕΠΑΝ' };
 const orgWords = {
   en: {
     organize: 'Organize', intro: 'Your own order of the course material: names and places of exam files, a folder per course on this computer, and a proposal for the exam repository. Private, on this device.',
-    foldersH: 'Course folders on this computer', foldersP: 'One ordinary folder per course: the exam files you downloaded (with your names and places), your solutions, your attached files, your notes and what the repository has. Copies: the originals stay in MarVl, and files you add or edit there are never deleted or replaced.',
+    foldersH: 'Course folders on this computer', foldersP: 'One ordinary folder per course: the exam files you downloaded (with your names and places), your solutions, your attached files, your notes and what the repository has. Copies: the originals stay in Kykloma, and files you add or edit there are never deleted or replaced.',
     openAll: '📁 Open the course folders', update: '↻ Update all', folder: '📁 Course folder', folderTitle: 'Update this course\'s folder on this computer and open it in the file manager',
     report: '{w} written · {u} unchanged · {r} removed{k}', kept: ' · {n} of yours kept', opened: 'Opened: {p}', busy: 'Working…', failed: 'That did not work. Try again.',
     noFolder: 'No file manager could be opened here.',
     changesH: 'Your changes to exam files ({n})', none: 'No changes yet. Rename a file with ✎ or drag it onto another course, year or period.',
-    proposalH: 'Proposal for the exam repository', proposalP: 'The repository is read-only for MarVl. These commands would apply your changes there; copy them for a maintainer if you want. Nothing is sent.',
+    proposalH: 'Proposal for the exam repository', proposalP: 'The repository is read-only for Kykloma. These commands would apply your changes there; copy them for a maintainer if you want. Nothing is sent.',
     copy: '📋 Copy', copied: 'Copied', copyFailed: 'Copy failed: select the text and copy it.',
     reset: '↺ Undo change', resetAll: 'Remove all changes', confirmAll: 'Remove all your changes to exam files?',
     stale: 'the file changed in the repository since', gone: 'no longer in the repository snapshot', newFolder: 'new course folder in the repository',
@@ -32,17 +32,17 @@ const orgWords = {
     gptOpen: '📁 Open the folder with the file', gptChat: '↗ Open ChatGPT', gptNotCached: 'Download the file first (it is not on this computer yet).',
     modeConvert: 'Convert to Markdown (no solution)', modeSolve: 'Solve, as a Markdown solution', copyPrompt: '📋 Copy the instructions',
     paste: 'ChatGPT\'s answer (Markdown)', create: 'Create the Markdown solution', created: 'Created “{t}”', emptyPaste: 'Paste the answer first.',
-    privacy: 'MarVl sends nothing to ChatGPT: you drag the file and paste the text yourself, under ChatGPT\'s terms.',
+    privacy: 'Kykloma sends nothing to ChatGPT: you drag the file and paste the text yourself, under ChatGPT\'s terms.',
     aiNote: '> From ChatGPT ({mode}), not checked · {date}', aiConvert: 'conversion', aiSolve: 'solution',
   },
   el: {
     organize: 'Οργάνωση', intro: 'Η δική σου τάξη στο υλικό: ονόματα και θέσεις των θεμάτων, ένας φάκελος ανά μάθημα σε αυτόν τον υπολογιστή και πρόταση για το αποθετήριο θεμάτων. Ιδιωτικά, σε αυτή τη συσκευή.',
-    foldersH: 'Φάκελοι μαθημάτων στον υπολογιστή', foldersP: 'Ένας κανονικός φάκελος ανά μάθημα: τα θέματα που κατέβασες (με τα δικά σου ονόματα και θέσεις), οι λύσεις σου, τα αρχεία σου, οι σημειώσεις σου και τι έχει το αποθετήριο. Είναι αντίγραφα: τα πρωτότυπα μένουν στο MarVl, και ό,τι προσθέσεις ή αλλάξεις εκεί δεν σβήνεται ούτε αντικαθίσταται.',
+    foldersH: 'Φάκελοι μαθημάτων στον υπολογιστή', foldersP: 'Ένας κανονικός φάκελος ανά μάθημα: τα θέματα που κατέβασες (με τα δικά σου ονόματα και θέσεις), οι λύσεις σου, τα αρχεία σου, οι σημειώσεις σου και τι έχει το αποθετήριο. Είναι αντίγραφα: τα πρωτότυπα μένουν στο Kykloma, και ό,τι προσθέσεις ή αλλάξεις εκεί δεν σβήνεται ούτε αντικαθίσταται.',
     openAll: '📁 Άνοιγμα φακέλων μαθημάτων', update: '↻ Ενημέρωση όλων', folder: '📁 Φάκελος μαθήματος', folderTitle: 'Ενημέρωση του φακέλου του μαθήματος σε αυτόν τον υπολογιστή και άνοιγμα στον διαχειριστή αρχείων',
     report: '{w} γράφτηκαν · {u} ίδια · {r} αφαιρέθηκαν{k}', kept: ' · {n} δικά σου έμειναν', opened: 'Άνοιξε: {p}', busy: 'Εκτελείται…', failed: 'Δεν έγινε. Δοκίμασε ξανά.',
     noFolder: 'Δεν άνοιξε διαχειριστής αρχείων εδώ.',
     changesH: 'Οι αλλαγές σου στα θέματα ({n})', none: 'Καμία αλλαγή ακόμη. Μετονόμασε ένα αρχείο με ✎ ή σύρε το σε άλλο μάθημα, έτος ή περίοδο.',
-    proposalH: 'Πρόταση για το αποθετήριο θεμάτων', proposalP: 'Το αποθετήριο είναι μόνο για ανάγνωση από το MarVl. Αυτές οι εντολές θα εφάρμοζαν τις αλλαγές σου εκεί· αντέγραψέ τες για έναν maintainer αν θέλεις. Δεν στέλνεται τίποτα.',
+    proposalH: 'Πρόταση για το αποθετήριο θεμάτων', proposalP: 'Το αποθετήριο είναι μόνο για ανάγνωση από το Kykloma. Αυτές οι εντολές θα εφάρμοζαν τις αλλαγές σου εκεί· αντέγραψέ τες για έναν maintainer αν θέλεις. Δεν στέλνεται τίποτα.',
     copy: '📋 Αντιγραφή', copied: 'Αντιγράφηκε', copyFailed: 'Η αντιγραφή απέτυχε: επίλεξε το κείμενο και αντέγραψέ το.',
     reset: '↺ Αναίρεση αλλαγής', resetAll: 'Αφαίρεση όλων των αλλαγών', confirmAll: 'Αφαίρεση όλων των αλλαγών σου στα θέματα;',
     stale: 'το αρχείο άλλαξε στο αποθετήριο από τότε', gone: 'δεν υπάρχει πια στο snapshot του αποθετηρίου', newFolder: 'νέος φάκελος μαθήματος στο αποθετήριο',
@@ -55,7 +55,7 @@ const orgWords = {
     gptOpen: '📁 Άνοιγμα φακέλου με το αρχείο', gptChat: '↗ Άνοιγμα ChatGPT', gptNotCached: 'Κατέβασε πρώτα το αρχείο (δεν είναι ακόμη σε αυτόν τον υπολογιστή).',
     modeConvert: 'Μετατροπή σε Markdown (χωρίς λύση)', modeSolve: 'Λύση, ως λύση Markdown', copyPrompt: '📋 Αντιγραφή οδηγιών',
     paste: 'Η απάντηση του ChatGPT (Markdown)', create: 'Δημιουργία λύσης Markdown', created: 'Δημιουργήθηκε «{t}»', emptyPaste: 'Επικόλλησε πρώτα την απάντηση.',
-    privacy: 'Το MarVl δεν στέλνει τίποτα στο ChatGPT: εσύ σέρνεις το αρχείο και επικολλάς το κείμενο, με τους όρους του ChatGPT.',
+    privacy: 'Το Kykloma δεν στέλνει τίποτα στο ChatGPT: εσύ σέρνεις το αρχείο και επικολλάς το κείμενο, με τους όρους του ChatGPT.',
     aiNote: '> Από ChatGPT ({mode}), μη ελεγμένο · {date}', aiConvert: 'μετατροπή', aiSolve: 'λύση',
   },
 };
@@ -130,7 +130,7 @@ function orgProposal(items, snapshot) {
 }
 function orgProposalText(items, snapshot, when = new Date()) {
   const { moves, gone } = orgProposal(items, snapshot);
-  const lines = ['# MarVl: proposal for ece-ntua-exam-solutions/Problems-Solutions (' + moves.length + ' git mv)', '# snapshot ' + String(snapshot.snapshot || '').slice(0, 12) + ' · ' + when.toISOString().slice(0, 10)];
+  const lines = ['# Kykloma: proposal for ece-ntua-exam-solutions/Problems-Solutions (' + moves.length + ' git mv)', '# snapshot ' + String(snapshot.snapshot || '').slice(0, 12) + ' · ' + when.toISOString().slice(0, 10)];
   for (const m of moves) {
     if (m.created) lines.push('mkdir -p ' + orgQuote(m.to.split('/').slice(0, -1).join('/')) + '  # ' + ow('newFolder'));
     else if (m.to.split('/').slice(0, -1).join('/') !== m.from.split('/').slice(0, -1).join('/')) lines.push('mkdir -p ' + orgQuote(m.to.split('/').slice(0, -1).join('/')));
@@ -152,11 +152,11 @@ function orgPrompt(mode, info, el) {
     ? ['- Μαθηματικά σε LaTeX: $…$ μέσα στο κείμενο και $$…$$ σε δική τους γραμμή (όχι \\( \\) ή \\[ \\]).', '- Πίνακες ως πίνακες Markdown· σχήματα ως [Σχήμα: σύντομη περιγραφή].', '- Ό,τι δεν διαβάζεται γράψε το [δυσανάγνωστο]· μη μαντεύεις.', '- Δώσε μόνο το Markdown, σε ένα code block ```markdown.']
     : ['- Math in LaTeX: $…$ inline and $$…$$ on its own line (not \\( \\) or \\[ \\]).', '- Tables as Markdown tables; figures as [Figure: short description].', '- Write [illegible] for anything you cannot read; do not guess.', '- Answer with the Markdown only, in one ```markdown code block.'];
   if (mode === 'solve') {
-    return [el ? 'Λύσε τα θέματα του συνημμένου αρχείου και γράψε τη λύση σε Markdown για το MarVl.' : 'Solve the exam problems of the attached file and write the solution in Markdown for MarVl.', '', ...head, '',
+    return [el ? 'Λύσε τα θέματα του συνημμένου αρχείου και γράψε τη λύση σε Markdown για το Kykloma.' : 'Solve the exam problems of the attached file and write the solution in Markdown for Kykloma.', '', ...head, '',
       el ? 'Δομή, για κάθε θέμα:' : 'Structure, for each problem:', el ? '## Θέμα N, και μέσα του ### Άσκηση (η εκφώνηση), ### Μεθοδολογία, ### Λύση.' : '## Problem N, with ### Statement, ### Method, ### Solution inside.',
       el ? '- Εξήγησε τα βήματα· στο τέλος κάθε θέματος γράψε σε μία γραμμή τι πρέπει να ελέγξει άνθρωπος.' : '- Explain the steps; end each problem with one line on what a person should check.', ...math].join('\n');
   }
-  return [el ? 'Μετάτρεψε το συνημμένο αρχείο (θέματα εξέτασης) σε Markdown για το MarVl, χωρίς να λύσεις τίποτα.' : 'Convert the attached file (exam problems) to Markdown for MarVl, without solving anything.', '', ...head, '',
+  return [el ? 'Μετάτρεψε το συνημμένο αρχείο (θέματα εξέτασης) σε Markdown για το Kykloma, χωρίς να λύσεις τίποτα.' : 'Convert the attached file (exam problems) to Markdown for Kykloma, without solving anything.', '', ...head, '',
     el ? 'Κανόνες:' : 'Rules:', el ? '- Κράτα το κείμενο όπως είναι, στη γλώσσα του αρχείου.' : '- Keep the text as it is, in the language of the file.',
     el ? '- Ένα θέμα ανά ενότητα: ## Θέμα 1, ## Θέμα 2 …· τα υποερωτήματα ως λίστα (α), (β) …' : '- One problem per section: ## Problem 1, ## Problem 2 …; sub-questions as a list (a), (b) …', ...math].join('\n');
 }

@@ -27,23 +27,12 @@ class BaselineTests(unittest.TestCase):
         self.assertIn("Βάση εφαρμογής", p.stdout)
         self.assertIn("T002", p.stdout)
 
-    def test_old_module_name_still_starts(self):
-        # R1 (D311): `python -m marvl` is a bridge to the same start, so no guide or shortcut breaks.
-        p = subprocess.run([sys.executable, "-X", "utf8", "-m", "marvl", "--status", "--lang", "el"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True, timeout=10)
-        self.assertIn("Βάση εφαρμογής", p.stdout)
-        v = subprocess.run([sys.executable, "-m", "marvl", "--version"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True, timeout=10)
-        self.assertEqual(v.stdout.strip(), kykloma.__version__)
-        import marvl
-        self.assertEqual(marvl.__version__, kykloma.__version__)
-
     def test_package_renamed(self):
-        # R1 (D311): the code lives in kykloma/; marvl/ holds only the two files of the bridge.
+        # R1 (D311): the code lives in kykloma/; D330: R1's bridge under the earlier name is gone.
         self.assertTrue((ROOT / "kykloma" / "__init__.py").is_file())
-        tracked = subprocess.run(["git", "ls-files", "marvl"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-        if tracked:  # a source folder with Git (the CI, a clone)
-            self.assertEqual(sorted(tracked), ["marvl/__init__.py", "marvl/__main__.py"])
         metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         self.assertEqual(metadata["project"]["name"], "kykloma")
+        self.assertEqual(metadata["tool"]["setuptools"]["packages"]["find"]["include"], ["kykloma*"])
 
     def test_invalid_language(self):
         p = subprocess.run([sys.executable, "run.py", "--lang", "invalid"], cwd=ROOT, capture_output=True, timeout=10)
@@ -85,7 +74,7 @@ class BaselineTests(unittest.TestCase):
         names = "ARCHITECTURE DECISIONS_01 NEXT_STEPS OPTIMIZATION PCL_ENGINE_MAP PROJECT_INSTRUCTIONS REQUIREMENTS SOURCES TESTING TOOL_REGISTRY VERSIONS_01 T001_BASELINE T002_FOUNDATION".split()
         for name in names:
             with self.subTest(name=name):
-                self.assertTrue((ROOT / f"docs/MARVL_{name}.md").read_text(encoding="utf-8").startswith("#"))
+                self.assertTrue((ROOT / f"docs/KYKLOMA_{name}.md").read_text(encoding="utf-8").startswith("#"))
 
 
 if __name__ == "__main__":

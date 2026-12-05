@@ -1,4 +1,4 @@
-"""USER D230, D231: the PDF renderer's packages installed from inside MarVl, and Chromium's
+"""USER D230, D231: the PDF renderer's packages installed from inside Kykloma, and Chromium's
 viewer as a fallback on a click. No network: pip is replaced by a fake process here; the REAL
 install runs in tools/pdf_runtime_e2e.py (Portable WASM workflow, three runners)."""
 import http.client
@@ -222,7 +222,7 @@ class PathTests(unittest.TestCase):
             with self.subTest(worker):
                 code = runpy.run_path(str(ROOT / 'kykloma/api' / worker), run_name='not_main')
                 path = [own, stdlib]
-                with patch.dict(os.environ, {'MARVL_PDF_PATH': os.pathsep.join([a, 'relative', b])}), \
+                with patch.dict(os.environ, {'KYKLOMA_PDF_PATH': os.pathsep.join([a, 'relative', b])}), \
                         patch.object(sys, 'path', path):
                     code['use_path']()
                 self.assertEqual(path, [own, a, b, stdlib])  # absolute folders only
@@ -298,7 +298,7 @@ class RouteTests(unittest.TestCase):
             c.close()
 
     def auth(self):
-        return {'X-Marvl-Session': self.s.secret, 'Origin': self.s.origin, 'Content-Type': 'application/json'}
+        return {'X-Kykloma-Session': self.s.secret, 'Origin': self.s.origin, 'Content-Type': 'application/json'}
 
     def test_install_route_accepts_the_packages(self):
         self.assertEqual(self.req('/api/ready', 'POST', '{}', self.auth())[0], 200)
@@ -321,7 +321,7 @@ class RouteTests(unittest.TestCase):
         ref = {'snapshot': 'a' * 64, 'path': '1o/Θέμα 1.pdf', 'blob': 'b' * 40}
         body = json.dumps({'ref': ref})
         with patch('kykloma.api.pdf_http.renderer_missing', return_value=None):
-            self.assertEqual(self.req('/api/pdf-external', 'POST', body, self.auth())[0], 409)  # MarVl's renderer works
+            self.assertEqual(self.req('/api/pdf-external', 'POST', body, self.auth())[0], 409)  # Kykloma's renderer works
         with patch('kykloma.api.pdf_http.renderer_missing', return_value='runtime'), \
                 patch('kykloma.api.pdf_http.pdf_bytes', return_value=self.pdf):
             self.assertEqual(self.req('/api/pdf-external', 'POST', body, {'Origin': self.s.origin, 'Content-Type': 'application/json'})[0], 403)
@@ -335,7 +335,7 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(data, self.pdf)
         self.assertEqual(headers['Content-Type'], 'application/pdf')
         self.assertEqual(headers['Content-Disposition'], "inline; filename*=UTF-8''%CE%98%CE%AD%CE%BC%CE%B1%201.pdf")
-        self.assertIn("default-src 'none'", headers['Content-Security-Policy'])  # MarVl's CSP: Chromium's viewer still shows it
+        self.assertIn("default-src 'none'", headers['Content-Security-Policy'])  # Kykloma's CSP: Chromium's viewer still shows it
         self.assertEqual(headers['Cache-Control'], 'no-store')
         self.assertNotIn('Accept-Ranges', headers)
         self.assertEqual(self.req(url, headers={'Sec-Fetch-Site': 'cross-site'})[0], 403)  # not from another site

@@ -16,7 +16,7 @@ BM25 (title weighted over body). When a word is not in the vocabulary of the sco
 the closest indexed word is suggested (difflib, bounded candidate set).
 
 Nothing leaves the device: results go only to the session's own window, and the private
-part of the index exists only in memory while MarVl runs. If this Python's SQLite lacks
+part of the index exists only in memory while Kykloma runs. If this Python's SQLite lacks
 FTS5, the same contract is served by a bounded linear scan.
 
 T007 slice 6 (USER D129, design D131): the exam files are indexed under the person's own

@@ -28,10 +28,8 @@ browser-profile/
 # Explicitly installed, digest-pinned renderer and accompanying notices.
 *.wasm
 kykloma/api/pdfium-notices/
-# R1 (D311): the same, left by a source folder from before the rename; moved on the next start (kykloma/legacy.py).
-marvl/api/pdfium-notices/
 
-# Contribution relay (relay/marvl-submit, R58): dependencies, local Workers state, local secrets.
+# Contribution relay (relay/kykloma-submit, R58): dependencies, local Workers state, local secrets.
 node_modules/
 .wrangler/
 .dev.vars*
@@ -39,5 +37,3 @@ node_modules/
 # USER D230: the PDF renderer's packages, installed by the PDF viewer's button (pip --target).
 kykloma/api/pdf-runtime/
 kykloma/model-runtime/
-marvl/api/pdf-runtime/
-marvl/model-runtime/

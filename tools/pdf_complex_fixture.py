@@ -97,7 +97,7 @@ def truetype():
     fmt4 += b''.join(struct.pack('>H', d) for _, _, d in segs)
     fmt4 += b'\0\0' * len(segs)
     tables[b'cmap'] = struct.pack('>HHHHIHHI', 0, 2, 1, 0, 20, 3, 0, 20 + len(fmt0)) + fmt0 + fmt4
-    names = [(1, 'MarVl Synthetic'), (2, 'Regular'), (4, 'MarVl Synthetic'), (6, 'MarVlSynthetic')]
+    names = [(1, 'Kykloma Synthetic'), (2, 'Regular'), (4, 'Kykloma Synthetic'), (6, 'KyklomaSynthetic')]
     strings = b''.join(s.encode('utf-16-be') for _, s in names)
     records, pos = b'', 0
     for nid, s in names:
@@ -172,7 +172,7 @@ def cff():
                    200, -550, 'rmoveto', 0, 350, 400, 0, 0, -350, 'rlineto', 'endchar'),
         charstring(900, 100, 0, 'rmoveto', 700, 0, -350, 700, 'rlineto', 'endchar'),
     ]
-    header, name = b'\x01\x00\x04\x01', _index([b'MarVlCFF'])
+    header, name = b'\x01\x00\x04\x01', _index([b'KyklomaCFF'])
     string_index, gsubrs = _index(strings), _index([])
     charset = b'\x00' + struct.pack('>HHH', 391, 392, 393)  # format 0: SIDs of glyphs 1..3
     cs_index = _index(charstrings)
@@ -286,7 +286,7 @@ def _raw_stream(data, attrs):
 
 TO_UNICODE = ('/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n'
               '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'
-              '/CMapName /MarVl-Synthetic-UCS def /CMapType 2 def\n'
+              '/CMapName /Kykloma-Synthetic-UCS def /CMapType 2 def\n'
               '1 begincodespacerange <0000> <FFFF> endcodespacerange\n'
               '3 beginbfchar <0001> <0391> <0002> <03A9> <0003> <0394> endbfchar\n'
               'endcmap CMapName currentdict /CMap defineresource pop end end\n').encode()
@@ -294,7 +294,7 @@ TO_UNICODE = ('/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n'
 PAGE1 = b'''0 g BT /TT 40 Tf 20 160 Td (ABC) Tj ET
 0.8 0 0 rg BT /CF 40 Tf 20 100 Td (ABC) Tj ET
 0 0 0.8 rg BT /T0 40 Tf 20 40 Td <000100020003> Tj ET
-0 g BT /He 22 Tf 160 165 Td (MarVl 2027) Tj ET
+0 g BT /He 22 Tf 160 165 Td (Kykloma 2027) Tj ET
 BT /Ti 26 Tf 160 105 Td (Exam) Tj ET
 BT /Co 20 Tf 160 45 Td (A3/A4) Tj ET'''
 
@@ -343,13 +343,13 @@ def fixture():
     objects[7] = b'<< /Type /Page /Parent 2 0 R ' + box + b' /Contents 12 0 R /Resources << /XObject << /Fm 32 0 R >> >> >>'
     for number, content in zip(range(8, 13), (PAGE1, PAGE2, PAGE3, PAGE4, PAGE5)):
         objects[number] = _stream(content)
-    objects[13] = b'<< /Type /Font /Subtype /TrueType /BaseFont /MarVlSynthetic /FirstChar 65 /LastChar 67 /Widths [900 900 900] /FontDescriptor 14 0 R >>'
-    objects[14] = descriptor % (b'MarVlSynthetic', b'FontFile2', 19)
-    objects[15] = (b'<< /Type /Font /Subtype /Type1 /BaseFont /MarVlCFF /FirstChar 65 /LastChar 67 /Widths [900 900 900] '
+    objects[13] = b'<< /Type /Font /Subtype /TrueType /BaseFont /KyklomaSynthetic /FirstChar 65 /LastChar 67 /Widths [900 900 900] /FontDescriptor 14 0 R >>'
+    objects[14] = descriptor % (b'KyklomaSynthetic', b'FontFile2', 19)
+    objects[15] = (b'<< /Type /Font /Subtype /Type1 /BaseFont /KyklomaCFF /FirstChar 65 /LastChar 67 /Widths [900 900 900] '
                    b'/Encoding << /Type /Encoding /Differences [65 /sq /ring /tri] >> /FontDescriptor 16 0 R >>')
-    objects[16] = descriptor % (b'MarVlCFF', b'FontFile3', 20)
-    objects[17] = b'<< /Type /Font /Subtype /Type0 /BaseFont /MarVlSynthetic /Encoding /Identity-H /DescendantFonts [18 0 R] /ToUnicode 33 0 R >>'
-    objects[18] = (b'<< /Type /Font /Subtype /CIDFontType2 /BaseFont /MarVlSynthetic /CIDSystemInfo << /Registry (Adobe) '
+    objects[16] = descriptor % (b'KyklomaCFF', b'FontFile3', 20)
+    objects[17] = b'<< /Type /Font /Subtype /Type0 /BaseFont /KyklomaSynthetic /Encoding /Identity-H /DescendantFonts [18 0 R] /ToUnicode 33 0 R >>'
+    objects[18] = (b'<< /Type /Font /Subtype /CIDFontType2 /BaseFont /KyklomaSynthetic /CIDSystemInfo << /Registry (Adobe) '
                    b'/Ordering (Identity) /Supplement 0 >> /FontDescriptor 14 0 R /DW 900 /W [1 [900 900 900]] /CIDToGIDMap /Identity >>')
     objects[19] = _stream(tt, b'/Length1 ' + str(len(tt)).encode())
     objects[20] = _stream(cf, b'/Subtype /Type1C')

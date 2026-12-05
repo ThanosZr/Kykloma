@@ -14,7 +14,7 @@ from kykloma.api.pdf_process import RenderCancelled, RenderTimeout, supervise
 MAX_PDF = 32 * 1024 * 1024
 MAX_PNG = 32 * 1024 * 1024
 PNG = b'\x89PNG\r\n\x1a\n'
-DIAGNOSTICS = 'MARVL_PDF_DIAGNOSTICS'
+DIAGNOSTICS = 'KYKLOMA_PDF_DIAGNOSTICS'
 MAX_RECORD = 512
 STAGES = frozenset('runtime artifact arguments compiled_input input compile import engine instantiate guest png output'.split())
 ERRORS = frozenset('Trap WasmtimeError ExitTrap ValueError MemoryError OSError TypeError KeyError IndexError '
@@ -84,7 +84,7 @@ def renderer_missing(platform=None, version=None, find=None, library=None, asset
     pdfium.wasm, `python -m tools.install_pdf_wasm`) or 'runtime_asset'. Linux: 'runtime'
     (pypdfium2 and Pillow) or 'seccomp' (the system libseccomp). Elsewhere: 'platform'.
     A render that fails with everything installed is the document's or the renderer's limit.
-    `runtime` (USER D230): whether MarVl's own folder holds the pinned packages, installed by the
+    `runtime` (USER D230): whether Kykloma's own folder holds the pinned packages, installed by the
     viewer's button (kykloma.api.pdf_runtime); either place counts."""
     import importlib.metadata
     import importlib.util
@@ -150,7 +150,7 @@ def validate_parameters(data, page, zoom):
 
 
 def render(data, page, zoom, cancelled=lambda: False, compiled_cache=None, diagnostics=None, portable=None):
-    """`diagnostics` (default: MARVL_PDF_DIAGNOSTICS=1) adds redacted failure categories.
+    """`diagnostics` (default: KYKLOMA_PDF_DIAGNOSTICS=1) adds redacted failure categories.
     `portable=True` is a developer override that runs the portable worker on Linux for
     local reproduction; production callers never pass it."""
     validate_parameters(data, page, zoom)
@@ -221,7 +221,7 @@ def _run_worker(args, data, cancelled, compiled_cache, diagnostics, portable, li
     """Run one sandboxed worker with `args` on `data`; its stdout (at most `limit` bytes)."""
     from kykloma import packaged
     if packaged():
-        # sys.executable is MarVl itself there: never spawn it as a worker (T014-A).
+        # sys.executable is Kykloma itself there: never spawn it as a worker (T014-A).
         raise OSError('no PDF renderer in this packaged build')
     if portable not in (None, True):
         raise ValueError('the override can only select the portable worker')

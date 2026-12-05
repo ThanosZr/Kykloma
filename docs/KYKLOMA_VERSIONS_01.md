@@ -1,0 +1,112 @@
+# Kykloma · Εκδόσεις και κατάσταση εργασίας · Μέρος 1
+
+## KYKLOMA-S000 · 26/11/2026 · Οργάνωση
+**Docs v0.1; software version: none.** Reviewed CAD/project management examples, PCL decisions sample and portions of both source archives. ZIP SHA-256 and scope in SOURCES. Prior read-only GitHub inspection of mplas tree (tree SHA 9bea57bf6ed1a4a4772afa76c979449bb9ca0575, revalidate T001). Proposed private `ThanosZr/M-KyKloMA` lookup returned 404: existence/access unconfirmed. No repo creation, branch, commit, push, CI, software implementation or code tests performed in this turn. No upstream modifications.
+
+Delivered eight KYKLOMA docs: instructions, requirements, architecture, next steps, decisions, sources, testing, versions. They are initial proposed specifications and user requirements, not completed software. No project attachment update or Git persistence claimed. User can upload documents; Git becomes authoritative after T001.
+
+Next: T001, see KYKLOMA_NEXT_STEPS. Repository creation/access and explicit branch write authorization are required. The user can use the prepared handoff prompt.
+
+## Entry template
+```
+KYKLOMA-Sxxx · date · task(s) · model actually selected if known
+Repo / visibility / base branch / exact base SHA / previous certification:
+Working branch / parent / remote HEAD before and after:
+Software version / docs version:
+Scope / changed files / explicit exclusions:
+Local execution: commands, environment, pass/fail/skip, logs:
+GitHub CI: run ID, URL, SHA, required jobs, status/conclusion:
+Privacy/licensing: actual checks, results, blockers:
+Benchmarks: dataset, hardware, p50/p95/peak memory; or not applicable:
+Verified capabilities vs untested/mocked/deferred:
+New decisions / unresolved decisions / optimization candidates:
+Next task and required sources:
+Exact continuation prompt:
+```
+Do not record the same CI result as certifying a new commit. Avoid a self-referential SHA: use final chat handoff or a separate clearly identified status record.
+## KYKLOMA-S001 · 26/11/2026 · Αναθεώρηση προδιαγραφών
+Docs v0.2, software version: none. Explicit user requirements for Chromium app-mode, Git-free GUI read/write, organised Forum tab, unified editor tools, in-app guides, separate LaTeX repository. Re-read existing eight docs and PCL `engine/appwin.py` from uploaded ZIP. Updated all eight docs with requirements, architecture, decisions, task gates, source and test additions. LaTeX repo not yet provided; Forum embedding not tested. No Python implementation, code tests, Git changes, CI or project attachment update. T001 still next; repository access previously unconfirmed (not rechecked in S001).
+## KYKLOMA-S002 · 26/11/2026 · Source/engine specification
+Docs v0.3, software version none. Read PCL source archive selected architecture, launcher, pool/worker contracts, window/CI/benchmark files. Read-only GitHub LaTeX repo inspection at commit `1d9012af5b38a74912de7bbb457df0c6ead85eb9`: compiler, MIT license, workflow, recorded 19/19 historical tests. No new runtime test, performance benchmark, code port, CI or Git changes. Updated eight original docs and added PCL engine map and optimization register. T001 remains next; Kykloma repo access not rechecked in S002. No Project File replacement claimed. Proposed scheduler and integration design not implemented; sandbox/permissions/license details pending.
+## KYKLOMA-S003 · 26/11/2026 · Unified Tools & Materials
+Docs v0.4; software version none. Re-read v0.3 docs plus corrected source-links file, preserved repository URLs. User broadened scope to all relevant educational tools/materials. Added R26–R28, D035–D038, registry, staged T016–T020 proposals and earlier registry gates. Read-only owner repository listing confirmed additional repository names, not features/rights; no full inventory of inaccessible sources. No app implementation, Git mutation, tests/CI or Project attachment update. T001 remains next; repository access not rechecked in S003.
+
+## KYKLOMA-T001 · 26/11/2026 · Repository baseline
+Software 0.1.0; v0.4 seed plus T001 amendments. Private repo verified; initial main ee01a668e633cbac6faa15280d4edec543a5a2e9; target lab-kykloma-0.1.0-baseline. Read-only source review, snapshot metadata, synthetic fixture, 13 reserved namespaces, CLI, tests, CI. Local Linux Python 3.13.5: 8/8 unit tests, compileall and four CLI smoke invocations passed. No imported code or assets; no runtime source tests. Remote SHA/CI not yet certified in this commit; final handoff records actual results. T002 blocked until certification.
+
+## KYKLOMA-T001 addendum · 26/11/2026
+Documentation only; software remains 0.1.0. Original baseline `44e905ca8ea5197867bcff2e6cf4e2592c40e79f` CI run 45789834689 completed with four successful jobs. Added course reference requirements for Flow Map and Exam Atlas (D042/D043); no code or data import. New documentation HEAD requires its own CI verification; T002 not started.
+
+## KYKLOMA-S004 · 26/11/2026 · Personal-first design revision
+Design only; no new code or software version. Read user addendum and compared authoritative T001 docs and actual candidate T002 blobs. Live branch lab-kykloma-0.2.0-foundation still at 1433fa1533e9f83e67463142c4b6cb3aae9a776b; run 45801332514 success for baseline only; candidate implementation tree 1494abb331b8f29280e3f64c78d48f822d02e3d1 uncommitted. Prior T002 evidence recorded 21 local tests with one baseline test not run, browser readiness blocked; no new local runtime or CI executed for S004. Updated requirements, architecture, active roadmap, decisions, testing, sources, project instructions, registry and optimization in a revised candidate tree; no branch move, main or reference repo write. S004 needs incorporation and actual privacy/full regression/CI gate in T002 final commit. T003 remains blocked until T002 certification; then include catalogue + planner/portable schema design per S004. No public deployment or actual sharing. See D044–D052/R29–R39 and T006 substeps.
+
+## KYKLOMA-T002 continuation · 26/11/2026
+Software candidate 0.2.0, source recovered from tree cd328ff236fb609b855d612b607aa5cfa0137055 without reimplementation. T001 base 1433fa1533e9f83e67463142c4b6cb3aae9a776b, run 45790682308 reconfirmed. Local rerun: 21/21 executed tests, syntax/CLI/JS passed, 29-file Python privacy scan passed; full Git doc/path and pattern review; local actual Chromium readiness failed in sandbox. See T002_FOUNDATION for benchmark and limitations. This commit is an implementation candidate until full CI is checked. No T003 implementation, reference writes or Mobile Lite deployment. Main integration explicitly authorized subsequently, conditional on certification, without force push.
+
+## v0.3.0 candidate — T003
+
+Branch lab-kykloma-0.3.0-catalogue, based on certified v0.2.0. Implementation, source revisions, scope, tests and pending certification in [KYKLOMA_T003_CATALOGUE.md](KYKLOMA_T003_CATALOGUE.md). Record final HEAD and CI from GitHub handoff; no main merge authorized.
+
+## KYKLOMA-S005 · 26/11/2026
+Documentation-only extension of S004 requested by user: personal exam schedule calendar/reminder export. No feature implementation, runtime tests, deployment, main change or certification. T003 candidate remains pending; continue from latest tree recorded in handoff.
+
+## KYKLOMA-T003 recovery · 26/11/2026
+v0.3.0 candidate, exact original tree 9a88b261122069f6efc44de7db67252be9cc90e0, base 940404953103b5ea6ece82c1b8921c91b54c6f6f (run 45819445562). Local original 34/34, JS 20/20, 58 files privacy scan zero rejects; API status version correction and new loopback test bring Python to 35/35, compileall/JS syntax/CLI smoke pass. S004/S005/S006 retained as roadmap. Source audit and remaining limitations in T003_CATALOGUE; exetastiki.com benchmark requested but inaccessible, no unsupported feature claims. Final CI and full historical reconciliation not yet certified. No main merge, upstream writes, planner GUI, Mobile Lite or public release. Exact final HEAD and CI evidence in handoff, not in this self-referential record.
+
+## KYKLOMA-S006/S007 · 26/11/2026
+S006 configurable workspace and S007 exam-first experience, problem-level progress/topic facets, Forum integration, student usefulness ratings and interactive sky visual documented in existing requirements/roadmap/architecture/testing/optimization. Logged-in external screenshots inspected visually; no screenshots, account identifiers or external code copied. No implementation of these later features, no public release or reference repo writes. T003 final gate remains pending; exact HEAD and CI are reported in handoff.
+
+S007 extension (USER): simultaneous problem/solution views, categorized favorites and recommendations based on selected courses and solution ratings; R46-R48 and D059, planned only. No GUI, storage or ranking runtime implemented in T003.
+
+## KYKLOMA-T004 certification / T005 candidate · 26/11/2026
+T004 HEAD 3afaf4016a91e06d5b21c01e9421f09f9fa6a6ad, tree f6721f707c7ebec0f66c9db5a696f74212abd707, foundation CI 45843242820 4/4 reverified. T005 v0.5.0 on lab-kykloma-0.5.0-sync; 19/19 targeted local tests, compileall, actual outbound checker, exact tested code blob comparison. Full foundation and live public runtime CI pending final HEAD. Scope, evidence and blockers in KYKLOMA_T005_SYNC.md. No main or upstream writes, no GUI/Mobile Lite/Forum/Calendar.
+
+## KYKLOMA-T006-A internal A1 candidate · 26/11/2026
+Branch lab-kykloma-0.6.0-shell; certified parent 1011401012caa2c6712727caffab462d59cf0011, Foundation CI 45845508322 and live sync CI 45845508313. Partial checkpoint, no version bump or certification claim. See KYKLOMA_T006_A.md for actual scope, tests, limitations and A2-A4 gates. No main or upstream changes. Exact new HEAD and CI in handoff.
+
+
+## T006-A3 PDF viewer integration candidate
+See KYKLOMA_T006_A3_VIEWER.md. Actual local targeted tests and privacy evidence; full new HEAD certification and real browser benchmarks pending. Package remains 0.5.0; no main/upstream writes.
+
+## 27/11/2026 — T006 Work integrated candidate (not a release)
+Active development on `lab-kykloma-0.6.0-shell`, base fa96b8fcd5b7b934fed836af3fdeb0a388588b25. Work Mode, SOL / Extra High, no subagents. See `KYKLOMA_T006_WORK_CANDIDATE.md`. No version bump: still 0.5.0; exact candidate commit/tree/CI and open gates must be reported by handoff.
+
+## 27/11/2026 — UX/discovery roadmap amendment (documentation only)
+Base verified code HEAD d39d78674a421041d1de7ca294a7753585b1bbb5; tree cfa6a96870675f953f01cdfd3c7b3b5b16a44965; Foundation 45935757472 4/4, Browser 45935757556 success, Portable 45935757537 3/3. User expanded the active UX plan and provided both indicative bot ZIPs as Project Files; see KYKLOMA_UX_SEARCH_GUIDANCE.md. No executable code, dependency, runtime version or public/upstream deployment change; package remains 0.5.0. Documentation HEAD and its CI must be reported separately. Physical R49 gate remains open.
+## T006-A iteration 02 candidate · 27/11/2026
+Software remains 0.5.0. Base 8ca08c12 exact CI green; R49 owner-acknowledged return and R50 initial public lexical discovery/help candidate. Added local and CI tests; exact final certification and physical acceptance outstanding. Evidence: KYKLOMA_T006_WORK_ITERATION_02.md. No main/upstream write or next task started.
+
+## T006-A iteration 03 candidate · 27/11/2026
+Software remains 0.5.0. Base b7c0a75f exact CI green; grouped R50 public artifact discovery, original interface and explicit Forum guide, native child raster lifecycle test, embedded fidelity probe and repeated startup acceptance. See KYKLOMA_T006_WORK_ITERATION_03.md. Exact candidate certification pending, physical gates retained. No main/upstream change.
+
+## T006-A iteration 04 candidate · 27/11/2026
+Software remains 0.5.0. Base f62357b (Browser CI failed on the live network step). Candidate: CI decoupled from the live API, layout schema v4 (R41/R49 card model), D064 single-realm separate windows (NativeApp behind a flag). Local evidence in KYKLOMA_T006_WORK_ITERATION_04.md; exact HEAD and CI in handoff. No main/upstream change.
+
+## T006-A iteration 05 candidate · 27/11/2026
+Software remains 0.5.0. Base 9f83183 (D069 rewrite of d631c1c, identical tree). Candidate: R49 re-check automation, OPT-030 long session and renderer-retention fixes, move-during-decode fix, cross-platform process-tree sampler and portable stress, complex PDF fidelity (native/WASM), OPT-001 first-start probe. See KYKLOMA_T006_WORK_ITERATION_05.md; exact HEAD and CI in the evidence commit/handoff.
+
+## T006-A iteration 06 candidate · 27/11/2026
+Software remains 0.5.0. Base 8c1b781. Candidate: Windows separate-window failures diagnosed (not popup blocking: listen backlog refusals), backlog 64 (D072), main-realm readiness check (D071), portable worker diagnostic mode (D073), 500-cycle long session. See KYKLOMA_T006_WORK_ITERATION_06.md; exact HEAD and CI in the handoff.
+
+## T006-A iteration 07 candidate · 27/11/2026
+Software remains 0.5.0. Base 20201f3. Candidate: OPT-030 memory attribution per process role (D075), proposed WebUI omnibox switch (D076, not applied), exam-scan fidelity classes (D077), Windows/macOS real startup step; CI manual only (USER D079) after the private Actions allowance was exhausted (D078). See KYKLOMA_T006_WORK_ITERATION_07.md; exact HEAD and the manual CI in the handoff.
+
+## T007 slice 4 candidate · 28/11/2026 (lab-kykloma-0.8.0-studio)
+Software remains 0.5.0. Base 7ed39bd. Candidate: course map in the left panel and large map (D121), private organization of the exam files with drag and drop and a `git mv` proposal (D122), course folders on the disk (D123), ChatGPT handoff (D124), course ↔ Forum mapping with an (empty) reviewed default table and pasted lines (D126). See KYKLOMA_T007_SLICE_04.md; exact HEAD in the handoff; CI pending (D079).
+
+## T007 slice 5 candidate · 28/11/2026 (lab-kykloma-0.8.0-studio)
+Software remains 0.5.0. Base 6468647. Candidate: comments on PDF pages with points, overview and course folder copies (D127). See KYKLOMA_T007_SLICE_05.md; exact HEAD in the handoff; CI pending (D079).
+
+## T007 slice 6 candidate · 28/11/2026 (lab-kykloma-0.8.0-studio)
+Software remains 0.5.0. Base 9aef3d2. Candidate: search and Navigator with the person's names and places of exam files, PDF comments in the search (D131); CI on push again (USER D129) and the first run's fixes (D130). See KYKLOMA_T007_SLICE_06.md; HEAD `6c3539d`, push CI green (Foundation 46154712356, WASM 46154712297, Desktop browser 46154712343). (Entry added in slice 7.)
+
+## T007 slice 7 candidate · 28/11/2026 (lab-kykloma-0.8.0-studio)
+Software remains 0.5.0. Base 6c3539d. Candidate: comments on images with turning, search and course folders (D133); Forum board search finding (D134). See KYKLOMA_T007_SLICE_07.md; exact HEAD and push CI in the handoff.
+
+## T007 slice 8 candidate · 29/11/2026 (lab-kykloma-0.9.0-workflow)
+Software remains 0.5.0. Base 41e5156 (T008/T009 slice 1 and the sandbox guide). Candidate: the missing Markdown Studio commands — find and replace (D145), Markdown → LaTeX (D146), source ↔ preview/PDF with SyncTeX (D147), equation image → LaTeX through ChatGPT with the local engine measured for size only (D149); findings D148. See KYKLOMA_T007_SLICE_08.md; exact HEAD and push CI in the handoff.
+
+## Checks per piece, part 1 · 29/11/2026 (lab-kykloma-0.9.0-workflow)
+Software remains 0.5.0. Base 8cb4fc0 (T007 slice 8). Candidate: the detailed checks of D093 for R56, T007 slices 1–8 and T008/T009 slice 1 with their fixes (D151–D158) and the request harness `tools/api_fuzz.py`. See KYKLOMA_PIECE_CHECKS_01.md; exact HEAD in the handoff (delivered as a bundle: the session had no push access, D150).
+## Checks per piece, part 2 · 29/11/2026 (lab-kykloma-0.9.0-workflow)
+Software remains 0.5.0. Base 0a56f8a (part 1, which the session pushed itself: not a bundle, D159). Candidate: the checks of T006-A iterations 4–10 with their fixes (D160, D161, D163), the gating Forum window download step (D162) and the harness's claims round. See KYKLOMA_PIECE_CHECKS_02.md; exact HEAD and CI in the handoff.

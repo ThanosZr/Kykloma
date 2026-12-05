@@ -22,7 +22,7 @@ class PlannerHTTPTests(unittest.TestCase):
                         conn = http.client.HTTPConnection('127.0.0.1', s.server_port, timeout=3)
                         headers = {}
                         if auth:
-                            headers['X-Marvl-Session'] = s.secret
+                            headers['X-Kykloma-Session'] = s.secret
                         if origin:
                             headers['Origin'] = s.origin
                         if body is not None:

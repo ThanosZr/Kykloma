@@ -8,7 +8,7 @@
   files that are in the local cache (with the person's names and places), their solutions
   (the files of each document and its last PDF), their own attached files, their planner
   notes, and what the repository has for the course. It is a copy made on request: the
-  originals stay in MarVl's private store and public cache. MarVl writes and removes only
+  originals stay in Kykloma's private store and public cache. Kykloma writes and removes only
   files it wrote itself and that are unchanged since (a manifest with their SHA-256); a file
   the person added or edited there is never deleted or replaced.
 """
@@ -21,18 +21,19 @@ import unicodedata
 from pathlib import Path
 from threading import RLock
 
+from kykloma import legacy
 from kykloma.core.organize import CURRENT_ID, PERIODS, default_value, validate
 from kykloma.library import Library, RevisionConflict, default_root, directory
 from kykloma.portable import UUID, match
 
 BASE_NAME = 'Μαθήματα'
-MANIFEST = '.marvl-folders.json'
+MANIFEST = '.kykloma-folders.json'
 MAX_FILES = 20000
 MAX_BYTES = 2 * 1024 * 1024 * 1024
 BAD = re.compile(r'[<>:"/\\|?*\x00-\x1f\x7f]+')
 RESERVED = re.compile(r'(?i)(?:con|prn|aux|nul|com[0-9]|lpt[0-9])')
 PERIOD_NAMES = {'ΚΑΝ': 'ΚΑΝ', 'KΑΝ': 'ΚΑΝ', 'ΕΠΑΝ': 'ΕΠΑΝ'}
-README = """Αυτός ο φάκελος φτιάχτηκε από το MarVl («Φάκελοι μαθημάτων»).
+README = """Αυτός ο φάκελος φτιάχτηκε από το Kykloma («Φάκελοι μαθημάτων»).
 
 Ένας φάκελος ανά μάθημα, ανά εξάμηνο:
   Θέματα/<έτος>/<περίοδος>/   τα θέματα του αποθετηρίου που έχεις κατεβάσει, με τα δικά σου ονόματα και θέσεις
@@ -42,12 +43,12 @@ README = """Αυτός ο φάκελος φτιάχτηκε από το MarVl (�
   Σημειώσεις.md                οι σημειώσεις του planner για το μάθημα
   Repo.md                      τι έχει το αποθετήριο για το μάθημα
 
-Είναι αντίγραφα: τα πρωτότυπα μένουν στο MarVl. Μπορείς να σύρεις ένα αρχείο από εδώ σε άλλο
-πρόγραμμα (π.χ. στο ChatGPT). Το MarVl ενημερώνει μόνο αρχεία που έγραψε το ίδιο και δεν άλλαξαν·
+Είναι αντίγραφα: τα πρωτότυπα μένουν στο Kykloma. Μπορείς να σύρεις ένα αρχείο από εδώ σε άλλο
+πρόγραμμα (π.χ. στο ChatGPT). Το Kykloma ενημερώνει μόνο αρχεία που έγραψε το ίδιο και δεν άλλαξαν·
 ό,τι προσθέσεις ή αλλάξεις εδώ δεν σβήνεται και δεν αντικαθίσταται.
 
-This folder was made by MarVl ("Course folders"): one folder per course with your exam files,
-solutions, attached files, comments on PDFs and images, planner notes and what the repository has. They are copies; MarVl only
+This folder was made by Kykloma ("Course folders"): one folder per course with your exam files,
+solutions, attached files, comments on PDFs and images, planner notes and what the repository has. They are copies; Kykloma only
 updates or removes files it wrote and that are unchanged, never files you added or edited.
 """
 
@@ -246,7 +247,7 @@ class CourseFolders:
                     rel = '/'.join(safe_name(p, 120) for p in f['path'].split('/'))
                     out[folder + '/' + rel] = (lambda doc=d['id'], p=f['path']: (self.documents.folder / doc / p).read_bytes())
                 if d['pdf']:
-                    out[folder + '/' + safe_name(d['title'], 80, 'λύση') + '.pdf'] = (lambda doc=d['id']: (self.documents.folder / doc / '.marvl' / 'last.pdf').read_bytes())
+                    out[folder + '/' + safe_name(d['title'], 80, 'λύση') + '.pdf'] = (lambda doc=d['id']: (legacy.hidden(self.documents.folder / doc) / 'last.pdf').read_bytes())
             used_files = set()
             for a in (a for a in attachments if a['course_id'] == cid):
                 stored = self.inbox.store / a['sha256']
@@ -266,7 +267,7 @@ class CourseFolders:
     # -------------------------------------------------------------- writing
     def _manifest(self):
         try:
-            value = json.loads((self.base / MANIFEST).read_text(encoding='utf-8'))
+            value = json.loads(legacy.moved(self.base / MANIFEST, self.base / legacy.FOLDERS_MANIFEST).read_text(encoding='utf-8'))
             files = value.get('files') if type(value) is dict else None
             return {k: v for k, v in files.items() if type(k) is str and type(v) is str} if type(files) is dict else {}
         except (OSError, ValueError):
@@ -290,7 +291,7 @@ class CourseFolders:
                 if parent.is_symlink():
                     raise ValueError('a link in the course folders')
                 parent.mkdir(exist_ok=True)
-        part = path.with_name('.' + path.name + '.marvl-part')
+        part = path.with_name('.' + path.name + '.kykloma-part')
         with open(part, 'wb') as stream:
             stream.write(data)
             stream.flush()

@@ -1,6 +1,6 @@
 """Developer-only Chromium acceptance of the Navigator's optional model (USER D222, D223), fully
 offline, on the synthetic seeded snapshot, with the service's MOCK model
-(MARVL_NAVIGATOR_FAKE_MODEL=1: a deterministic word hash, no weights, no download; it proves
+(KYKLOMA_NAVIGATOR_FAKE_MODEL=1: a deterministic word hash, no weights, no download; it proves
 the wiring of the page and the service, not the quality of a real model, which
 tools/navigator_model_eval.py measures in the navigator-model CI workflow).
 
@@ -9,7 +9,7 @@ offered for download only where the runtime is installed; never downloaded here)
 acceleration is shown greyed out, as planned (D223). A request the rules understand is answered
 as before; with the MOCK model chosen, a request the rules do not understand is answered by
 meaning, says so, and opens only on a click; back to the rules, the fallback returns. The choice
-is kept in private/navigator.json. No request leaves MarVl's origin, no page error.
+is kept in private/navigator.json. No request leaves Kykloma's origin, no page error.
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -53,8 +53,8 @@ def run(browser, server, root):
         expect(gpu.locator('input[type=checkbox]')).to_be_disabled()
         require(float(gpu.evaluate('e => getComputedStyle(e).opacity')) < 0.7, 'greyed out')
         expect(bar.locator('.nm-device')).to_have_text('Εκτέλεση στον επεξεργαστή (CPU)')
-        if os.environ.get('MARVL_E2E_SHOT'):
-            page.locator('[data-nm-bar]').screenshot(path=os.environ['MARVL_E2E_SHOT'])
+        if os.environ.get('KYKLOMA_E2E_SHOT'):
+            page.locator('[data-nm-bar]').screenshot(path=os.environ['KYKLOMA_E2E_SHOT'])
         # The E5 models: pinned; offered for download only with the runtime (never clicked here).
         pick.select_option('e5-small')
         from kykloma.navigator_model import runtime_missing
@@ -124,10 +124,10 @@ def run(browser, server, root):
 
 
 def main():
-    os.environ['MARVL_NAVIGATOR_FAKE_MODEL'] = '1'
+    os.environ['KYKLOMA_NAVIGATOR_FAKE_MODEL'] = '1'
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-navmodel-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-navmodel-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

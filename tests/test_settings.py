@@ -39,7 +39,7 @@ class SettingsContract(unittest.TestCase):
         self.assertTrue(value['planner']['crash_safe_drafts'])
         self.assertEqual(value['forum'], {'url': 'https://shmmy.ntua.gr/forum/', 'search': '', 'courses': {}, 'window': 'app', 'keep_signin': False})  # USER 28/11/2026; R56 iteration 11; the window by default: USER D249
         self.assertEqual(value['workspace'], {'grouping': 'course', 'collapse_others': True, 'font': 'system', 'menu': [], 'menu_hidden': [], 'menu_only': False,
-                                              'theme': 'system', 'shell': 'classic'})  # USER D247/D249; D2: the system's theme by default (USER D285 (2)); D3: MarVl's own layout
+                                              'theme': 'system', 'shell': 'classic'})  # USER D247/D249; D2: the system's theme by default (USER D285 (2)); D3: Kykloma's own layout
 
     def test_a_value_saved_before_d249_moves_to_the_forum_window_once(self):
         from kykloma.core.settings import upgrade
@@ -101,7 +101,7 @@ class SettingsContract(unittest.TestCase):
         validate(changed(course_list__view='list'))
         validate(changed(experimental__attach_render='targeted', experimental__static_cache=True, experimental__native_omnibox=True))
         validate(changed(planner__crash_safe_drafts=False))
-        for url in ('https://marvl-submit.example.workers.dev', 'https://relay.example.org/submit/', 'https://a.example.org:8443/x'):
+        for url in ('https://kykloma-submit.example.workers.dev', 'https://relay.example.org/submit/', 'https://a.example.org:8443/x'):
             validate(changed(contribution__route='relay', contribution__relay_url=url))
         for name in ('CC-BY-SA-4.0', 'CC-BY-4.0', 'CC0-1.0'):
             validate(changed(contribution__license=name))
@@ -304,7 +304,7 @@ class SettingsHTTP(unittest.TestCase):
             server = Server(root)
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:
-                auth = {'X-Marvl-Session': server.secret}
+                auth = {'X-Kykloma-Session': server.secret}
                 for slot, path in ((server.settings_slot, '/api/settings'), (server.inbox_slot, '/api/inbox'),
                                    (server.layout_slot, '/api/layout'), (server.planner_slot, '/api/planner')):
                     with self.subTest(path=path):
@@ -333,7 +333,7 @@ class SettingsHTTP(unittest.TestCase):
                         return response.status, response.getheader('Cache-Control'), raw
                     finally:
                         conn.close()
-                auth = {'X-Marvl-Session': server.secret}
+                auth = {'X-Kykloma-Session': server.secret}
                 write = {**auth, 'Origin': server.origin, 'Content-Type': 'application/json'}
                 for path in ('/api/settings', '/api/planner-drafts'):
                     self.assertEqual(req(path)[0], 403)  # no session

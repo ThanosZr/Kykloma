@@ -230,7 +230,7 @@ def run(browser, server, root, refs):
         require(page.evaluate('() => orgValue.items.length') == 1, 'dropping on its own year changes nothing')
         # The Organize view: the change and the git mv proposal.
         page.locator('#organize').click()
-        expect(page.locator('#org-proposal')).to_contain_text("git mv '%s' '1o_Εξάμηνο/MarVl_Synthetic_PDF/2026/KΑΝ/Θέμα Φεβρουάριος.pdf'" % refs[0]['path'])
+        expect(page.locator('#org-proposal')).to_contain_text("git mv '%s' '1o_Εξάμηνο/Kykloma_Synthetic_PDF/2026/KΑΝ/Θέμα Φεβρουάριος.pdf'" % refs[0]['path'])
         page.locator('#org-copy').click()
         if chromium():  # USER D257: the clipboard is read back only where the test library may
             require('git mv' in page.evaluate('navigator.clipboard.readText()'), 'proposal copied')
@@ -239,16 +239,16 @@ def run(browser, server, root, refs):
         base = Path(root) / 'Μαθήματα'
         require(opened == [base], 'the base folder opened: %r' % opened)
         copies = sorted(str(p.relative_to(base)) for p in base.rglob('*.pdf'))
-        require(copies == ['1ο εξάμηνο/MarVl Synthetic PDF/Θέματα/2026/ΚΑΝ/beta.pdf', '1ο εξάμηνο/MarVl Synthetic PDF/Θέματα/2026/ΚΑΝ/Θέμα Φεβρουάριος.pdf'],
+        require(copies == ['1ο εξάμηνο/Kykloma Synthetic PDF/Θέματα/2026/ΚΑΝ/beta.pdf', '1ο εξάμηνο/Kykloma Synthetic PDF/Θέματα/2026/ΚΑΝ/Θέμα Φεβρουάριος.pdf'],
                 'course folder copies: %r' % copies)
         # ChatGPT: the folder of the file, the instructions, the pasted answer as a solution.
-        page.locator('.dock-tab', has_text='MarVl Synthetic PDF').first.click()
+        page.locator('.dock-tab', has_text='Kykloma Synthetic PDF').first.click()
         row = page.locator('.org-files').last.locator('.org-file', has_text='beta.pdf')
         row.locator('[data-org-gpt]').click()
         gpt = page.locator('.org-gpt')
         gpt.get_by_role('button', name='📁 Άνοιγμα φακέλου με το αρχείο').click()
         expect(gpt.locator('.org-msg')).to_contain_text('Άνοιξε:')
-        require(opened[-1] == base / '1ο εξάμηνο/MarVl Synthetic PDF/Θέματα/2026/ΚΑΝ', 'the folder of the file opened: %r' % opened[-1])
+        require(opened[-1] == base / '1ο εξάμηνο/Kykloma Synthetic PDF/Θέματα/2026/ΚΑΝ', 'the folder of the file opened: %r' % opened[-1])
         gpt.get_by_role('button', name='↗ Άνοιγμα ChatGPT').click()
         gpt.get_by_role('button', name='📋 Αντιγραφή οδηγιών').click()
         expect(gpt.locator('.org-msg')).to_have_text('Αντιγράφηκε')
@@ -304,7 +304,7 @@ def run(browser, server, root, refs):
                 node = cdp.send('DOM.querySelector', {'nodeId': root, 'selector': '#' + b['id']})['nodeId']
                 ax = cdp.send('Accessibility.getPartialAXTree', {'nodeId': node, 'fetchRelatives': False})['nodes']
                 names[b['id']] = next((n.get('name', {}).get('value') for n in ax if n.get('role', {}).get('value') == 'button'), None)
-        require(names == text and names.get('chat') == 'Chat' and names.get('features') in ('What MarVl does', 'Τι κάνει το MarVl'), 'the symbol is not part of the name %r %r' % (names, text))
+        require(names == text and names.get('chat') == 'Chat' and names.get('features') in ('What Kykloma does', 'Τι κάνει το Kykloma'), 'the symbol is not part of the name %r %r' % (names, text))
         require(page.evaluate('() => document.getElementById("features").title') == text['features'], 'the features button has its words as tooltip')
         if cdp:
             cdp.detach()
@@ -319,7 +319,7 @@ def run(browser, server, root, refs):
                     tips: kids.map(b => [b.id, b.title, b.textContent.trim()]),
                     outside: kids.filter(b => { const k = b.getBoundingClientRect(); return k.right > r.right + 1 || k.bottom > r.bottom + 1; }).map(b => b.id)};
         }''')
-        require(bar['strip'] and bar['toolbar'] and bar['height'] == 60 and bar['text'] == 'MarVl' and bar['kykloma'] == 'none' and not bar['words'], 'header %r' % bar)
+        require(bar['strip'] and bar['toolbar'] and bar['height'] == 60 and bar['text'] == 'KykLoMa' and bar['kykloma'] == 'none' and not bar['words'], 'header %r' % bar)
         require(all(t and t == w for _, t, w in bar['tips']) and len(bar['tips']) >= 6 and not bar['outside'], 'header buttons %r' % bar)
         require(page.locator('header #discovery-launch').is_visible() and page.locator('#strip [data-strip="workspace"]').is_visible(), 'header controls visible')
         out.update(folder_opens=len(opened), organize_items=page.evaluate('() => orgValue.items.length'))
@@ -331,7 +331,7 @@ def run(browser, server, root, refs):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources
-    with tempfile.TemporaryDirectory(prefix='marvl-coursemap-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-coursemap-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         refs = seed(root)
         browser = launch_engine(playwright)
         try:

@@ -63,7 +63,7 @@ def run(browser, server, root, refs):
         expect(answer).to_have_attribute('data-intent', 'search')
         item = answer.locator('.navigator-item', has_text=NEW_NAME).first
         expect(item).to_contain_text('Γραμμική Άλγεβρα · ΕΠΑΝ · 2025')
-        expect(item).to_contain_text('το μετακίνησες από «MarVl Synthetic PDF»')
+        expect(item).to_contain_text('το μετακίνησες από «Kykloma Synthetic PDF»')
         expect(item).to_contain_text('δικό σου όνομα (στο αποθετήριο: alpha.pdf)')
         answer = ask(page, 'ψάξε alpha')
         expect(answer.locator('.navigator-item', has_text=NEW_NAME)).to_have_count(1)
@@ -125,7 +125,7 @@ def run(browser, server, root, refs):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-search-organized-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-search-organized-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         refs = seed(root)
         browser = launch_engine(playwright)
         try:

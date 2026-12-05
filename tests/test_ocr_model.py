@@ -1,5 +1,5 @@
 """USER D240: image → LaTeX (kykloma/ocr_model.py, kykloma/api/ocr_http.py) and the models' runtime
-installed from inside MarVl (kykloma/model_runtime.py). No network and no model here: the MOCK model
+installed from inside Kykloma (kykloma/model_runtime.py). No network and no model here: the MOCK model
 answers the routes; the real model is measured by the ocr-model workflow (tools/ocr_model_eval.py)."""
 import base64
 import http.client
@@ -37,7 +37,7 @@ class Server:
 
     def req(self, path, body=None, method=None):
         c = http.client.HTTPConnection('127.0.0.1', self.s.server_port, timeout=5)
-        headers = {'X-Marvl-Session': self.s.secret, 'Origin': self.s.origin, 'Content-Type': 'application/json'}
+        headers = {'X-Kykloma-Session': self.s.secret, 'Origin': self.s.origin, 'Content-Type': 'application/json'}
         try:
             c.request(method or ('POST' if body is not None else 'GET'), path, None if body is None else json.dumps(body), headers)
             r = c.getresponse()
@@ -60,7 +60,7 @@ class RoutesTests(unittest.TestCase):
         self.assertEqual(server.req('/api/ocr-model/install', {'x': 1})[0], 400)
 
     def test_mock_model_recognises_and_checks_the_pixels(self):
-        with patch.dict(os.environ, {'MARVL_OCR_FAKE_MODEL': '1'}):
+        with patch.dict(os.environ, {'KYKLOMA_OCR_FAKE_MODEL': '1'}):
             server = Server(self)
             state = server.req('/api/ocr-model')[1]
             self.assertEqual((state['model'], state['fake'], state['installed'], state['size']), ('test-fake', True, True, 384))

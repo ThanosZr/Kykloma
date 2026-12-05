@@ -1,7 +1,7 @@
 """Developer-only measurement for "equation image → LaTeX" (T007 slice 8, USER D135 (4), D144).
 
-Nothing here is part of MarVl or its CI: it measures a candidate local engine before any decision
-to offer one (OPT-042 in MARVL_OPTIMIZATION.md). The test set is MarVl's own: the ready blocks of
+Nothing here is part of Kykloma or its CI: it measures a candidate local engine before any decision
+to offer one (OPT-042 in KYKLOMA_OPTIMIZATION.md). The test set is Kykloma's own: the ready blocks of
 the equation builder (web/doctools.js, DT_BLOCKS, read by Node), whose LaTeX is known. Each block
 is typeset with real LaTeX (standalone class, pdfLaTeX), rendered at 200 dpi with pypdfium2 and
 cropped; a second copy is degraded like an old scanned exam statement (55 % size, a 0.8° turn,
@@ -151,8 +151,8 @@ def main():
     for tool in ('node', 'pdflatex'):
         if not shutil.which(tool):
             raise SystemExit('%s is needed' % tool)
-    report = {'engine': args.engine, 'set': 'MarVl equation builder blocks (web/doctools.js DT_BLOCKS)', 'variants': {}}
-    with tempfile.TemporaryDirectory(prefix='marvl-ocr-') as root:
+    report = {'engine': args.engine, 'set': 'Kykloma equation builder blocks (web/doctools.js DT_BLOCKS)', 'variants': {}}
+    with tempfile.TemporaryDirectory(prefix='kykloma-ocr-') as root:
         root = Path(root)
         truth, skipped = {}, []
         for k, (name, code) in enumerate(blocks()):

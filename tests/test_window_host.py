@@ -1,5 +1,5 @@
-"""USER D256/D257: where MarVl shows itself. A Chromium-family app window when one exists, else
-MarVl's own window with the system's web view (pywebview, optional), else the default browser;
+"""USER D256/D257: where Kykloma shows itself. A Chromium-family app window when one exists, else
+Kykloma's own window with the system's web view (pywebview, optional), else the default browser;
 `--browser` and `--window` choose. No window is opened here (the real ones: the launcher's
 `--smoke-browser`, in the CI on Windows, macOS and Linux, and tools/window_smoke notes)."""
 import io
@@ -38,9 +38,9 @@ class ChooseHost(unittest.TestCase):
         self.assertIn('requirements-window.txt', message)
 
     def test_a_named_browser_that_does_not_exist_is_an_error(self):
-        host, message = self.choose(exe=None, gui='gtk', env={'MARVL_BROWSER': 'no-such-browser'})
+        host, message = self.choose(exe=None, gui='gtk', env={'KYKLOMA_BROWSER': 'no-such-browser'})
         self.assertIsNone(host)
-        self.assertIn('MARVL_BROWSER', message)
+        self.assertIn('KYKLOMA_BROWSER', message)
 
     def test_launch_says_why_and_stops_only_when_a_choice_cannot_be_met(self):
         err = io.StringIO()
@@ -126,7 +126,7 @@ class Pins(unittest.TestCase):
         text = (ROOT / 'requirements-window.txt').read_text(encoding='utf-8')
         self.assertIn('--only-binary :all:', text)
         self.assertIn('--require-hashes', text)
-        self.assertIn('--no-deps', text)  # how it is installed (proxy_tools is MarVl's own)
+        self.assertIn('--no-deps', text)  # how it is installed (proxy_tools is Kykloma's own)
         pins = dict(re.findall(r'^([A-Za-z0-9_.-]+)==([0-9][0-9A-Za-z.]*)', text, re.M))
         self.assertEqual(pins['pywebview'], '6.2.1')
         self.assertNotIn('proxy_tools', pins)

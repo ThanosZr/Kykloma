@@ -1,6 +1,6 @@
 """POST /api/search: the local search index (T007 slice 2, USER D105, design D106).
 
-Session header and MarVl's exact Origin like every private API; strict JSON of at most
+Session header and Kykloma's exact Origin like every private API; strict JSON of at most
 16 KiB: {"q": text, "scopes"?: ["public", "private"], "kinds"?: [...], "limit"?: 1..50}.
 One search at a time (429 otherwise). The reply goes only to this session's window.
 """

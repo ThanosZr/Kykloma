@@ -30,7 +30,7 @@ class Names(unittest.TestCase):
 
     def test_every_expected_binary_has_its_component(self):
         expected = {
-            'MarVl': 'pyinstaller', 'MarVl.exe': 'pyinstaller', 'Python': 'cpython', 'python312.dll': 'cpython',
+            'Kykloma': 'pyinstaller', 'Kykloma.exe': 'pyinstaller', 'Python': 'cpython', 'python312.dll': 'cpython',
             'python3.dll': 'cpython', 'libpython3.12.so.1.0': 'cpython', 'libpython3.12.dylib': 'cpython',
             '_ssl.pyd': 'cpython', '_ssl.cpython-312-x86_64-linux-gnu.so': 'cpython', 'select.cpython-312-darwin.so': 'cpython',
             'libcrypto-3-x64.dll': 'openssl', 'libssl-3-x64.dll': 'openssl', 'libssl.so.3': 'openssl', 'libcrypto.3.dylib': 'openssl',
@@ -55,11 +55,11 @@ class Names(unittest.TestCase):
 class Audit(unittest.TestCase):
     def test_known_binaries_pass_and_text_files_are_not_binaries(self):
         with tempfile.TemporaryDirectory() as root:
-            tree(root, {'MarVl': ELF, '_internal/libpython3.12.so.1.0': ELF, '_internal/libssl.so.3': ELF,
+            tree(root, {'Kykloma': ELF, '_internal/libpython3.12.so.1.0': ELF, '_internal/libssl.so.3': ELF,
                         '_internal/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so': ELF,
-                        '_internal/web/index.html': b'<!doctype html>', 'README.txt': b'MarVl readme'})
+                        '_internal/web/index.html': b'<!doctype html>', 'README.txt': b'Kykloma readme'})
             self.assertEqual(b.audit(Path(root)), {'cpython': ['_ssl.cpython-312-x86_64-linux-gnu.so', 'libpython3.12.so.1.0'],
-                                                   'openssl': ['libssl.so.3'], 'pyinstaller': ['MarVl']})
+                                                   'openssl': ['libssl.so.3'], 'pyinstaller': ['Kykloma']})
 
     def test_unknown_gpl_and_forbidden_files_stop_the_build(self):
         cases = ({'_internal/libseccomp.so.2': ELF}, {'_internal/libreadline.so.8': ELF},
@@ -68,7 +68,7 @@ class Audit(unittest.TestCase):
                  {'_internal/tests/test_x.py': b''}, {'_internal/fixtures/a.json': b'{}'})
         for files in cases:
             with self.subTest(files=list(files)), tempfile.TemporaryDirectory() as root:
-                tree(root, dict(files, MarVl=ELF))
+                tree(root, dict(files, Kykloma=ELF))
                 with self.assertRaises(b.BuildError) as raised:
                     b.audit(Path(root))
                 self.assertIn(next(iter(files)), str(raised.exception))
@@ -77,9 +77,9 @@ class Audit(unittest.TestCase):
     def test_links_are_not_followed(self):
         with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as outside:
             tree(outside, {'libseccomp.so.2': ELF})
-            tree(root, {'MarVl': ELF})
+            tree(root, {'Kykloma': ELF})
             os.symlink(Path(outside) / 'libseccomp.so.2', Path(root) / 'link.so')
-            self.assertEqual(b.audit(Path(root)), {'pyinstaller': ['MarVl']})
+            self.assertEqual(b.audit(Path(root)), {'pyinstaller': ['Kykloma']})
             self.assertEqual(b.size(Path(root))['files'], 2)
 
 
@@ -127,7 +127,7 @@ class Licences(unittest.TestCase):
     def test_notices_name_every_component(self):
         text = b.notices({'cpython': ['python312.dll'], 'openssl': ['libssl-3-x64.dll']}, ['sqlite'],
                          {'Python-LICENSE.txt': 'x'}, ['sqlite'])
-        for words in ('MarVl itself: the MIT licence (LICENSE.txt in this folder', 'OpenSSL: Apache-2.0', 'libssl-3-x64.dll',
+        for words in ('Kykloma itself: the MIT licence (LICENSE.txt in this folder', 'OpenSSL: Apache-2.0', 'libssl-3-x64.dll',
                       'SQLite: blessing (public domain) (Python module sqlite3)', 'No licence text was found on the build machine for: SQLite',
                       'docs.python.org/%d.%d/license.html' % sys.version_info[:2], 'Not in this package: the PDF renderer'):
             self.assertIn(words, text)
@@ -139,7 +139,7 @@ class Spec(unittest.TestCase):
             for os_name in ('windows', 'macos', 'linux'):
                 with self.subTest(os_name=os_name):
                     text = b.spec_text(Path(work), os_name)
-                    compile(text, 'MarVl.spec', 'exec')
+                    compile(text, 'Kykloma.spec', 'exec')
                     self.assertIn('console=%s' % (os_name == 'linux'), text)
                     self.assertIn('if %s:' % (os_name == 'macos'), text)
                     hidden = json.loads(re.search(r'hiddenimports=(\[.*?\])', text).group(1).replace("'", '"'))
@@ -175,42 +175,42 @@ class Spec(unittest.TestCase):
             self.assertNotIn('{', text)
             self.assertIn('a' * 40, text)
             for words in ('This app is not signed', 'Η εφαρμογή δεν είναι υπογεγραμμένη', 'Run anyway', 'Open Anyway',
-                          '%LOCALAPPDATA%\\MarVl', 'python run.py'):
+                          '%LOCALAPPDATA%\\Kykloma', 'python run.py'):
                 self.assertIn(words, text)
 
 
 class Archive(unittest.TestCase):
     def test_tar_and_zip_keep_the_folder(self):
         with tempfile.TemporaryDirectory() as dist:
-            target = Path(dist) / 'MarVl'
-            tree(target, {'MarVl': ELF, '_internal/web/index.html': b'x', 'README.txt': b'r'})
-            (target / 'MarVl').chmod(0o755)
+            target = Path(dist) / 'Kykloma'
+            tree(target, {'Kykloma': ELF, '_internal/web/index.html': b'x', 'README.txt': b'r'})
+            (target / 'Kykloma').chmod(0o755)
             for os_name in ('linux', 'windows'):
                 info = b.archive(target, Path(dist), os_name)
                 path = Path(dist) / info['name']
-                self.assertTrue(info['name'].startswith('MarVl-%s-%s-' % (b.version(), os_name)))
+                self.assertTrue(info['name'].startswith('Kykloma-%s-%s-' % (b.version(), os_name)))
                 self.assertEqual((Path(dist) / (info['name'] + '.sha256')).read_text().split(), [info['sha256'], info['name']])
                 if os_name == 'linux':
                     with tarfile.open(path) as tar:
                         names = tar.getnames()
                         if sys.platform != 'win32':
-                            self.assertTrue(tar.getmember('MarVl/MarVl').mode & 0o100)
+                            self.assertTrue(tar.getmember('Kykloma/Kykloma').mode & 0o100)
                 else:
                     with zipfile.ZipFile(path) as z:
                         names = z.namelist()
-                self.assertIn('MarVl/_internal/web/index.html', names)
-                self.assertIn('MarVl/README.txt', names)
+                self.assertIn('Kykloma/_internal/web/index.html', names)
+                self.assertIn('Kykloma/README.txt', names)
 
     @unittest.skipIf(os.name == 'nt', 'the isolated check runs on Linux only')
     def test_isolation_script(self):
-        script = b.isolation_script(Path('/tmp/a b/MarVl'), ['/usr/lib/python3.12'], ['/usr/bin/python3.12'], Path('/tmp/h'),
+        script = b.isolation_script(Path('/tmp/a b/Kykloma'), ['/usr/lib/python3.12'], ['/usr/bin/python3.12'], Path('/tmp/h'),
                                     Path('/tmp/c.json'), Path('/tmp/s.txt'), Path('/tmp/r'), Path('/tmp/w'))
         lines = script.splitlines()
         self.assertEqual(lines[:3], ['set -e', 'mount -t tmpfs tmpfs /usr/lib/python3.12', 'mount --bind /dev/null /usr/bin/python3.12'])
         self.assertIn('exit 3', lines[3])
-        self.assertEqual(lines[4], "cd '/tmp/a b/MarVl'")
-        self.assertTrue(lines[5].startswith('env -i HOME=/tmp/h PATH=/usr/bin:/bin') and lines[5].endswith('./MarVl --package-check'))
-        self.assertTrue(lines[6].endswith('MARVL_BROWSER=/tmp/w ./MarVl --smoke-browser'))
+        self.assertEqual(lines[4], "cd '/tmp/a b/Kykloma'")
+        self.assertTrue(lines[5].startswith('env -i HOME=/tmp/h PATH=/usr/bin:/bin') and lines[5].endswith('./Kykloma --package-check'))
+        self.assertTrue(lines[6].endswith('KYKLOMA_BROWSER=/tmp/w ./Kykloma --smoke-browser'))
         self.assertNotIn('--smoke-browser', b.isolation_script(Path('/x'), [], [], Path('/h'), Path('/c'), None, None, None))
 
     @unittest.skipUnless(sys.platform.startswith('linux') and hasattr(os, 'geteuid') and os.geteuid() == 0

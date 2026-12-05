@@ -4,10 +4,10 @@ A source checkout uses the OpenSSL of its own Python, set up by that Python's in
 packaged build carries the OpenSSL of the build machine, and that OpenSSL's default
 certificate places may not exist on the person's computer: another Linux distribution keeps
 its CA bundle elsewhere, and a Mac without the build machine's Python or Homebrew has none
-of them. Then, and only in a packaged build, MarVl points OpenSSL (SSL_CERT_FILE) at the
+of them. Then, and only in a packaged build, Kykloma points OpenSSL (SSL_CERT_FILE) at the
 system's own roots: on Linux the first CA bundle found in the distributions' usual places, on
 macOS the system roots exported from the system keychain by /usr/bin/security. On Windows,
-Python reads the system certificate store itself. Nothing is downloaded and MarVl adds no
+Python reads the system certificate store itself. Nothing is downloaded and Kykloma adds no
 certificate of its own; a SSL_CERT_FILE or SSL_CERT_DIR the person set is left as it is.
 """
 import os

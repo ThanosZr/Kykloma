@@ -45,7 +45,7 @@ class DefaultRoot(unittest.TestCase):
     def call(self, method, path, body=None):
         host, port = self.server.server_address[:2]
         c = http.client.HTTPConnection(host, port, timeout=20)
-        headers = {'X-Marvl-Session': self.server.secret, 'Host': '%s:%d' % (host, port), 'Origin': self.server.origin}
+        headers = {'X-Kykloma-Session': self.server.secret, 'Host': '%s:%d' % (host, port), 'Origin': self.server.origin}
         if body is not None:
             headers['Content-Type'] = 'application/json'
         c.request(method, path, None if body is None else json.dumps(body).encode(), headers)

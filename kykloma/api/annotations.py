@@ -1,6 +1,6 @@
 """HTTP routes and store of the private comments on PDF pages (T007 slice 5, D127) and images (D133).
 
-Every route needs the session header and MarVl's exact Origin (checked by the server like every
+Every route needs the session header and Kykloma's exact Origin (checked by the server like every
 private API). One Library record per PDF (kykloma.core.annotations), written with the expected
 revision: a stale writer gets 409, never a silent overwrite. Nothing leaves this computer; the
 course folders (kykloma.api.organize) carry a Markdown copy of a course's comments.

@@ -1,12 +1,12 @@
 """Developer-only Chromium acceptance of the chat through the internet relay (USER D204, threat
 model D205), headless, without Cloudflare: the Worker's own code runs in Node with an in-memory
-store (relay/marvl-chat/dev/local.js), on 127.0.0.1.
+store (relay/kykloma-chat/dev/local.js), on 127.0.0.1.
 
-Two MarVl copies with their own data roots and no local-network connection: each person turns
+Two Kykloma copies with their own data roots and no local-network connection: each person turns
 "Through the internet" on from the chat (the dialog says what it means); a message written in one
 copy appears in the other without a reload, and so does a pseudonym change; a channel made in one
 copy reaches the other without its tools there, and the other copy cannot rename it (D211);
-Disconnect stops the client. The pages make no request outside their own MarVl (the relay is called by MarVl's
+Disconnect stops the client. The pages make no request outside their own Kykloma (the relay is called by Kykloma's
 backend, never by the page).
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
@@ -22,7 +22,7 @@ from contextlib import ExitStack
 from tools.browser_e2e import require, running_server
 from tools.chat_lan_e2e import open_page
 
-RELAY = Path(__file__).resolve().parents[1] / 'relay' / 'marvl-chat'
+RELAY = Path(__file__).resolve().parents[1] / 'relay' / 'kykloma-chat'
 
 
 def connect(page, chat):
@@ -95,7 +95,7 @@ def run(browser, roots, url, out):
         expect(chat_b.locator('[data-chat-relay]')).to_have_attribute('data-chat-relay', 'off', timeout=15000)
         require(servers[1].chat.relay is None, 'the client stopped')
         require(servers[0].chat.lan is None and servers[1].chat.lan is None, 'no local-network connection was used')
-        require(not foreign, 'no request outside MarVl: %r' % foreign[:3])
+        require(not foreign, 'no request outside Kykloma: %r' % foreign[:3])
         require(not errors, 'no page error: %r' % errors[:3])
         out.update(events_a=servers[0].chat.state()['events'], events_b=servers[1].chat.state()['events'])
 
@@ -109,8 +109,8 @@ def main():
     out = {}
     try:
         url = 'http://127.0.0.1:%d' % int(relay.stdout.readline().strip())
-        os.environ['MARVL_CHAT_RELAY'] = url
-        with tempfile.TemporaryDirectory(prefix='marvl-chat-relay-a-') as a, tempfile.TemporaryDirectory(prefix='marvl-chat-relay-b-') as b, \
+        os.environ['KYKLOMA_CHAT_RELAY'] = url
+        with tempfile.TemporaryDirectory(prefix='kykloma-chat-relay-a-') as a, tempfile.TemporaryDirectory(prefix='kykloma-chat-relay-b-') as b, \
                 sync_playwright() as playwright, offline_public_sources():
             seed(a)
             seed(b)

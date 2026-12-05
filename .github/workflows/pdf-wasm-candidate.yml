@@ -1,11 +1,11 @@
-name: MarVl portable WASM raster candidate
+name: Kykloma portable WASM raster candidate
 # USER D129 (28/11/2026): the repository is public, so GitHub-hosted runners cost nothing and
-# CI runs again on every push to a lab-marvl-* branch (D079's manual-only rule was for the
+# CI runs again on every push to a lab-kykloma-* branch (D079's manual-only rule was for the
 # private repository's allowance); a manual run (Actions > Run workflow) stays possible.
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
+    branches: ['lab-kykloma-*']  # USER D302, D310: the lab branches under the app's name
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -36,9 +36,9 @@ jobs:
       # Windows/macOS, then a page from the sandboxed worker); before anything else is installed.
       - name: The PDF viewer's install button in a Python without the renderer
         run: python -m tools.pdf_runtime_e2e
-      # USER D240: the models' runtime (onnxruntime, tokenizers, numpy) installed from inside MarVl,
+      # USER D240: the models' runtime (onnxruntime, tokenizers, numpy) installed from inside Kykloma,
       # REAL, in a fresh virtual environment (pip with the pinned hashes into kykloma/model-runtime).
-      - name: The models' runtime installed from inside MarVl
+      - name: The models' runtime installed from inside Kykloma
         run: python -m tools.model_runtime_e2e
       - name: Install candidate runtime
         run: |

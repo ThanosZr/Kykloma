@@ -1,7 +1,7 @@
 """Developer-only Chromium acceptance of the open views grouped by course, the font and the left
 menu's order (USER D247/D249/D250), offline, on the synthetic seeded snapshot (headless).
 
-Checks, in Greek: the defaults (grouping by course, the system's UI font, the Forum in MarVl's
+Checks, in Greek: the defaults (grouping by course, the system's UI font, the Forum in Kykloma's
 own window); two courses each with its page, a PDF and a solution opened by clicks; a chip per
 course in the tab bar, the other course folded, the «Ανοιχτά» list with every view under its
 course; switching between the two courses from that list keeps each course's editor as it was
@@ -10,7 +10,7 @@ view, a second view only from the tab's menu; Documents · Editor of one course 
 and form; a chip's menu closes all of a course; grouping by kind from the View menu; gathering an
 in-app window; the font chosen in Settings, also in a separate window; the left menu reordered by
 dragging and by Alt+↑, kept after a reload, and its own order again from Settings; the layout and
-the grouping after a reload; no page error, no request outside MarVl.
+the grouping after a reload; no page error, no request outside Kykloma.
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -39,12 +39,12 @@ def run(browser, server, out):
     wait_js(page, "() => settingsLoaded === true")
     # Defaults (USER D249/D250).
     require(page.evaluate("settingsValue.workspace.grouping") == 'course', 'grouping by course by default')
-    require(page.evaluate("settingsValue.forum.window") == 'app', 'the Forum in MarVl’s window by default')
+    require(page.evaluate("settingsValue.forum.window") == 'app', 'the Forum in Kykloma’s window by default')
     expect(page.locator('html')).to_have_attribute('data-font', 'system')
     require(page.evaluate("getComputedStyle(document.querySelector('#home')).fontFamily").startswith('"Segoe UI Variable Text"'), 'the system UI font')
     expect(page.locator('#open-views')).to_be_hidden()
     # Course A (with PDFs) and course B, each with its PDF or solution, by clicks.
-    a_title, b_title = 'MarVl Synthetic PDF', 'Γραμμική Άλγεβρα'
+    a_title, b_title = 'Kykloma Synthetic PDF', 'Γραμμική Άλγεβρα'
     page.locator('#courses button[data-cm-course]', has_text=a_title).first.click()
     page.locator('#left .org-file', has_text='alpha.pdf').locator('[data-viewer-open]').first.click()
     expect(page.locator('#left .dock-tab', has_text='alpha.pdf')).to_have_count(1)
@@ -147,7 +147,7 @@ def run(browser, server, out):
     after = ids()
     require(after.index('navigator') == before.index('forum') and after.index('forum') == before.index('forum') - 1, 'Navigator below the Forum: %r' % after)
     page.locator('#navigator').focus()
-    page.keyboard.press('Alt+ArrowUp')  # back above the Forum: MarVl's own order, stored as []
+    page.keyboard.press('Alt+ArrowUp')  # back above the Forum: Kykloma's own order, stored as []
     wait_js(page, "() => settingsValue.workspace.menu.length === 0")
     require(ids() == before, 'Alt+↑ moved it up: %r' % ids())
     page.keyboard.press('Alt+ArrowUp')  # and above the planner
@@ -172,7 +172,7 @@ def run(browser, server, out):
     page.locator('#settings-save').click()
     wait_js(page, "() => settingsValue.workspace.font === 'system'")
     page.locator('#settings-close').click()
-    require(ids() == before, 'MarVl’s own order again')
+    require(ids() == before, 'Kykloma’s own order again')
     out.update(u2_menu_buttons(page, url, ids, before))  # U2 (D272)
     require(not errors and not foreign, 'errors %r / requests %r' % (errors[:2], foreign[:2]))
     out.update({'courses': 2, 'chips': 2, 'menu_moves': 2, 'reload': 'passed'})
@@ -277,7 +277,7 @@ def u2_menu_buttons(page, url, ids, before):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    with tempfile.TemporaryDirectory(prefix='marvl-grouping-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-grouping-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

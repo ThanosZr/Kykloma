@@ -1,16 +1,16 @@
-name: MarVl Navigator models
+name: Kykloma Navigator models
 # USER D222 (30/11/2026): the Navigator may use an optional local model, chosen by the person.
 # This workflow is where the real models are measured, because huggingface.co is reachable from
 # GitHub's runners: the pins of each model (the repository's commit, each file's size and
-# SHA-256, from the Hub's own metadata), then MarVl's own installer checks every byte against
-# them, a real MarVl server runs the model on the CPU, and the page's own Navigator code answers
+# SHA-256, from the Hub's own metadata), then Kykloma's own installer checks every byte against
+# them, a real Kykloma server runs the model on the CPU, and the page's own Navigator code answers
 # the Greek corpora through it (tools/navigator_model_eval.py). The floor of each model is chosen
 # on the development sets; held-out set 2 is reported at that floor only. Nothing here is a
-# release: no model file is committed or distributed by MarVl; the person downloads it on a click.
+# release: no model file is committed or distributed by Kykloma; the person downloads it on a click.
 # USER D223: GPU acceleration is a planned extension; this workflow measures the CPU only.
 on:
   push:
-    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
+    branches: ['lab-kykloma-*']  # USER D302, D310: the lab branches under the app's name
     paths:
       - 'kykloma/navigator_model.py'
       - 'kykloma/api/navigator_model_http.py'
@@ -62,9 +62,9 @@ jobs:
           node tools/navigator_corpus.js --corpus fixtures/navigator_semantic_dev.json
       - name: Pins of the models from the Hub's metadata (revision, sizes, SHA-256)
         run: python -m tools.navigator_model_pin --models "$MODELS" --out "$RUNNER_TEMP/pins.json"
-      - name: Install through MarVl's checked installer, run on the CPU, measure on the corpora
+      - name: Install through Kykloma's checked installer, run on the CPU, measure on the corpora
         run: |
-          python -m tools.navigator_model_eval --root "$RUNNER_TEMP/marvl-models" --pins "$RUNNER_TEMP/pins.json" \
+          python -m tools.navigator_model_eval --root "$RUNNER_TEMP/kykloma-models" --pins "$RUNNER_TEMP/pins.json" \
             --models "$MODELS" --out "$RUNNER_TEMP/eval.json"
       - name: Summary
         if: always()

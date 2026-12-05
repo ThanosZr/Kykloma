@@ -125,7 +125,7 @@ class Folders(unittest.TestCase):
         report = self.folders.build()
         top = report['folders'][self.course]
         self.assertEqual(report['uncached'], 1)
-        self.assertEqual(self.files(), ['.marvl-folders.json', top + '/Repo.md', top + '/Θέματα/2026/ΚΑΝ/alpha.pdf',
+        self.assertEqual(self.files(), ['.kykloma-folders.json', top + '/Repo.md', top + '/Θέματα/2026/ΚΑΝ/alpha.pdf',
                                         top + '/Θέματα/2026/ΚΑΝ/beta.pdf', 'README.txt'])
         base = Path(self.root) / 'Μαθήματα'
         from kykloma.sync import PublicCache
@@ -148,7 +148,7 @@ class Folders(unittest.TestCase):
         self.assertEqual((base / top / 'Θέματα/2026/ΚΑΝ/beta.pdf').read_bytes(), b'edited by hand')
         self.assertIn(top + '/Θέματα/2026/ΚΑΝ/beta.pdf', report['kept'])
         self.assertIn('name, course_id, year, period', (base / other / 'Repo.md').read_text(encoding='utf-8'))
-        manifest = json.loads((base / '.marvl-folders.json').read_text(encoding='utf-8'))['files']
+        manifest = json.loads((base / '.kykloma-folders.json').read_text(encoding='utf-8'))['files']
         self.assertNotIn(top + '/δικό μου.txt', manifest)
         # A one-course build leaves the other courses alone.
         report = self.folders.build([self.course])
@@ -203,7 +203,7 @@ class Folders(unittest.TestCase):
             host, port = self.server.server_address[:2]
             def call(method, path, body=None, origin=True):
                 c = http.client.HTTPConnection(host, port, timeout=10)
-                headers = {'X-Marvl-Session': self.server.secret, 'Host': '%s:%d' % (host, port)}
+                headers = {'X-Kykloma-Session': self.server.secret, 'Host': '%s:%d' % (host, port)}
                 if origin:
                     headers['Origin'] = self.server.origin
                 if body is not None:

@@ -1,6 +1,6 @@
-"""Developer-only adversarial check of MarVl's local HTTP routes (checks per piece, USER D093, D157).
+"""Developer-only adversarial check of Kykloma's local HTTP routes (checks per piece, USER D093, D157).
 
-Not part of MarVl or its CI. Two steps:
+Not part of Kykloma or its CI. Two steps:
 
   python -m tools.api_fuzz record --out corpus.jsonl [--e2e search_e2e workflow_e2e ...]
       runs the unit tests (and, if named, browser checks) in this process with a wrapper on
@@ -49,7 +49,7 @@ def refuse_network():
     real_connect = socket.socket.connect
     real_getaddrinfo = socket.getaddrinfo
 
-    def local(address):  # only MarVl's own server: the session proxy listens on 127.0.0.1 too
+    def local(address):  # only Kykloma's own server: the session proxy listens on 127.0.0.1 too
         return isinstance(address, tuple) and address[0] in ('127.0.0.1', '::1') and address[1] in ALLOWED_PORTS
 
     def connect(self, address):
@@ -90,7 +90,7 @@ def pdf_bytes():
 
 STRINGS = ['', 'a', 'x' * 3000, '../../../../etc/passwd', '..', '.', '/', '/etc/passwd', 'C:\\Windows\\win.ini',
            '\\\\server\\share', 'CON', 'nul.txt', 'a\x00b', '\ud800', '\U0001f642', 'Σ\u0301', '\u202eexe.pdf',
-           'main.md', 'main.tex', '.marvl/x', 'Θέματα/2024/ΚΑΝ', 'doc-' + '0' * 32, '0' * 64, 'f' * 40, 'x' * 70000,
+           'main.md', 'main.tex', '.kykloma/x', 'Θέματα/2024/ΚΑΝ', 'doc-' + '0' * 32, '0' * 64, 'f' * 40, 'x' * 70000,
            'http://127.0.0.1:1/', 'https://evil.example/', 'javascript:alert(1)', 'file:///etc/passwd',
            'MVK1-0000-0000-0000-0000', 'Iv1.0000000000000000', 'ghp_' + 'a' * 36, 'el', 'en', 'xelatex',
            'pdflatex', 'markdown', 'latex', 'a/b', 'a\\b', ' trailing ', 'trailing.', '%2e%2e%2f', '\n\r\t']
@@ -161,7 +161,7 @@ RAW_BODIES = [b'', b'{', b'[]', b'"s"', b'1', b'null', b'{"a":1e400}', b'{"a":Na
 class Harness:
     def __init__(self, corpus, seed):
         refuse_network()
-        self.base = Path(tempfile.mkdtemp(prefix='marvl-api-fuzz-'))
+        self.base = Path(tempfile.mkdtemp(prefix='kykloma-api-fuzz-'))
         self.ws = self.base / 'ws'; self.ws.mkdir()
         (self.base / 'canary').write_text('canary')
         from kykloma.api.server import Server, Handler
@@ -224,7 +224,7 @@ class Harness:
             conn.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
             conn.putheader('Host', s.host)
             conn.putheader('Origin', s.origin)
-            if session: conn.putheader('X-Marvl-Session', s.secret)
+            if session: conn.putheader('X-Kykloma-Session', s.secret)
             if ctype: conn.putheader('Content-Type', ctype)
             for k, v in (extra or {}).items(): conn.putheader(k, v)
             if method == 'POST': conn.putheader('Content-Length', str(len(body) if length is None else length))
@@ -268,7 +268,7 @@ class Harness:
                     doc = reply.get('document', reply)
                     if isinstance(doc, dict) and isinstance(doc.get('id'), str): self.doc_ids.append(doc['id']); made += 1
         for name, data in (('scan.png', png_bytes()), ('exam.pdf', pdf_bytes()), ('notes.txt', 'Σημειώσεις\n'.encode())):
-            self.send('POST', '/api/inbox/import', data, 'application/octet-stream', {'X-Marvl-Name': name})
+            self.send('POST', '/api/inbox/import', data, 'application/octet-stream', {'X-Kykloma-Name': name})
         return made
 
     def current(self, doc_id):
@@ -314,7 +314,7 @@ class Harness:
         self.send('POST', path, data, ctype, headers)
 
     def fuzz_claims(self, n):
-        """The launch claims (D080) that the corpus rounds skip: odd X-Marvl-Session values on
+        """The launch claims (D080) that the corpus rounds skip: odd X-Kykloma-Session values on
         /api/session-claim and /api/window-claim, while a launch ticket is outstanding and
         never sent. Each must be refused (400/403/404) without stopping the service (a stop is only
         for the replay of a consumed ticket). Last, the real ticket: one claim, then a replay
@@ -336,9 +336,9 @@ class Harness:
             path = rng.choice(['/api/session-claim', '/api/window-claim'])
             value = token()
             raw = (value if isinstance(value, bytes) else value.encode('latin-1', 'replace')).replace(b'\r', b'').replace(b'\n', b'')  # http.client refuses line breaks
-            headers = {'X-Marvl-Session': raw} if rng.random() < 0.9 else {}
+            headers = {'X-Kykloma-Session': raw} if rng.random() < 0.9 else {}
             if rng.random() < 0.1:
-                headers = {'X-Marvl-Session': raw, 'x-marvl-session': ticket.encode()}  # a second copy: refused (one())
+                headers = {'X-Kykloma-Session': raw, 'x-kykloma-session': ticket.encode()}  # a second copy: refused (one())
             body = b'{}' if rng.random() < 0.8 else rng.choice([b'', b'{"a":1}', b'[', b'null'])  # a claim's body is {}
             status, _ = self.send('POST', path, body, extra=headers, session=False)
             if status in (400, 403, 404):  # 404: a body other than {}, or the session itself on window-claim
@@ -349,10 +349,10 @@ class Harness:
                 self.defects.append({'kind': 'claim-stopped-service', 'route': ('POST', path), 'body': repr(raw[:80])})
                 return {'claims': n, 'refused': refused, 'stopped_early': True}
         kept = len(self.defects)
-        status, data = self.send('POST', '/api/session-claim', b'{}', extra={'X-Marvl-Session': ticket.encode()}, session=False)
+        status, data = self.send('POST', '/api/session-claim', b'{}', extra={'X-Kykloma-Session': ticket.encode()}, session=False)
         self.defects[kept:] = [d for d in self.defects[kept:] if d['kind'] != 'secret-in-reply']  # the one legitimate claim answers the secret
         first = status == 200 and json.loads(data).get('session') == s.secret
-        status2, _ = self.send('POST', '/api/session-claim', b'{}', extra={'X-Marvl-Session': ticket.encode()}, session=False)
+        status2, _ = self.send('POST', '/api/session-claim', b'{}', extra={'X-Kykloma-Session': ticket.encode()}, session=False)
         replay_stops = status2 == 403 and s.stop.is_set() and s.launch_replayed
         if not (first and replay_stops):
             self.defects.append({'kind': 'claim-ticket', 'route': ('POST', '/api/session-claim'), 'body': 'first=%s replay_stops=%s' % (first, replay_stops)})
@@ -372,7 +372,7 @@ class Harness:
         return found
 
 
-RECORD_KEEP = ('Content-Type', 'X-Marvl-Name', 'X-Marvl-Document', 'X-Marvl-Doc')
+RECORD_KEEP = ('Content-Type', 'X-Kykloma-Name', 'X-Kykloma-Document', 'X-Kykloma-Doc')
 
 
 def record(out, e2e):

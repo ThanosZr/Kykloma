@@ -14,13 +14,13 @@ from tools.pdf_stress import stats
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix='marvl-raster-cache-') as directory:
+    with tempfile.TemporaryDirectory(prefix='kykloma-raster-cache-') as directory:
         root=Path(directory).resolve(strict=True)
         refs=seed(root)
         with running_server(root) as server:
             def request(ref,page=1,zoom=100,auth=True):
                 headers={'Content-Type':'application/json','Origin':server.origin}
-                if auth: headers['X-Marvl-Session']=server.secret
+                if auth: headers['X-Kykloma-Session']=server.secret
                 conn=http.client.HTTPConnection('127.0.0.1',server.server_port,timeout=40)
                 try:
                     start=time.perf_counter()

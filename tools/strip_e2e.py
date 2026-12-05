@@ -8,7 +8,7 @@ the Workspace tab bringing the areas back; a new view opening as the next strip 
 tab is shown; tab groups from a tab's menu (new group, join), the group's name and colour from its
 chip's menu, collapse and expand; Ctrl+PageDown/PageUp; "⇲" back to the view's area; close with
 ✕; the layout (strip, groups, the shown page) after a reload; no browser error, no request
-outside MarVl.
+outside Kykloma.
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -152,7 +152,7 @@ def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
     out = {}
-    with tempfile.TemporaryDirectory(prefix='marvl-strip-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-strip-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

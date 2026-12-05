@@ -132,7 +132,7 @@ class InkTests(unittest.TestCase):
         thread = threading.Thread(target=s.serve_forever)
         thread.start()
         self.addCleanup(lambda: (s.shutdown(), thread.join(), s.server_close(), s.scheduler.close()))
-        auth = {'X-Marvl-Session': s.secret, 'Origin': s.origin, 'Content-Type': 'application/json'}
+        auth = {'X-Kykloma-Session': s.secret, 'Origin': s.origin, 'Content-Type': 'application/json'}
 
         def req(path, body):
             c = http.client.HTTPConnection('127.0.0.1', s.server_port, timeout=5)
@@ -161,7 +161,7 @@ class InkTests(unittest.TestCase):
         thread = threading.Thread(target=s.serve_forever)
         thread.start()
         self.addCleanup(lambda: (s.shutdown(), thread.join(), s.server_close(), s.scheduler.close()))
-        auth = {'X-Marvl-Session': s.secret, 'Origin': s.origin, 'Content-Type': 'application/json'}
+        auth = {'X-Kykloma-Session': s.secret, 'Origin': s.origin, 'Content-Type': 'application/json'}
 
         def req(body):
             c = http.client.HTTPConnection('127.0.0.1', s.server_port, timeout=5)

@@ -1,4 +1,4 @@
-"""USER D216: "What MarVl does" says only what the code does.
+"""USER D216: "What Kykloma does" says only what the code does.
 
 Every file type that web/features.js lists as read is taken by the Inbox (`import_stream`), is
 not a program, script or mismatched name there (`sniff`), and is shown by the file viewer as the
@@ -36,7 +36,7 @@ def sample(kind, ext):
     if kind == 'image':
         return MAGIC[ext]
     if kind == 'text':
-        return ('Δοκιμή κειμένου MarVl: $x^2$ και ένα κείμενο.\nline 2\n').encode('utf-8')
+        return ('Δοκιμή κειμένου Kykloma: $x^2$ και ένα κείμενο.\nline 2\n').encode('utf-8')
     if kind == 'archive':
         out = io.BytesIO()
         with zipfile.ZipFile(out, 'w') as z:
@@ -109,7 +109,7 @@ class StateRouteTest(unittest.TestCase):
         c = http.client.HTTPConnection(host, port, timeout=20)
         headers = {'Host': '%s:%d' % (host, port)}
         if session:
-            headers['X-Marvl-Session'] = self.server.secret
+            headers['X-Kykloma-Session'] = self.server.secret
         c.request('GET', path, None, headers)
         r = c.getresponse()
         data = r.read()

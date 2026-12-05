@@ -1,13 +1,13 @@
 """Roles and solution states of the Mplas workflow (T008, USER D135; R07, R08, D013). Pure, no I/O.
 
-Roles (MARVL_REQUIREMENTS "Ρόλοι"): Reader (reads, no sign-in), Contributor (signed in, may
+Roles (KYKLOMA_REQUIREMENTS "Ρόλοι"): Reader (reads, no sign-in), Contributor (signed in, may
 propose), Solver (λύτης: submits a solution as a pull request), Reviewer (ελεγκτής: independent
 scientific check), Coordinator (συντονιστής: confirms the procedure and publishes), Maintainer
 (technical administration, not a reviewer by default). The sandbox repository lists who is who in
-``.marvl/roles.json`` on its default branch, a file only the maintainer may change (code owner).
+``.kykloma/roles.json`` on its default branch, a file only the maintainer may change (code owner).
 
 The state of a submission is computed from GitHub's records of its pull request, never from
-MarVl's own UI, so an approval given on github.com or in GitHub Mobile counts the same:
+Kykloma's own UI, so an approval given on github.com or in GitHub Mobile counts the same:
 - an approval counts only for the exact commit it was given on (R07 "same revision"); after a new
   push it is stale and must be given again;
 - the author's own review never counts (GitHub refuses it anyway);
@@ -21,7 +21,9 @@ MarVl's own UI, so an approval given on github.com or in GitHub Mobile counts th
 """
 import re
 
-SCHEMA = 'marvl-roles-v1'
+from kykloma import legacy
+
+SCHEMA = 'kykloma-roles-v1'
 ROLES = ('coordinators', 'reviewers', 'solvers', 'maintainers')
 LOGIN = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}')
 SHA1 = re.compile(r'[0-9a-f]{40}')
@@ -43,7 +45,7 @@ def validate_roles(value):
     """The roles file as stored in the sandbox; raises ValueError. Logins are kept as written
     and compared without case (GitHub logins are case-insensitive)."""
     require(type(value) is dict and set(value) == {'schema', 'required_reviews', *ROLES})
-    require(value['schema'] == SCHEMA)
+    require(value['schema'] in (SCHEMA, legacy.ROLES_SCHEMA))  # a roles file written before D330 reads the same
     require(type(value['required_reviews']) is int and 2 <= value['required_reviews'] <= 5)  # R07: two at least
     for role in ROLES:
         people = value[role]
@@ -62,7 +64,7 @@ def roles_of(roles, login):
 
 def may_submit(roles, login):
     """Solvers listed, or anyone with write access when the list is empty (GitHub decides who
-    may push; MarVl only explains)."""
+    may push; Kykloma only explains)."""
     return not roles['solvers'] or 'solvers' in roles_of(roles, login)
 
 

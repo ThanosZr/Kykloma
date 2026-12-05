@@ -45,7 +45,7 @@ class ThemeTests(unittest.TestCase):
         self.assertEqual(set(light), used)
         self.assertEqual(set(dark[0]), used)
         for token, value in light.items():
-            self.assertEqual(token, value)  # the light theme is MarVl's own colours, unchanged
+            self.assertEqual(token, value)  # the light theme is Kykloma's own colours, unchanged
         for token, value in dark[0].items():
             self.assertEqual(value, tb.dark(token))
 
@@ -87,7 +87,7 @@ class ThemeTests(unittest.TestCase):
                 links = re.findall(r'<link rel="stylesheet" href="(/[^"]+)"', html)
                 self.assertEqual(links[0], '/theme.css')
                 self.assertIn('/app.css', links)
-                self.assertGreater(links.index('/shell.css'), links.index('/app.css'))  # D3: after MarVl's own, over it
+                self.assertGreater(links.index('/shell.css'), links.index('/app.css'))  # D3: after Kykloma's own, over it
 
     def test_the_check_mode_reports_a_stale_sheet(self):
         import contextlib

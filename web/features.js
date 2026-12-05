@@ -1,8 +1,8 @@
 'use strict';
-// USER D216: what MarVl does. Mplas asked for a button on the left with the basic features
+// USER D216: what Kykloma does. Mplas asked for a button on the left with the basic features
 // ("files of this kind can be uploaded and read", "LaTeX files can be made from Markdown files",
 // "the basics"); the owner asked that the Navigator help in Greek, recommend and show the
-// features step by step. One registry serves both: the "✨ What MarVl does" view (kind
+// features step by step. One registry serves both: the "✨ What Kykloma does" view (kind
 // `features`) and the Navigator (its guides, the `features`/`feature` intents and the next-step
 // chips). Every sentence here says what the code does today; what depends on this computer
 // (the PDF renderer, TeX, the offline assets, a packaged build, the chat relay, the Forum
@@ -40,26 +40,26 @@ const FS = (target, view, en, el) => ({ target, view, en, el });
 const FEATURES = [
   // ---------------------------------------------------------------- files
   { id: 'import', section: 'files', icon: '📥', title: { en: 'Bringing files in', el: 'Εισαγωγή αρχείων' },
-    text: { en: 'Drop a file on MarVl or use Inbox → “Choose files”; what you download in MarVl’s Forum, Discord and GitHub windows lands there too. Up to 64 MiB a file.',
-      el: 'Σύρε ένα αρχείο πάνω στο MarVl ή πάτα Εισερχόμενα → «Επιλογή αρχείων»· ό,τι κατεβάζεις στα παράθυρα Forum, Discord και GitHub του MarVl έρχεται κι αυτό εκεί. Έως 64 MiB ανά αρχείο.' },
+    text: { en: 'Drop a file on Kykloma or use Inbox → “Choose files”; what you download in Kykloma’s Forum, Discord and GitHub windows lands there too. Up to 64 MiB a file.',
+      el: 'Σύρε ένα αρχείο πάνω στο Kykloma ή πάτα Εισερχόμενα → «Επιλογή αρχείων»· ό,τι κατεβάζεις στα παράθυρα Forum, Discord και GitHub του Kykloma έρχεται κι αυτό εκεί. Έως 64 MiB ανά αρχείο.' },
     open: { view: 'inbox' }, cues: ['ανεβ', 'εισαγ', 'import', 'upload', 'drop', 'αρχει', 'file', 'pdf', ['προσθ', 'αρχει'], ['προσθ', 'pdf'], ['φερν', 'αρχει'], ['φερω', 'αρχει'], ['add', 'file'], ['bring', 'file']],
     keys: ['ανεβασμ', 'εισαγωγη αρχει', 'import file', ['ανεβ', 'αρχει'], ['ανεβ', 'pdf']],
     ask: { en: 'how do I bring a file in?', el: 'πώς ανεβάζω ένα αρχείο;' }, next: ['formats', 'attach'],
-    tour: [FS('#inbox', null, 'Inbox: every file you bring in or download in a MarVl window.', 'Εισερχόμενα: κάθε αρχείο που φέρνεις ή κατεβάζεις σε παράθυρο του MarVl.'),
-      FS('.inbox-drop', 'inbox', 'Drop files here (or anywhere on MarVl), or choose them; up to 64 MiB each.', 'Άφησε εδώ αρχεία (ή οπουδήποτε στο MarVl) ή διάλεξέ τα· έως 64 MiB το καθένα.'),
-      FS('.inbox-entry', 'inbox', 'Each file: preview it, attach it to a course, use it in a solution, or discard it. MarVl never runs a file.', 'Κάθε αρχείο: προβολή, επισύναψη σε μάθημα, χρήση σε λύση ή απόρριψη. Το MarVl δεν εκτελεί ποτέ αρχεία.')] },
-  { id: 'formats', section: 'files', icon: '📄', title: { en: 'Files MarVl reads', el: 'Ποια αρχεία διαβάζονται' },
-    text: { en: 'PDF, images (PNG, JPEG, GIF, WebP), text, Markdown and LaTeX open inside MarVl; of ZIP and Office files (DOCX, XLSX, PPTX, ODT…) you see the list of what they contain. Programs and scripts are never run.',
-      el: 'PDF, εικόνες (PNG, JPEG, GIF, WebP), κείμενο, Markdown και LaTeX ανοίγουν μέσα στο MarVl· από ZIP και Office (DOCX, XLSX, PPTX, ODT…) βλέπεις τη λίστα του περιεχομένου. Προγράμματα και scripts δεν εκτελούνται ποτέ.' },
+    tour: [FS('#inbox', null, 'Inbox: every file you bring in or download in a Kykloma window.', 'Εισερχόμενα: κάθε αρχείο που φέρνεις ή κατεβάζεις σε παράθυρο του Kykloma.'),
+      FS('.inbox-drop', 'inbox', 'Drop files here (or anywhere on Kykloma), or choose them; up to 64 MiB each.', 'Άφησε εδώ αρχεία (ή οπουδήποτε στο Kykloma) ή διάλεξέ τα· έως 64 MiB το καθένα.'),
+      FS('.inbox-entry', 'inbox', 'Each file: preview it, attach it to a course, use it in a solution, or discard it. Kykloma never runs a file.', 'Κάθε αρχείο: προβολή, επισύναψη σε μάθημα, χρήση σε λύση ή απόρριψη. Το Kykloma δεν εκτελεί ποτέ αρχεία.')] },
+  { id: 'formats', section: 'files', icon: '📄', title: { en: 'Files Kykloma reads', el: 'Ποια αρχεία διαβάζονται' },
+    text: { en: 'PDF, images (PNG, JPEG, GIF, WebP), text, Markdown and LaTeX open inside Kykloma; of ZIP and Office files (DOCX, XLSX, PPTX, ODT…) you see the list of what they contain. Programs and scripts are never run.',
+      el: 'PDF, εικόνες (PNG, JPEG, GIF, WebP), κείμενο, Markdown και LaTeX ανοίγουν μέσα στο Kykloma· από ZIP και Office (DOCX, XLSX, PPTX, ODT…) βλέπεις τη λίστα του περιεχομένου. Προγράμματα και scripts δεν εκτελούνται ποτέ.' },
     open: { view: 'inbox' }, cues: ['μορφ', 'τυπο αρχει', 'τι αρχει', 'ποια αρχει', 'διαβαζ', 'docx', 'word', 'xlsx', 'pptx', 'odt', 'epub', 'zip', 'format', 'file type', 'which files'],
     keys: ['τι αρχει', 'ποια αρχει', 'μορφεσ αρχει', 'τυπουσ αρχει', 'τυποι αρχει', 'docx', 'word', 'xlsx', 'pptx', 'odt', 'epub', 'excel', 'powerpoint', 'libreoffice', 'file types', 'which files', 'formats', 'διαβαζει', ['ανοιγει', 'αρχει'], ['κανει', 'αρχει']],
     // D221: "βλέπει αρχεία rar;", "διαβάζει json;": a verb of opening or reading with a file type (any listed extension, or the name of its program).
     match: (q) => !q.courses.length && navHas(q, FEAT_READ) && featFileWord(q),
-    ask: { en: 'which files can MarVl read?', el: 'τι αρχεία διαβάζει το MarVl;' }, next: ['import', 'pdf'],
+    ask: { en: 'which files can Kykloma read?', el: 'τι αρχεία διαβάζει το Kykloma;' }, next: ['import', 'pdf'],
     tour: [FS('#inbox', null, 'Open the Inbox: bring a file in first.', 'Άνοιξε τα Εισερχόμενα: φέρε πρώτα ένα αρχείο.'),
-      FS('[data-viewer-open]', 'inbox', '“Preview” shows the file inside MarVl: PDF, image, text, Markdown, LaTeX, or the list of an archive or Office file.', 'Η «Προβολή» δείχνει το αρχείο μέσα στο MarVl: PDF, εικόνα, κείμενο, Markdown, LaTeX ή τη λίστα ενός συμπιεσμένου ή Office αρχείου.')] },
+      FS('[data-viewer-open]', 'inbox', '“Preview” shows the file inside Kykloma: PDF, image, text, Markdown, LaTeX, or the list of an archive or Office file.', 'Η «Προβολή» δείχνει το αρχείο μέσα στο Kykloma: PDF, εικόνα, κείμενο, Markdown, LaTeX ή τη λίστα ενός συμπιεσμένου ή Office αρχείου.')] },
   { id: 'pdf', section: 'files', icon: '📕', title: { en: 'PDF viewer', el: 'Προβολή PDF' },
-    text: { en: 'PDFs open page by page in MarVl’s sandboxed viewer, also in a separate window. If its renderer is missing, “Install the PDF renderer” installs it from inside MarVl, and “Open in Chromium’s viewer” shows the PDF meanwhile.', el: 'Τα PDF ανοίγουν σελίδα-σελίδα στον απομονωμένο (sandboxed) viewer του MarVl, και σε ξεχωριστό παράθυρο. Αν λείπει ο renderer, η «Εγκατάσταση του renderer PDF» τον βάζει μέσα από το MarVl, και το «Άνοιγμα στον viewer του Chromium» δείχνει το PDF στο μεταξύ.' },
+    text: { en: 'PDFs open page by page in Kykloma’s sandboxed viewer, also in a separate window. If its renderer is missing, “Install the PDF renderer” installs it from inside Kykloma, and “Open in Chromium’s viewer” shows the PDF meanwhile.', el: 'Τα PDF ανοίγουν σελίδα-σελίδα στον απομονωμένο (sandboxed) viewer του Kykloma, και σε ξεχωριστό παράθυρο. Αν λείπει ο renderer, η «Εγκατάσταση του renderer PDF» τον βάζει μέσα από το Kykloma, και το «Άνοιγμα στον viewer του Chromium» δείχνει το PDF στο μεταξύ.' },
     open: { view: 'help', section: 'pdf' }, need: 'pdf', cues: ['pdf', 'βλεπ', 'προβολ', 'viewer', 'renderer', 'view'],
     keys: ['pdf viewer', 'renderer', 'προβολη pdf', ['βλεπ', 'pdf'], ['ανοιγ', 'pdf']],
     ask: { en: 'how do I view a PDF?', el: 'πώς βλέπω ένα pdf;' }, next: ['comments', 'attach'],
@@ -82,7 +82,7 @@ const FEATURES = [
     tour: [FS('[data-viewer-open]', null, 'Open a PDF with “Preview”.', 'Άνοιξε ένα PDF με την «Προβολή».'),
       FS('.pt-bar', null, 'Above the page: 🔍 Find (Ctrl+F), 𝙸 Text to select and copy, the highlighter, the pen, text boxes, the eraser and ✍️ New solution beside.', 'Πάνω από τη σελίδα: 🔍 Εύρεση (Ctrl+F), 𝙸 Κείμενο για επιλογή και αντιγραφή, μαρκαδόρος, πένα, πλαίσια κειμένου, γόμα και ✍️ Νέα λύση δίπλα.')] },
   { id: 'attach', section: 'files', icon: '📎', title: { en: 'Files on a course', el: 'Αρχεία σε μάθημα' },
-    text: { en: 'A file of the Inbox is attached to a course, an exam and a problem: MarVl keeps a private copy and shows it on the course page.', el: 'Ένα αρχείο των Εισερχομένων επισυνάπτεται σε μάθημα, εξέταση και θέμα: το MarVl κρατά ιδιωτικό αντίγραφο και το δείχνει στη σελίδα του μαθήματος.' },
+    text: { en: 'A file of the Inbox is attached to a course, an exam and a problem: Kykloma keeps a private copy and shows it on the course page.', el: 'Ένα αρχείο των Εισερχομένων επισυνάπτεται σε μάθημα, εξέταση και θέμα: το Kykloma κρατά ιδιωτικό αντίγραφο και το δείχνει στη σελίδα του μαθήματος.' },
     open: { view: 'inbox' }, cues: ['επισυναπ', 'attach', 'σε μαθημα', 'στο μαθημα', 'αποθηκευ', ['βαζ', 'αρχει', 'μαθημ'], ['βαλ', 'αρχει', 'μαθημ'], ['προσθ', 'αρχει', 'μαθημ'], ['add', 'file', 'course']],
     keys: ['επισυναψ', 'attach', ['αποθηκευ', 'αρχει']],
     ask: { en: 'how do I attach a file to a course?', el: 'πώς επισυνάπτω ένα αρχείο σε μάθημα;' }, next: ['folders'],
@@ -96,7 +96,7 @@ const FEATURES = [
     ask: { en: 'how do I write a solution?', el: 'πώς γράφω μια λύση;' }, next: ['md2tex', 'equation', 'print'],
     tour: [FS('#docs', null, 'Documents · Editor: your solutions and LaTeX projects.', 'Έγγραφα · Editor: οι λύσεις και τα έργα LaTeX σου.'),
       FS('[data-docs-new="markdown"]', 'docs', '“New solution · Markdown”: text with $…$ formulas and a live preview.', '«Νέα λύση · Markdown»: κείμενο με τύπους $…$ και ζωντανή προεπισκόπηση.'),
-      FS('[data-docs-new="latex"]', 'docs', '“New solution · LaTeX”: a .tex project with MarVl’s preamble.', '«Νέα λύση · LaTeX»: έργο .tex με το preamble του MarVl.')] },
+      FS('[data-docs-new="latex"]', 'docs', '“New solution · LaTeX”: a .tex project with Kykloma’s preamble.', '«Νέα λύση · LaTeX»: έργο .tex με το preamble του Kykloma.')] },
   // USER D179 (b), D240: image → LaTeX with an optional local model (Pix2Text-MFR, MIT), installed on a click.
   { id: 'ocr', section: 'docs', icon: '📷', title: { en: 'Image → LaTeX', el: 'Εικόνα → LaTeX' },
     text: { en: 'Drag a box around a formula in a PDF view: a local model reads it as LaTeX for you to check, then copy it or put it into the open solution. Nothing leaves this computer.', el: 'Σύρε ένα πλαίσιο γύρω από έναν τύπο σε μια προβολή PDF: ένα τοπικό μοντέλο τον διαβάζει ως LaTeX για να τον ελέγξεις, και μετά τον αντιγράφεις ή τον βάζεις στην ανοιχτή λύση. Τίποτα δεν φεύγει από τον υπολογιστή.' },
@@ -186,7 +186,7 @@ const FEATURES = [
     open: { view: 'planner' }, guide: 'planner', keys: [['κραταω', 'σημειωσ'], ['οργανωσ', 'διαβασμ'], 'πλανο μελετ', 'study plan', ['προγραμμα', 'μελετ'], ['keep', 'notes']],
     ask: { en: 'keep notes for my studies', el: 'θέλω να κρατάω σημειώσεις για το διάβασμα' }, next: ['phone'] },
   { id: 'phone', section: 'planner', icon: '📱', title: { en: 'HTML for your phone', el: 'HTML για το κινητό' },
-    text: { en: 'The planner’s “📱 HTML for your phone” makes one file that you send to your phone (e-mail, Viber…) and that opens offline; MarVl sends nothing.', el: 'Το «📱 HTML για το κινητό» του planner φτιάχνει ένα αρχείο που στέλνεις στο κινητό σου (e-mail, Viber…) και ανοίγει offline· το MarVl δεν στέλνει τίποτα.' },
+    text: { en: 'The planner’s “📱 HTML for your phone” makes one file that you send to your phone (e-mail, Viber…) and that opens offline; Kykloma sends nothing.', el: 'Το «📱 HTML για το κινητό» του planner φτιάχνει ένα αρχείο που στέλνεις στο κινητό σου (e-mail, Viber…) και ανοίγει offline· το Kykloma δεν στέλνει τίποτα.' },
     open: { view: 'planner' }, cues: ['κινητ', 'phone', 'mobile', 'html', 'στο κινητο', 'για το κινητο', 'to my phone', 'to the phone'], keys: ['κινητ', 'phone', 'mobile', 'html'],
     ask: { en: 'HTML for my phone', el: 'html για το κινητό' }, next: ['planner'],
     tour: [FS('#planner', null, 'Open the planner.', 'Άνοιξε τον planner.'),
@@ -204,11 +204,11 @@ const FEATURES = [
       FS('#navigator-input', 'navigator', 'Write as you speak: “πού είναι τα θέματα των σημάτων;”, “thelo na grapso ti lysi mou se latex”.', 'Γράψε όπως μιλάς: «πού είναι τα θέματα των σημάτων;», «thelo na grapso ti lysi mou se latex».')] },
   // ---------------------------------------------------------------- Forum, Discord, Chat
   { id: 'forum', section: 'community', icon: '📰', title: { en: 'The ΣΗΜΜΥ Forum', el: 'Το Forum της ΣΗΜΜΥ' },
-    text: { en: 'The Forum opens in its own MarVl window, at the address of Settings; downloads go to the Inbox. MarVl reads and posts nothing there.', el: 'Το Forum ανοίγει σε δικό του παράθυρο του MarVl, στη διεύθυνση των Ρυθμίσεων· οι λήψεις πάνε στα Εισερχόμενα. Το MarVl δεν διαβάζει και δεν δημοσιεύει τίποτα εκεί.' },
+    text: { en: 'The Forum opens in its own Kykloma window, at the address of Settings; downloads go to the Inbox. Kykloma reads and posts nothing there.', el: 'Το Forum ανοίγει σε δικό του παράθυρο του Kykloma, στη διεύθυνση των Ρυθμίσεων· οι λήψεις πάνε στα Εισερχόμενα. Το Kykloma δεν διαβάζει και δεν δημοσιεύει τίποτα εκεί.' },
     open: { view: 'forum' }, need: 'forum', guide: 'forum', keys: [],
     ask: { en: 'how do I use the Forum?', el: 'πώς χρησιμοποιώ το forum;' }, next: ['discord', 'chat'] },
   { id: 'discord', section: 'community', icon: '🎧', title: { en: 'The ΣΗΜΜΥ Discord', el: 'Το Discord της ΣΗΜΜΥ' },
-    text: { en: 'The ΣΗΜΜΥ server in a MarVl window; you sign in there with your own Discord account, MarVl sees nothing of it.', el: 'Ο server της ΣΗΜΜΥ σε παράθυρο του MarVl· συνδέεσαι εκεί με τον δικό σου λογαριασμό Discord και το MarVl δεν βλέπει τίποτα.' },
+    text: { en: 'The ΣΗΜΜΥ server in a Kykloma window; you sign in there with your own Discord account, Kykloma sees nothing of it.', el: 'Ο server της ΣΗΜΜΥ σε παράθυρο του Kykloma· συνδέεσαι εκεί με τον δικό σου λογαριασμό Discord και το Kykloma δεν βλέπει τίποτα.' },
     open: { call: 'discordOpen' }, cues: ['discord', 'ντισκορ'], keys: [],
     ask: { en: 'how do I join the ΣΗΜΜΥ Discord?', el: 'πώς μπαίνω στο discord της ΣΗΜΜΥ;' }, next: ['chat'],
     tour: [FS('#discord', null, '“ΣΗΜΜΥ Discord”: its own window, where you sign in as in a browser.', '«Discord ΣΗΜΜΥ»: δικό του παράθυρο, όπου συνδέεσαι όπως σε browser.')] },
@@ -220,7 +220,7 @@ const FEATURES = [
     keys: ['ανωνυμ', 'ψευδωνυμ', 'relay', ['χωρισ', 'λογαριασμ', 'chat'], ['μεσω', 'internet', 'chat'], ['μιλ', 'φοιτητ'], ['μιλ', 'αλλουσ'], ['talk', 'students']],
     ask: { en: 'how does the chat work?', el: 'πώς δουλεύει το chat;' }, next: ['discord'],
     tour: [FS('#chat', null, 'Open the chat: a pseudonym is made at first use, nothing to set up.', 'Άνοιξε το chat: το ψευδώνυμο φτιάχνεται με την πρώτη χρήση, χωρίς ρυθμίσεις.'),
-      FS('[data-focus="head-lan"]', 'chat', '📡 Connect on this network: with MarVl copies on the same network.', '📡 Σύνδεση σε αυτό το δίκτυο: με αντίγραφα του MarVl στο ίδιο δίκτυο.'),
+      FS('[data-focus="head-lan"]', 'chat', '📡 Connect on this network: with Kykloma copies on the same network.', '📡 Σύνδεση σε αυτό το δίκτυο: με αντίγραφα του Kykloma στο ίδιο δίκτυο.'),
       FS('[data-focus="head-relay"]', 'chat', '🌐 Connect through the internet: the shared relay; public, off until you turn it on.', '🌐 Σύνδεση μέσω internet: το κοινό relay· δημόσιο, κλειστό μέχρι να το ανοίξεις.')] },
   // ---------------------------------------------------------------- GitHub workflow
   { id: 'github', section: 'github', icon: '🔀', title: { en: 'GitHub workflow for solutions', el: 'Ροή GitHub για λύσεις' },
@@ -228,11 +228,11 @@ const FEATURES = [
     open: { view: 'github' }, need: 'mock', cues: ['github', 'ροη git', 'pull request', 'ελεγκτ', 'συντονιστ', 'reviewer', 'mock', ['ελεγχ', 'λυσ'], ['ελεγξ', 'λυσ'], ['review', 'solution']],
     keys: ['mock', 'pull request', 'reviewer', 'συμφοιτητ', ['ελεγξ', 'λυσ'], ['στελν', 'github'], ['στειλ', 'github']],
     ask: { en: 'what is the GitHub workflow?', el: 'τι είναι η ροή github;' }, next: ['editor'],
-    tour: [FS('#github', null, 'GitHub workflow: the roles and the steps of a solution, inside MarVl.', 'Ροή GitHub: οι ρόλοι και τα βήματα μιας λύσης, μέσα στο MarVl.'),
+    tour: [FS('#github', null, 'GitHub workflow: the roles and the steps of a solution, inside Kykloma.', 'Ροή GitHub: οι ρόλοι και τα βήματα μιας λύσης, μέσα στο Kykloma.'),
       FS('.wf-guide', 'github', 'The guide of each role; for now against a test GitHub (MOCK).', 'Ο οδηγός κάθε ρόλου· προς το παρόν με δοκιμαστικό GitHub (MOCK).')] },
   // ---------------------------------------------------------------- the executable
   { id: 'package', section: 'package', icon: '📦', title: { en: 'Executable for Windows, macOS, Linux', el: 'Εκτελέσιμο για Windows, macOS, Linux' },
-    text: { en: 'tools/build_app.py builds MarVl.exe, MarVl.app or MarVl, which need no Python; test builds from CI, unsigned (SmartScreen and Gatekeeper warn).', el: 'Το tools/build_app.py φτιάχνει MarVl.exe, MarVl.app ή MarVl, που δεν θέλουν Python· δοκιμαστικά builds από το CI, χωρίς υπογραφή (το SmartScreen και το Gatekeeper προειδοποιούν).' },
+    text: { en: 'tools/build_app.py builds Kykloma.exe, Kykloma.app or Kykloma, which need no Python; test builds from CI, unsigned (SmartScreen and Gatekeeper warn).', el: 'Το tools/build_app.py φτιάχνει Kykloma.exe, Kykloma.app ή Kykloma, που δεν θέλουν Python· δοκιμαστικά builds από το CI, χωρίς υπογραφή (το SmartScreen και το Gatekeeper προειδοποιούν).' },
     open: { view: 'help', section: 'package' }, need: 'package', cues: ['εκτελεσιμ', 'executable', 'exe ', 'pyinstaller', 'build_app'],
     keys: ['εκτελεσιμ', 'executable', 'exe ', '.exe', 'pyinstaller', 'build_app', 'χωρισ python', 'without python'],
     ask: { en: 'is there an executable?', el: 'υπάρχει εκτελέσιμο;' }, next: [],
@@ -241,10 +241,10 @@ const FEATURES = [
 const FEATURE_BY_ID = new Map(FEATURES.map((f) => [f.id, f]));
 // Words of the view (EN/EL).
 const FEAT_WORDS = {
-  en: { title: 'What MarVl does', intro: 'The basics, by area. Each line says whether it works on this computer; “Open” goes there and “Show me” lights up where to click.',
-    open: 'Open', show: 'Show me', help: 'Help', ask: 'Ask the Navigator', formats: 'Files MarVl reads', checking: 'Checking this computer…', failed: 'The state of this computer could not be read; what follows is what MarVl does in general.',
+  en: { title: 'What Kykloma does', intro: 'The basics, by area. Each line says whether it works on this computer; “Open” goes there and “Show me” lights up where to click.',
+    open: 'Open', show: 'Show me', help: 'Help', ask: 'Ask the Navigator', formats: 'Files Kykloma reads', checking: 'Checking this computer…', failed: 'The state of this computer could not be read; what follows is what Kykloma does in general.',
     ready: 'Works', setup: 'Needs a step', partial: 'Partly', mock: 'Test (MOCK)', absent: 'Not here', info: 'Info',
-    pdfReady: 'The renderer is installed.', pdfPackage: 'The executable has no PDF renderer yet (its licence check comes first); run MarVl from its source folder to view PDFs.',
+    pdfReady: 'The renderer is installed.', pdfPackage: 'The executable has no PDF renderer yet (its licence check comes first); run Kykloma from its source folder to view PDFs.',
     pdfAsset: 'The renderer is missing: a PDF shows an “Install the PDF renderer” button.', pdfRuntime: 'The PDF renderer’s Python package is missing: python -m pip install ".[pdf]".',
     pdfSeccomp: 'On Linux the PDF worker needs libseccomp.', pdfPlatform: 'There is no PDF renderer for this system.',
     imagesOnly: 'Images: yes. PDFs: when the PDF renderer is installed.', katexMissing: 'The formulas show as TeX until you install the formula preview (Documents → Offline files).',
@@ -255,15 +255,15 @@ const FEAT_WORDS = {
     forumReady: 'Address: {n}', forumMissing: 'Set the Forum address in Settings → Forum.',
     relayOn: 'Internet: the relay is built in, off until you turn it on in the chat.', relayOff: 'Internet: no relay in this build; same network only.',
     mockNote: 'Until the owner’s sandbox repository is ready, it talks to a test GitHub only.',
-    packaged: 'You are running the executable (no PDF renderer in it yet).', source: 'You are running MarVl from its source; guide: docs/MARVL_BUILD_APP.md.',
+    packaged: 'You are running the executable (no PDF renderer in it yet).', source: 'You are running Kykloma from its source; guide: docs/KYKLOMA_BUILD_APP.md.',
     phoneNote: 'Checked on a phone-sized page; not yet on a real phone.', never: 'Programs and scripts (.exe, .sh, .py, .js…) are never run.', exts: '.{n}',
     navRules: 'Its own rules, built in. Optional local models (E5 small, base, large): Navigator → Model. GPU: a future extension, in the plan.',
     navModel: 'Model {n}, local, on the processor (CPU); used where the rules understand nothing. GPU: a future extension, in the plan.',
     showTitle: 'Show me: {n}', openTitle: 'Open: {n}', sectionTitle: '{n}', limit: 'Up to 64 MiB a file; PDF preview up to 32 MiB.' },
-  el: { title: 'Τι κάνει το MarVl', intro: 'Τα βασικά, ανά ενότητα. Κάθε γραμμή λέει αν λειτουργεί σε αυτόν τον υπολογιστή· το «Άνοιγμα» πηγαίνει εκεί και το «Δείξε μου» φωτίζει πού να πατήσεις.',
-    open: 'Άνοιγμα', show: 'Δείξε μου', help: 'Βοήθεια', ask: 'Ρώτα τον Navigator', formats: 'Ποια αρχεία διαβάζονται', checking: 'Έλεγχος αυτού του υπολογιστή…', failed: 'Η κατάσταση αυτού του υπολογιστή δεν διαβάστηκε· όσα ακολουθούν είναι τι κάνει γενικά το MarVl.',
+  el: { title: 'Τι κάνει το Kykloma', intro: 'Τα βασικά, ανά ενότητα. Κάθε γραμμή λέει αν λειτουργεί σε αυτόν τον υπολογιστή· το «Άνοιγμα» πηγαίνει εκεί και το «Δείξε μου» φωτίζει πού να πατήσεις.',
+    open: 'Άνοιγμα', show: 'Δείξε μου', help: 'Βοήθεια', ask: 'Ρώτα τον Navigator', formats: 'Ποια αρχεία διαβάζονται', checking: 'Έλεγχος αυτού του υπολογιστή…', failed: 'Η κατάσταση αυτού του υπολογιστή δεν διαβάστηκε· όσα ακολουθούν είναι τι κάνει γενικά το Kykloma.',
     ready: 'Λειτουργεί', setup: 'Θέλει ένα βήμα', partial: 'Εν μέρει', mock: 'Δοκιμαστικό (MOCK)', absent: 'Δεν υπάρχει εδώ', info: 'Πληροφορία',
-    pdfReady: 'Ο renderer είναι εγκατεστημένος.', pdfPackage: 'Στο εκτελέσιμο δεν υπάρχει ακόμη renderer PDF (πρώτα ο έλεγχος της άδειάς του)· για PDF τρέξε το MarVl από τον φάκελο του κώδικα.',
+    pdfReady: 'Ο renderer είναι εγκατεστημένος.', pdfPackage: 'Στο εκτελέσιμο δεν υπάρχει ακόμη renderer PDF (πρώτα ο έλεγχος της άδειάς του)· για PDF τρέξε το Kykloma από τον φάκελο του κώδικα.',
     pdfAsset: 'Λείπει ο renderer: ένα PDF δείχνει κουμπί «Εγκατάσταση του renderer PDF».', pdfRuntime: 'Λείπει το πακέτο Python του renderer PDF: python -m pip install ".[pdf]".',
     pdfSeccomp: 'Στο Linux ο worker PDF θέλει τη libseccomp.', pdfPlatform: 'Δεν υπάρχει renderer PDF για αυτό το σύστημα.',
     imagesOnly: 'Εικόνες: ναι. PDF: όταν εγκατασταθεί ο renderer PDF.', katexMissing: 'Οι τύποι φαίνονται ως TeX μέχρι να εγκαταστήσεις την προεπισκόπηση τύπων (Έγγραφα → Offline αρχεία).',
@@ -274,7 +274,7 @@ const FEAT_WORDS = {
     forumReady: 'Διεύθυνση: {n}', forumMissing: 'Όρισε τη διεύθυνση του Forum στις Ρυθμίσεις → Forum.',
     relayOn: 'Internet: το relay είναι ενσωματωμένο, κλειστό μέχρι να το ανοίξεις στο chat.', relayOff: 'Internet: χωρίς relay σε αυτό το build· μόνο στο ίδιο δίκτυο.',
     mockNote: 'Μέχρι να ετοιμαστεί το sandbox του ιδιοκτήτη, μιλά μόνο με δοκιμαστικό GitHub.',
-    packaged: 'Τρέχεις το εκτελέσιμο (χωρίς renderer PDF ακόμη).', source: 'Τρέχεις το MarVl από τον κώδικα· οδηγός: docs/MARVL_BUILD_APP.md.',
+    packaged: 'Τρέχεις το εκτελέσιμο (χωρίς renderer PDF ακόμη).', source: 'Τρέχεις το Kykloma από τον κώδικα· οδηγός: docs/KYKLOMA_BUILD_APP.md.',
     phoneNote: 'Ελεγμένο σε σελίδα μεγέθους κινητού· όχι ακόμη σε πραγματικό κινητό.', never: 'Προγράμματα και scripts (.exe, .sh, .py, .js…) δεν εκτελούνται ποτέ.', exts: '.{n}',
     navRules: 'Οι δικοί του κανόνες, ενσωματωμένοι. Προαιρετικά τοπικά μοντέλα (E5 small, base, large): Navigator → Μοντέλο. GPU: μελλοντική επέκταση, στο πλάνο.',
     navModel: 'Μοντέλο {n}, τοπικά, στον επεξεργαστή (CPU)· χρησιμοποιείται όπου οι κανόνες δεν καταλαβαίνουν. GPU: μελλοντική επέκταση, στο πλάνο.',
@@ -434,14 +434,14 @@ function featNamed(q) {
   return best;
 }
 const FEAT_WHAT = ['τι ειναι', 'τι σημαινει', 'τι κανει', 'what is', 'what does'];
-// Word arrays (every word must be there) also match in greeklish ("ti kanei to marvl").
-const FEAT_ALL = [['κανει', 'marvl'], ['κανει', 'εφαρμογ'], ['μπορω', 'κανω'], 'δυνατοτητ', 'features', 'λειτουργιεσ', ['what', 'marvl', 'do'], ['what', 'does', 'app'],
+// Word arrays (every word must be there) also match in greeklish ("ti kanei to kykloma").
+const FEAT_ALL = [['κανει', 'kykloma'], ['κανει', 'εφαρμογ'], ['μπορω', 'κανω'], 'δυνατοτητ', 'features', 'λειτουργιεσ', ['what', 'kykloma', 'do'], ['what', 'does', 'app'],
   ['απο', 'που', 'ξεκιν'], 'ξεκινησω', ['κανω', 'πρωτα'], 'where do i start', 'getting started', 'τα βασικα', 'the basics', ['χωρισ', 'internet'], 'offline'];
 function featAll(q) { return FEAT_ALL.some((k) => featKeyMatch(q, k)); }
 if (typeof navigatorRegister === 'function') {
-  Object.assign(NAV_WORDS.en, { v_features: 'What MarVl does', f_all: 'What MarVl does, by area (each line says whether it works here):', f_open: 'Open: {n}', f_show: 'Show me: {n}', f_why: 'Feature: {n}' });
-  Object.assign(NAV_WORDS.el, { v_features: 'το «Τι κάνει το MarVl»', f_all: 'Τι κάνει το MarVl, ανά ενότητα (κάθε γραμμή λέει αν λειτουργεί εδώ):', f_open: 'Άνοιγμα: {n}', f_show: 'Δείξε μου: {n}', f_why: 'Λειτουργία: {n}' });
-  NAV_VIEWS.unshift(['features', ['τι κανει το marvl', 'δυνατοτητ', 'features', 'what marvl does']]);
+  Object.assign(NAV_WORDS.en, { v_features: 'What Kykloma does', f_all: 'What Kykloma does, by area (each line says whether it works here):', f_open: 'Open: {n}', f_show: 'Show me: {n}', f_why: 'Feature: {n}' });
+  Object.assign(NAV_WORDS.el, { v_features: 'το «Τι κάνει το Kykloma»', f_all: 'Τι κάνει το Kykloma, ανά ενότητα (κάθε γραμμή λέει αν λειτουργεί εδώ):', f_open: 'Άνοιγμα: {n}', f_show: 'Δείξε μου: {n}', f_why: 'Λειτουργία: {n}' });
+  NAV_VIEWS.unshift(['features', ['τι κανει το kykloma', 'δυνατοτητ', 'features', 'what kykloma does']]);
   const answerFor = (f, q) => {
     const title = featText(f.title), st = featureStatus(f), out = { text: title + ': ' + featText(f.text), feature: f.id, items: [], why: navWhy(q) || nw('f_why', title) };
     if (st.note) out.text += ' ' + st.note;
@@ -450,7 +450,7 @@ if (typeof navigatorRegister === 'function') {
     out.actions = [navAction(nw('f_open', title), () => featureOpen(f.id)), ...(featureGuide(f.id) ? [navAction(nw('f_show', title), (b) => featuresShow(f.id, b))] : [])];
     return out;
   };
-  // "What does MarVl do?", "where do I start?": the areas, with the view and the first steps.
+  // "What does Kykloma do?", "where do I start?": the areas, with the view and the first steps.
   navigatorRegister({ id: 'features', score: (q) => featAll(q) && !q.titled ? 0.76 : 0, answer: (q) => ({
     text: nw('f_all'), items: FEATURE_SECTIONS.map((sec) => ({ label: sec.icon + ' ' + featText(sec), detail: FEATURES.filter((f) => f.section === sec.id).map((f) => featText(f.title)).join(' · '),
       actions: FEATURES.filter((f) => f.section === sec.id).slice(0, 1).map((f) => navAction(nw('f_open', featText(f.title)), () => featureOpen(f.id))) })),

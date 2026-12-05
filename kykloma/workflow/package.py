@@ -1,12 +1,12 @@
 """What a submission sends (T009, USER D135: "με τον κώδικα του εγγράφου"). Pure, no I/O.
 
-A MarVl solution document becomes one commit in the sandbox repository, in the Mplas layout
+A Kykloma solution document becomes one commit in the sandbox repository, in the Mplas layout
 (`εξάμηνο/μάθημα/έτος/περίοδος/` with `thema.pdf` and `lysi.pdf`, README of R001):
 
     <exam folder>/lysi.pdf              the solution as PDF (what readers open)
     <exam folder>/lysi/<source files>   the document's own source: the Markdown or LaTeX files
                                         and their pictures, as in the document's folder
-    <exam folder>/lysi/marvl.json       what was submitted: course, exam, licence, file hashes
+    <exam folder>/lysi/kykloma.json       what was submitted: course, exam, licence, file hashes
 
 For a document that solves one problem the base name is ``lysi_<problem>`` instead of ``lysi``.
 Nothing else leaves: no private record, no planner note, no comment, no document id, no name
@@ -22,7 +22,7 @@ from pathlib import PurePosixPath
 
 from kykloma.workflow.key import git_blob_sha
 
-SCHEMA = 'marvl-solution-v1'
+SCHEMA = 'kykloma-solution-v1'
 MAX_FILES = 60
 MAX_FILE = 10 * 1024 * 1024
 MAX_TOTAL = 25 * 1024 * 1024
@@ -99,7 +99,7 @@ def _text_of(data):
         return None
 
 
-def build(document, files, pdf, folder, license_id, client='MarVl', pdf_stale=False, statement_public=None):
+def build(document, files, pdf, folder, license_id, client='Kykloma', pdf_stale=False, statement_public=None):
     """The package: {files: [{path, data, size, sha256, blob, kind}], manifest, title, body,
     warnings, total}. Raises Refused with every problem when it must not be sent.
 
@@ -185,7 +185,7 @@ def build(document, files, pdf, folder, license_id, client='MarVl', pdf_stale=Fa
         'files': [{'path': f['path'], 'size': f['size'], 'sha256': f['sha256']} for f in out],
     }
     data = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode('utf-8')
-    add('%s/marvl.json' % root, data, 'manifest')
+    add('%s/kykloma.json' % root, data, 'manifest')
     if len(out) > MAX_FILES:
         problems.append('more than %d files' % MAX_FILES)
     total = sum(f['size'] for f in out)
@@ -195,7 +195,7 @@ def build(document, files, pdf, folder, license_id, client='MarVl', pdf_stale=Fa
         raise Refused(problems)
     title = 'Λύση: %s' % (document.get('title') or folder)
     body = '\n'.join([
-        'Υποβολή λύσης από το MarVl (%s) · Solution submitted from MarVl.' % client, '',
+        'Υποβολή λύσης από το Kykloma (%s) · Solution submitted from Kykloma.' % client, '',
         '- Φάκελος / folder: `%s`' % folder,
         '- Άδεια / licence: %s' % license_id,
         '- Αρχεία / files: %d (%d bytes)' % (len(out), total),

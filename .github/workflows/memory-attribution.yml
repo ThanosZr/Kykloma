@@ -1,4 +1,4 @@
-name: MarVl OPT-030 memory attribution
+name: Kykloma OPT-030 memory attribution
 # USER D129 (28/11/2026): the repository is public (no Actions cost), but this workflow stays
 # manual (Actions > Run workflow): about 75 minutes, run only when OPT-030 needs it.
 # Separate from the acceptance workflows: about 60 Linux and 12 Windows minutes, run only

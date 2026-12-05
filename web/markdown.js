@@ -166,7 +166,7 @@ function mdKatexLoad(){
   return mdKatexPromise;
 }
 function mdEnsureCss(doc){if(!doc.querySelector('link[data-katex]')){const l=doc.createElement('link');l.rel='stylesheet';l.href='/vendor/katex/katex.min.css';l.dataset.katex='1';doc.head.append(l);}}
-// The KaTeX options of every formula MarVl renders: no \href/\url/\includegraphics or other
+// The KaTeX options of every formula Kykloma renders: no \href/\url/\includegraphics or other
 // trusted commands, bounded macro expansion and sizes, errors shown in place.
 const mdKatexOptions=(display)=>({displayMode:display,throwOnError:false,strict:'ignore',trust:false,maxSize:50,maxExpand:1000,output:'htmlAndMathml'});
 // One formula into `box` (T007 slice 3: the equation and table builders); not cached, since

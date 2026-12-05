@@ -1,4 +1,4 @@
-"""Text normalization for MarVl's local search (T007 slice 2, USER D105).
+"""Text normalization for Kykloma's local search (T007 slice 2, USER D105).
 
 The same rules run in the browser (`web/navigator.js`: navNorm, navLatin) and are checked
 against one shared table (`fixtures/search_normalization.json`), so the Navigator and the

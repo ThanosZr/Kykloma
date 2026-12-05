@@ -317,7 +317,7 @@ class HTTP(unittest.TestCase):
         self.server = Server(self.temp.name)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
-        self.auth = {'X-Marvl-Session': self.server.secret}
+        self.auth = {'X-Kykloma-Session': self.server.secret}
         self.write = {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
 
     def tearDown(self):
@@ -430,7 +430,7 @@ class FileViewers(unittest.TestCase):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         self.addCleanup(lambda: (server.shutdown(), thread.join(), server.server_close(), server.scheduler.close()))
-        write = {'X-Marvl-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
+        write = {'X-Kykloma-Session': server.secret, 'Origin': server.origin, 'Content-Type': 'application/json'}
 
         def req(path, body, headers=write):
             conn = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=10)

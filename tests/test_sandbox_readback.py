@@ -1,5 +1,5 @@
 """The sandbox read-back (tools.sandbox_readback, T009/T010 gate) against a FAKE GitHub
-(tools.fake_github, MOCK on a loopback address): the owner's set-up as MARVL_SANDBOX_SETUP.md
+(tools.fake_github, MOCK on a loopback address): the owner's set-up as KYKLOMA_SANDBOX_SETUP.md
 describes it, the first pull request (step 8), the full test (step 10) and set-ups that are wrong.
 These are mock results; they say nothing about github.com."""
 import io
@@ -17,7 +17,7 @@ from tools import sandbox_readback as rb  # noqa: E402
 from tools.fake_github import FakeGitHub  # noqa: E402
 from kykloma.workflow import github, key as keys, sandbox  # noqa: E402
 
-REPO = 'marvl-sandbox/marvl-solutions-sandbox'
+REPO = 'kykloma-sandbox/kykloma-solutions-sandbox'
 PDF = b'%PDF-1.7\n% synthetic solution\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'
 FOLDER = '3o_Examino/Simata/2025/KAN/'
 
@@ -29,24 +29,24 @@ def results(report):
 class ReadBack(unittest.TestCase):
     def setUp(self):
         self.fake = FakeGitHub().start()
-        os.environ['MARVL_GITHUB_TEST_BASE'] = self.fake.base
+        os.environ['KYKLOMA_GITHUB_TEST_BASE'] = self.fake.base
         self.repo = self.fake.add_repo(REPO, 'Owner')
         for login in ('Solver', 'RevA', 'RevB'):
             self.repo.permissions[login.lower()] = 'write'
         self.repo.code_owners, self.repo.required = {'owner'}, 3
 
     def tearDown(self):
-        os.environ.pop('MARVL_GITHUB_TEST_BASE', None)
+        os.environ.pop('KYKLOMA_GITHUB_TEST_BASE', None)
         self.fake.stop()
 
     def set_up(self, files=None, rulesets=True, skip=()):
         """Steps 4 and 5 as the guide says (maintainer and coordinator: the owner)."""
         kit = sandbox.kit(REPO, 'Owner', ['Owner'], ['RevA', 'RevB'])
-        for path in ('README.md', '.marvl/roles.json', '.github/CODEOWNERS', '.github/pull_request_template.md'):
+        for path in ('README.md', '.kykloma/roles.json', '.github/CODEOWNERS', '.github/pull_request_template.md'):
             if path not in skip:
                 self.fake.put_file(REPO, path, (files or {}).get(path, kit[path]).encode(), 'Owner')
         if rulesets:
-            for name in ('rulesets/marvl-default-branch.json', 'rulesets/marvl-submission-branches.json'):
+            for name in ('rulesets/kykloma-default-branch.json', 'rulesets/kykloma-submission-branches.json'):
                 self.fake.import_ruleset(REPO, json.loads(kit[name]))
         return kit
 
@@ -116,7 +116,7 @@ class ReadBack(unittest.TestCase):
         p7 = next(r for r in report.rows if r['check'] == 'P7')['observed']
         self.assertEqual((p7['state'], p7['coordinator'], sorted(p7['reviewers'])), ('READY_FOR_PUBLICATION', 'Owner', ['RevA', 'RevB']))
         line = next(r for r in report.rows if r['check'] == 'P9')['observed']
-        self.assertRegex(line, r'^MarVl MVK1(-[0-9A-Z]{4}){4} · %s#%d @ [0-9a-f]{7}$' % (REPO, pull['number']))
+        self.assertRegex(line, r'^Kykloma MVK1(-[0-9A-Z]{4}){4} · %s#%d @ [0-9a-f]{7}$' % (REPO, pull['number']))
         report, _, code = rb.run(pull=(REPO, pull['number']), key_text=line)
         self.assertEqual((code, results(report)['K1']), (0, 'PASS'))
         github.Client(self.fake.token_for('Owner')).merge(REPO, pull['number'], github.Client().pull(REPO, pull['number'])['head'])
@@ -130,7 +130,7 @@ class ReadBack(unittest.TestCase):
 
     def test_rules_not_enforced(self):
         kit = self.set_up(rulesets=False)
-        disabled = json.loads(kit['rulesets/marvl-default-branch.json'])
+        disabled = json.loads(kit['rulesets/kykloma-default-branch.json'])
         disabled['enforcement'] = 'disabled'
         self.fake.import_ruleset(REPO, disabled)
         self.repo.required, self.repo.code_owners = 0, set()  # GitHub would merge anything
@@ -144,11 +144,11 @@ class ReadBack(unittest.TestCase):
 
     def test_rule_parameters_changed(self):
         kit = self.set_up(rulesets=False)
-        main = json.loads(kit['rulesets/marvl-default-branch.json'])
+        main = json.loads(kit['rulesets/kykloma-default-branch.json'])
         main['rules'][2]['parameters']['required_approving_review_count'] = 1
         main['rules'][2]['parameters']['automatic_copilot_code_review_enabled'] = False  # added by GitHub: ignored
         self.fake.import_ruleset(REPO, main)
-        self.fake.import_ruleset(REPO, json.loads(kit['rulesets/marvl-submission-branches.json']))
+        self.fake.import_ruleset(REPO, json.loads(kit['rulesets/kykloma-submission-branches.json']))
         report, _, code = rb.run(repo=REPO)
         got = results(report)
         self.assertEqual((code, got['S1'], got['S2'], got['B1']), (1, 'FAIL', 'PASS', 'FAIL'))
@@ -158,18 +158,18 @@ class ReadBack(unittest.TestCase):
 
     def test_files_wrong_or_missing(self):
         self.set_up(files={'.github/CODEOWNERS': '* @RevA\n'})
-        self.fake.put_file(REPO, 'rulesets/marvl-default-branch.json', b'{}', 'Owner')
+        self.fake.put_file(REPO, 'rulesets/kykloma-default-branch.json', b'{}', 'Owner')
         got = results(rb.run(repo=REPO)[0])
         self.assertEqual((got['F1'], got['F2'], got['F4']), ('PASS', 'FAIL', 'WARN'))
         self.tearDown()
         self.setUp()
-        self.set_up(skip=('.marvl/roles.json',))
+        self.set_up(skip=('.kykloma/roles.json',))
         pull = self.submit('Owner')
         report, _, code = rb.run(pull=(REPO, pull['number']))
         got = results(report)
         self.assertEqual((code, got['F1'], got['F2'], got['P4']), (1, 'FAIL', 'UNKNOWN', 'FAIL'))
 
-    def test_pull_request_not_from_marvl(self):
+    def test_pull_request_not_from_kykloma(self):
         self.set_up()
         pull = self.submit('Owner', branch='feature', path='.github/CODEOWNERS', data=b'* @Owner\n')
         report, _, code = rb.run(pull=(REPO, pull['number']))

@@ -18,7 +18,7 @@ from kykloma.api.pdf_process import RenderCancelled, RenderTimeout
 
 API = Path(pdf_preview.__file__).parent
 WORKER = API / 'pdf_wasm_worker.py'
-spec = importlib.util.spec_from_file_location('marvl_test_wasm_worker', WORKER)
+spec = importlib.util.spec_from_file_location('kykloma_test_wasm_worker', WORKER)
 worker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(worker)  # defines functions only; main() runs under __main__
 
@@ -119,7 +119,7 @@ class RealWorker(unittest.TestCase):
         env = {k: os.environ[k] for k in ('SYSTEMROOT', 'WINDIR') if k in os.environ}
         env['PYTHONUTF8'] = '1'
         if diagnostics:
-            env['MARVL_PDF_DIAGNOSTICS'] = '1'
+            env['KYKLOMA_PDF_DIAGNOSTICS'] = '1'
         return subprocess.run([sys.executable, '-I', str(WORKER), '1', '100'], input=self.CORRUPT,
                               capture_output=True, env=env, timeout=120)
 

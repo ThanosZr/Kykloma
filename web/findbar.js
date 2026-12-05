@@ -1,6 +1,6 @@
 'use strict';
 // T007 slice 8 (USER D135 (4), D144): find and replace in the document editor, the first of the
-// Markdown Studio commands that MarVl lacked. Markdown Studio 10.0.1 is a functional reference
+// Markdown Studio commands that Kykloma lacked. Markdown Studio 10.0.1 is a functional reference
 // only (D103: no licence, no code used).
 //  - Ctrl+F opens the bar (the selected text, one line, becomes the query), Ctrl+H opens it with
 //    the replace row; Enter / F3 next, Shift+Enter / Shift+F3 previous, Esc closes and leaves the

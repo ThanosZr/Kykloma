@@ -43,7 +43,7 @@ from kykloma.api import chat as chat_http
 from kykloma.api import workflow as workflow_http
 from kykloma.api import search as search_http
 from kykloma.api import file_view
-from kykloma.api import infra_http  # track G (USER D320–D322): KyKloMA's infrastructure
+from kykloma.api import infra_http  # track G (USER D320–D322): Kykloma's infrastructure
 from kykloma.documents import Documents
 from kykloma.documents.assets import Assets
 from kykloma.documents.latex import LatexRunner
@@ -57,7 +57,7 @@ from kykloma.workers.scheduler import Busy, Scheduler, demo
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
           '/app.css': ('app.css', 'text/css; charset=utf-8'),
           '/theme.css': ('theme.css', 'text/css; charset=utf-8'),  # D2: the colours of the light and dark themes
-          '/shell.css': ('shell.css', 'text/css; charset=utf-8'),  # D3: the new KyKloMA shell, a choice beside MarVl's own
+          '/shell.css': ('shell.css', 'text/css; charset=utf-8'),  # D3: the new shell, a choice beside the classic one
           '/shell.js': ('shell.js', 'text/javascript; charset=utf-8'),  # D3b–D3e, G3: the mockup's screens in «Νέα», the statistics
           '/planner.js': ('planner.js', 'text/javascript; charset=utf-8'),
           '/planner.css': ('planner.css', 'text/css; charset=utf-8'),
@@ -73,7 +73,7 @@ ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js',
           '/pdftools.js': ('pdftools.js', 'text/javascript; charset=utf-8'),  # USER D231 (4)
           # USER D186: the chat with Discord-like channels (kykloma.api.chat).
           '/chat.js': ('chat.js', 'text/javascript; charset=utf-8'), '/chat.css': ('chat.css', 'text/css; charset=utf-8'),
-          # USER D216: "What MarVl does" (one registry for the view and the Navigator).
+          # USER D216: "What Kykloma does" (one registry for the view and the Navigator).
           '/features.js': ('features.js', 'text/javascript; charset=utf-8'), '/features.css': ('features.css', 'text/css; charset=utf-8'),
           '/navmodel.js': ('navmodel.js', 'text/javascript; charset=utf-8'),  # USER D222: the optional model
           '/workflow.js': ('workflow.js', 'text/javascript; charset=utf-8'), '/workflow.css': ('workflow.css', 'text/css; charset=utf-8'),
@@ -128,14 +128,14 @@ class Server(ThreadingHTTPServer):
         # Forum links (R54, links only) open in the system browser; tests replace this.
         self.opener = lambda url: webbrowser.open(url, new=2)
         # R56: the Inbox / private files and the optional Forum window. The launcher sets
-        # browser_exe (the Chromium of the MarVl window); without one the Forum window is
+        # browser_exe (the Chromium of the Kykloma window); without one the Forum window is
         # unavailable and links keep opening in the system browser.
         self.inbox_slot = threading.BoundedSemaphore(1)
         self.inbox = Inbox(workspace_root)
         self.forum_window = ForumWindow(workspace_root)
         self.discord_window = DiscordWindow(workspace_root)  # D180
         self.browser_exe = None
-        self.app_host = 'app'  # USER D257: 'app' (a Chromium app window), 'window' (MarVl's own, embedded.py) or 'tab'
+        self.app_host = 'app'  # USER D257: 'app' (a Chromium app window), 'window' (Kykloma's own, embedded.py) or 'tab'
         # T007 slice 1 (D099): private study documents, the LaTeX adapter and pinned assets.
         self.documents_slot = threading.BoundedSemaphore(1)
         self.doc_assets = Assets(workspace_root)
@@ -203,7 +203,7 @@ class Server(ThreadingHTTPServer):
     def server_bind(self):
         """Bind without http.server's `socket.getfqdn(host)`: that reverse DNS lookup of
         127.0.0.1 took 35 s of every start on a macOS runner (D197, T014-A measurement), from
-        the source as from a package. MarVl never uses `server_name`."""
+        the source as from a package. Kykloma never uses `server_name`."""
         socketserver.TCPServer.server_bind(self)
         host, port = self.server_address[:2]
         self.server_name, self.server_port = host, port
@@ -216,13 +216,13 @@ class Server(ThreadingHTTPServer):
 
     def open_external(self, url):
         """Open a Forum link in the system browser, only on the configured Forum host (R54,
-        links only: nothing of the Forum is fetched by MarVl)."""
+        links only: nothing of the Forum is fetched by Kykloma)."""
         host = forum_host(url)
         forum = self.settings.read()['value']['forum']
         configured = forum['url']
         if host is None or not configured or host != forum_host(configured):
             raise ValueError('not a link of the configured Forum')
-        # R56: in the MarVl Forum window (isolated profile, downloads to the Inbox) if chosen
+        # R56: in the Kykloma Forum window (isolated profile, downloads to the Inbox) if chosen
         # and a Chromium browser is known; otherwise the system browser, as before.
         if forum['window'] == 'app' and self.browser_exe:
             return {'opened': True, 'where': 'window', 'window': self.forum_window.open(self.browser_exe, url, forum['keep_signin'])}
@@ -230,7 +230,7 @@ class Server(ThreadingHTTPServer):
         return {'opened': True, 'where': 'browser'}
 
     def open_discord(self, keep):
-        """D180: the ΣΗΜΜΥ Discord at its fixed address, in the MarVl Discord window when a
+        """D180: the ΣΗΜΜΥ Discord at its fixed address, in the Kykloma Discord window when a
         Chromium browser is known (the person signs in there), otherwise the system browser."""
         if self.browser_exe:
             return {'opened': True, 'where': 'window', 'window': self.discord_window.open(self.browser_exe, DiscordWindow.URL, keep)}
@@ -238,7 +238,7 @@ class Server(ThreadingHTTPServer):
         return {'opened': True, 'where': 'browser'}
 
     def open_link(self, url):
-        """Open one of MarVl's fixed install-guide addresses in the system browser."""
+        """Open one of Kykloma's fixed install-guide addresses in the system browser."""
         threading.Thread(target=self.opener, args=(url,), daemon=True).start()
 
     def configured_forum_host(self):
@@ -346,8 +346,8 @@ class Handler(BaseHTTPRequestHandler):
         for k, v in (headers or {}).items():
             self.send_header(k, v)
         if pdf_meta is not None:
-            self.send_header('X-Marvl-Page', str(pdf_meta[0]))
-            self.send_header('X-Marvl-Pages', str(pdf_meta[1]))
+            self.send_header('X-Kykloma-Page', str(pdf_meta[0]))
+            self.send_header('X-Kykloma-Pages', str(pdf_meta[1]))
         self.end_headers()
         self.wfile.write(data)
 
@@ -363,7 +363,7 @@ class Handler(BaseHTTPRequestHandler):
         if site and site not in (['same-origin'], ['none']):
             return False
         if api:
-            token = self.one('X-Marvl-Session')
+            token = self.one('X-Kykloma-Session')
             if not token: return False
             if hmac.compare_digest(token.encode('utf-8'), s.secret.encode('utf-8')): return True
             if not re.fullmatch('[0-9a-f]{32,64}', token): return False
@@ -419,7 +419,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if infra_http.handle(self, 'GET'):
             return
-        if self.path == '/api/features':  # USER D216: what works on this computer, for "What MarVl does"
+        if self.path == '/api/features':  # USER D216: what works on this computer, for "What Kykloma does"
             if getattr(self, 'window_context', None) is not None:
                 return self.deny()
             return self.reply(200, features_state(self.server))
@@ -533,9 +533,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def inbox_import(self):
         """R56 drag-and-drop / file import: the raw bytes of one file, its name in the
-        X-Marvl-Name header (percent-encoded UTF-8), at most MAX_IMPORT bytes."""
+        X-Kykloma-Name header (percent-encoded UTF-8), at most MAX_IMPORT bytes."""
         s = self.server
-        length, name = self.one('Content-Length'), self.one('X-Marvl-Name')
+        length, name = self.one('Content-Length'), self.one('X-Kykloma-Name')
         if (self.headers.get_all('Transfer-Encoding') or not length or not length.isascii() or not length.isdecimal()
                 or len(length) > len(str(MAX_IMPORT)) or not 1 <= int(length) <= MAX_IMPORT
                 or self.one('Content-Type') != 'application/octet-stream' or not name or len(name) > 2048 or not name.isascii()):
@@ -603,10 +603,10 @@ class Handler(BaseHTTPRequestHandler):
             if self.path == '/api/session-claim' and not data:
                 # The claim is the window's first request, so it also stands for /api/ready
                 # (one round trip at startup, as before D080).
-                secret = s.claim_launch(self.one('X-Marvl-Session'))
+                secret = s.claim_launch(self.one('X-Kykloma-Session'))
                 return self.reply(200, {'session': secret, **self.mark_ready()}) if secret else self.deny()
             if self.path == '/api/window-claim' and not data:
-                return self.reply(200, windows.claim(self.one('X-Marvl-Session')))
+                return self.reply(200, windows.claim(self.one('X-Kykloma-Session')))
             if self.path == '/api/window-state' and record is not None:
                 return self.reply(200, windows.update(record, data))
             if self.path == '/api/window-return' and record is not None:

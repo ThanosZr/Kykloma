@@ -45,15 +45,15 @@ eq([v.body, v.notes.verbatim], ['\\begin{verbatim}\n\\end {verbatim}\n\\end{verb
 eq(body('---'), '\\par\\noindent\\rule{\\linewidth}{0.4pt}\\par', 'rule');
 eq(body('| Μέγεθος | Τιμή | x |\n|:--|--:|:-:|\n| Τάση | $V$ | 100 & 5 |\n| Ρεύμα |'),
   '\\begin{center}\n\\begin{tabular}{lrc}\n\\hline\n\\textbf{Μέγεθος} & \\textbf{Τιμή} & \\textbf{x} \\\\\n\\hline\nΤάση & \\(V\\) & 100 \\& 5 \\\\\nΡεύμα &  &  \\\\\n\\hline\n\\end{tabular}\n\\end{center}', 'table with alignments and a short row');
-eq(body('[MarVl](https://github.com/ThanosZr/marvl#a%20b) και [x](javascript:alert(1)) και [m](mailto:a@b.c)'),
-  '\\href{https://github.com/ThanosZr/marvl\\#a\\%20b}{MarVl} και x (javascript:alert(1)) και \\href{mailto:a@b.c}{m}', 'links: http/mailto only, % and # escaped');
+eq(body('[Kykloma](https://github.com/ThanosZr/M-KyKloMA#a%20b) και [x](javascript:alert(1)) και [m](mailto:a@b.c)'),
+  '\\href{https://github.com/ThanosZr/M-KyKloMA\\#a\\%20b}{Kykloma} και x (javascript:alert(1)) και \\href{mailto:a@b.c}{m}', 'links: http/mailto only, % and # escaped');
 const img = tex('![Κύκλωμα](fig.png)');
 eq([img.body, img.notes.images], ['[\\emph{εικόνα: Κύκλωμα}]', 1], 'image placeholder');
 eq(body('<!-- σχόλιο -->\n\nκείμενο <b>x</b>'), 'κείμενο <b>x</b>', 'HTML comments left out, raw HTML as text');
 eq(body(''), '', 'empty');
 const cover = { style: 'plain', brand: '', title: 'Λύση', subtitle: '', author: 'Α', reviewer_a: '', reviewer_b: '', date: '', tagline: '', accent: '#1f4e79' };
 const withCover = tex('# Θέμα', { cover, labels: { solver: 'Λύτης', reviewerA: 'Α', reviewerB: 'Β', nobody: '—' } }).body;
-ok(withCover.startsWith('% marvl:cover begin') && withCover.includes('\\begin{titlepage}') && withCover.endsWith('\\section*{Θέμα}'), 'the cover page first');
+ok(withCover.startsWith('% kykloma:cover begin') && withCover.includes('\\begin{titlepage}') && withCover.endsWith('\\section*{Θέμα}'), 'the cover page first');
 
 // ---------------------------------------------------------------- the preview's source lines
 const blocks = run('(()=>{const out=[];const walk=(bs,d)=>{for(const b of bs){out.push([d,b.t,b.line,b.end]);if(b.blocks)walk(b.blocks,d+1);if(b.items)b.items.forEach(it=>{out.push([d+1,"item",it.line,null]);walk(it,d+2);});}};walk(mdParse(__s),0);return out;})()',

@@ -1,19 +1,19 @@
 """R56 Forum window: an isolated Chromium app window for the external Forum (iteration 11).
 
 The Forum window is a separate browser process with its own profile, started with a Forum
-address and nothing else. It never gets the MarVl session: it is another profile on another
-origin, the local API needs the session header and MarVl's exact Origin, and MarVl does not
-inject scripts, read pages, cookies or passwords, or automate a sign-in. The only thing MarVl
+address and nothing else. It never gets the Kykloma session: it is another profile on another
+origin, the local API needs the session header and Kykloma's exact Origin, and Kykloma does not
+inject scripts, read pages, cookies or passwords, or automate a sign-in. The only thing Kykloma
 writes into the profile is its download preferences, before the window starts: downloads go
 to the private Inbox (kykloma.api.inbox) without a prompt, PDFs are saved instead of shown in
 the window, and no downloaded type is ever opened automatically.
 
-Profile: temporary by default (created for the window, removed when it closes or MarVl
+Profile: temporary by default (created for the window, removed when it closes or Kykloma
 stops; a removal that fails while the browser's helpers still write into it is retried for
 ``SWEEP_SECONDS`` and on every later status read, never given up silently); with the opt-in
 setting ``forum.keep_signin`` it is kept in
 ``<root>/private/forum-profile`` so the Forum sign-in survives a restart, and "Forget the
-Forum sign-in" deletes it. Unlike the MarVl window, the Forum window keeps Chromium's normal
+Forum sign-in" deletes it. Unlike the Kykloma window, the Forum window keeps Chromium's normal
 network behaviour (system proxy, Safe Browsing for downloads): it browses the real web.
 """
 import json
@@ -32,8 +32,8 @@ WINDOW = '--window-size=1180,860'
 
 
 def command(exe, url, profile):
-    """Chromium command of a Forum window: no MarVl switch that weakens or bypasses
-    anything, and none of the MarVl window's offline switches (it browses the web)."""
+    """Chromium command of a Forum window: no Kykloma switch that weakens or bypasses
+    anything, and none of the Kykloma window's offline switches (it browses the web)."""
     return [exe, '--app=' + url, '--user-data-dir=' + str(profile), '--no-first-run', '--no-default-browser-check',
             '--disable-sync', '--disable-extensions', WINDOW]
 
@@ -70,7 +70,7 @@ def write_preferences(profile, inbox):
     except (OSError, ValueError):
         prefs = {}
     download_preferences(prefs, inbox)
-    part = default / ('.Preferences.marvl.part')
+    part = default / ('.Preferences.kykloma.part')
     part.unlink(missing_ok=True)
     fd = os.open(part, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     with os.fdopen(fd, 'w', encoding='utf-8') as out:
@@ -88,10 +88,10 @@ SETTLE_SECONDS = 2.0
 
 
 class ForumWindow:
-    """At most one Forum browser instance per MarVl session; later links are handed to it
+    """At most one Forum browser instance per Kykloma session; later links are handed to it
     (Chromium's single instance per profile opens them as further app windows)."""
     PROFILE = 'forum-profile'
-    PREFIX = 'marvl-forum-'
+    PREFIX = 'kykloma-forum-'
 
     def __init__(self, root=None):
         self.paths = WorkspacePaths(Path(root if root is not None else default_root()).absolute())
@@ -131,7 +131,7 @@ class ForumWindow:
                 self.recreated += 1
         for path in list(self.leftovers):
             try:
-                shutil.rmtree(path)  # refuses a symbolic link; MarVl made the folder with mkdtemp
+                shutil.rmtree(path)  # refuses a symbolic link; Kykloma made the folder with mkdtemp
             except FileNotFoundError:
                 pass
             except OSError as e:
@@ -229,7 +229,7 @@ class ForumWindow:
             return {'forgotten': True}
 
     def shutdown(self):
-        """Close the Forum window when MarVl stops (its Inbox is watched only meanwhile)."""
+        """Close the Forum window when Kykloma stops (its Inbox is watched only meanwhile)."""
         with self.lock:
             proc = self.proc
         if proc is not None and proc.poll() is None:
@@ -248,21 +248,21 @@ class GitHubWindow(ForumWindow):
     """The GitHub window (USER D135, 17:43: "να ανοίγει … μέσα από την εφαρμογή … για να κάνει εκεί
     τις εγκρίσεις"): the same isolated app window as the Forum window, for github.com pages (a
     pull request, the device-code page, the token page). GitHub's own sign-in and review pages run
-    there; MarVl never sees the password, cookies or the page, and github.com is not framed. Its
+    there; Kykloma never sees the password, cookies or the page, and github.com is not framed. Its
     profile is temporary unless the person keeps the GitHub sign-in (``private/github-profile``);
     downloads go to the Inbox like the Forum window's."""
     PROFILE = 'github-profile'
-    PREFIX = 'marvl-github-'
+    PREFIX = 'kykloma-github-'
 
 
 class DiscordWindow(ForumWindow):
     """The ΣΗΜΜΥ Discord (USER D180, 29/11/2026: "βάλε και το discord της σημμυ να μπορούν να
     μπαίνουν τα παιδιά και από εκεί … να συνδέονται κανονικά"): the same isolated app window, on
     the server's invite page (D190; before, its page in Discord's discovery). The person signs in to Discord there with their
-    own account; MarVl never sees the password, cookies or messages, reads nothing and posts
+    own account; Kykloma never sees the password, cookies or messages, reads nothing and posts
     nothing. The sign-in is kept in ``private/discord-profile`` only if the person chooses so, and
     can be forgotten; downloads go to the Inbox like the Forum window's."""
     PROFILE = 'discord-profile'
-    PREFIX = 'marvl-discord-'
+    PREFIX = 'kykloma-discord-'
     # D190 (USER D187): the server's invite, so a student who is not yet a member can join.
     URL = 'https://discord.com/invite/semmu-947623366276284497'

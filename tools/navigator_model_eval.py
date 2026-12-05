@@ -1,15 +1,15 @@
 """Developer-only (USER D222): the Navigator's optional models measured on the Greek corpora.
 
-For each model: installed through MarVl's own installer (kykloma.navigator_model.install: every
+For each model: installed through Kykloma's own installer (kykloma.navigator_model.install: every
 file checked against its pins before anything is written; the pins of MODELS, or of a pins file
 written by tools/navigator_model_pin.py from the Hub's metadata when MODELS has none yet), then
-a real MarVl server is started on a temporary data root with that model chosen, and
+a real Kykloma server is started on a temporary data root with that model chosen, and
 tools/navigator_corpus.js answers the corpora through it (the page's own code, the model's
 answers from the server). Reported per model: download size, install time, the first targets'
 embedding time, the ranking time p50/p95/max, the server process's peak RSS, and the success
 rate of each corpus with the rules only and with the model at every floor of FLOORS × Z_FLOORS (the similarity, and how far it stands above the request's other scores); the floor is
 chosen on the development corpora (the main corpus, held-out set 1 and the semantic development
-set of paraphrases and requests outside MarVl) and held-out set 2 is reported at that floor only.
+set of paraphrases and requests outside Kykloma) and held-out set 2 is reported at that floor only.
 At a floor, an answer by meaning replaces the rules' fallback; under a weak answer of the rules
 the model's "maybe you mean" is shown (helpful where the rules were wrong and it is right, noise
 where it is wrong). The floor maximises: right answers + helpful suggestions - noise / 2. Needs onnxruntime, tokenizers, numpy and Node, and huggingface.co.
@@ -94,7 +94,7 @@ def measure(model, root, pins):
         same = pins[model]['revision'] == nm.MODELS[model]['revision'] and {k: list(v) for k, v in nm.MODELS[model]['files'].items()} == pins[model]['files']
     else:
         same = None
-    spec = nm.models()[model]  # the MOCK model too, with MARVL_NAVIGATOR_FAKE_MODEL=1 (a dry run of this tool)
+    spec = nm.models()[model]  # the MOCK model too, with KYKLOMA_NAVIGATOR_FAKE_MODEL=1 (a dry run of this tool)
     if spec.get('fake'):
         source = 'MOCK model: no pins, no download'
     out = {'model': model, 'pins_source': source, 'pins_match_hub_now': same, 'bytes': nm.download_bytes(spec)}

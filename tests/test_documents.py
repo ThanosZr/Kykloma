@@ -366,7 +366,7 @@ FAKE_ENGINE = textwrap.dedent('''\
         time.sleep(60)
     if 'FLOOD' in text:
         for _ in range(200000): print('x' * 100)
-    if 'BOMB' in text:  # an endless \\message loop: the log grows until MarVl stops the pass
+    if 'BOMB' in text:  # an endless \\message loop: the log grows until Kykloma stops the pass
         with open(base + '.log', 'w') as log:
             log.write('This is XeTeX\\n')
             while True: log.write('a' * 65536); log.flush()
@@ -418,7 +418,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(result['pdf'], sha(self.pdf))
         self.assertEqual(self.docs.pdf({'doc': self.doc['id'], 'pdf': result['pdf'], 'name': 'x.pdf'}), self.pdf)
         if POSIX:
-            self.assertEqual(stat.S_IMODE((self.folder / '.marvl' / 'last.pdf').stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE((self.folder / '.kykloma' / 'last.pdf').stat().st_mode), 0o600)
         self.set_source('\\documentclass{article}\nFAIL\n')
         failed = self.compile()
         self.assertFalse(failed['ok'])
@@ -428,7 +428,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(self.docs.pdf({'doc': self.doc['id'], 'pdf': result['pdf'], 'name': 'x.pdf'}), self.pdf)  # still the last good one
         with self.assertRaises(KeyError):
             self.docs.pdf({'doc': self.doc['id'], 'pdf': '0' * 64, 'name': 'x.pdf'})
-        self.assertEqual(sorted(p.name for p in (self.folder / '.marvl').iterdir()), ['last.pdf'])
+        self.assertEqual(sorted(p.name for p in (self.folder / '.kykloma').iterdir()), ['last.pdf'])
 
     def test_one_compile_at_a_time_cancel_and_bounded_output(self):
         self.set_source('HANG')
@@ -595,7 +595,7 @@ class RealTeX(unittest.TestCase):
             doc = create(self.docs, format='latex', lang=lang)
             current = self.docs.read({'id': doc['id'], 'path': 'main.tex'})
             text = cover_tex(current['content'], dict(nasty, style=style), lang)
-            self.assertIn('% marvl:cover begin', text)
+            self.assertIn('% kykloma:cover begin', text)
             self.docs.write({'id': doc['id'], 'path': 'main.tex', 'content': text, 'base': current['sha256']})
             folder, main = self.docs.compile_target(doc['id'])
             for engine in engines:
@@ -615,7 +615,7 @@ class HTTP(unittest.TestCase):
         self.server = Server(self.temp.name)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()
-        self.auth = {'X-Marvl-Session': self.server.secret}
+        self.auth = {'X-Kykloma-Session': self.server.secret}
         self.write = {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/json'}
 
     def tearDown(self):
@@ -677,11 +677,11 @@ class HTTP(unittest.TestCase):
         self.assertEqual(opened, ['https://miktex.org/download'])
         status, doc2 = self.post('/api/documents/create', dict(create_body, format='latex'))
         png = b'\x89PNG\r\n\x1a\n' + b'0' * 16
-        headers = {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/octet-stream', 'X-Marvl-Name': quote('σχήμα.png', safe=''), 'X-Marvl-Document': doc2['id']}
+        headers = {**self.auth, 'Origin': self.server.origin, 'Content-Type': 'application/octet-stream', 'X-Kykloma-Name': quote('σχήμα.png', safe=''), 'X-Kykloma-Document': doc2['id']}
         status, added = self.req('/api/documents/import', 'POST', png, headers)
         self.assertEqual((status, added['path']), (200, 'figures/σχήμα.png'))
         self.assertEqual(self.req('/api/documents/import', 'POST', png, {**headers, 'Origin': 'https://evil.example.org'})[0], 403)
-        self.assertEqual(self.req('/api/documents/import', 'POST', b'MZ', {**headers, 'X-Marvl-Name': 'x.png'})[0], 400)
+        self.assertEqual(self.req('/api/documents/import', 'POST', b'MZ', {**headers, 'X-Kykloma-Name': 'x.png'})[0], 400)
         self.assertEqual(self.post('/api/documents/delete', {'id': doc['id'], 'expected': None})[0], 409)
         self.assertEqual(self.post('/api/documents/delete', {'id': doc['id'], 'expected': doc['revision']})[0], 200)
 
@@ -718,7 +718,7 @@ class HTTP(unittest.TestCase):
         data = fixture()
         doc = self.server.documents.create({'title': 'Λύση', 'format': 'latex', 'template': 'solution', 'course_id': None, 'course_title': '',
                                             'year': '', 'period': '', 'exam_label': '', 'problem': '', 'lang': 'el'})
-        keep = Path(self.temp.name) / 'private' / 'documents' / doc['id'] / '.marvl'
+        keep = Path(self.temp.name) / 'private' / 'documents' / doc['id'] / '.kykloma'
         keep.mkdir()
         (keep / 'last.pdf').write_bytes(data)
         ref = {'doc': doc['id'], 'pdf': sha(data), 'name': 'Λύση.pdf'}

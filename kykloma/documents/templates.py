@@ -1,4 +1,4 @@
-"""Starting content of a new study document (T007 slice 1). MarVl's own text, except the
+"""Starting content of a new study document (T007 slice 1). Kykloma's own text, except the
 thesis template, which is the pinned third-party template of kykloma/documents/assets.py.
 
 Values from the request (title, course, exam, problem) are single-line text; they are
@@ -21,17 +21,17 @@ def md_text(value):
 
 WORDS = {
     'el': {'course': 'Μάθημα', 'exam': 'Εξέταση', 'problem': 'Θέμα 1', 'method': 'Μεθοδολογία', 'solution': 'Λύση',
-           'note': 'Ιδιωτικό πρόχειρο λύσης στο MarVl: μένει σε αυτόν τον υπολογιστή μέχρι να επιλέξεις εσύ να το μοιραστείς.',
+           'note': 'Ιδιωτικό πρόχειρο λύσης στο Kykloma: μένει σε αυτόν τον υπολογιστή μέχρι να επιλέξεις εσύ να το μοιραστείς.',
            'step1': 'Γράψε ποιον νόμο ή ποια μέθοδο χρησιμοποιείς.', 'step2': 'Δείξε τα βήματα με τις μονάδες τους.',
            'from': 'Από τον νόμο του Ohm:', 'so': 'Επομένως', 'check': 'Έλεγχος: οι μονάδες συμφωνούν.',
            'tip': 'Μαθηματικά: $...$ μέσα στο κείμενο, $$...$$ ή \\[...\\] σε δική τους γραμμή.',
-           'blank': 'Νέο έγγραφο', 'private': 'Ιδιωτικό πρόχειρο λύσης (MarVl)'},
+           'blank': 'Νέο έγγραφο', 'private': 'Ιδιωτικό πρόχειρο λύσης (Kykloma)'},
     'en': {'course': 'Course', 'exam': 'Exam', 'problem': 'Problem 1', 'method': 'Method', 'solution': 'Solution',
-           'note': 'Private solution draft in MarVl: it stays on this computer until you choose to share it.',
+           'note': 'Private solution draft in Kykloma: it stays on this computer until you choose to share it.',
            'step1': 'State the law or method you use.', 'step2': 'Show the steps with their units.',
            'from': "From Ohm's law:", 'so': 'Therefore', 'check': 'Check: the units agree.',
            'tip': 'Math: $...$ inside text, $$...$$ or \\[...\\] on lines of their own.',
-           'blank': 'New document', 'private': 'Private solution draft (MarVl)'},
+           'blank': 'New document', 'private': 'Private solution draft (Kykloma)'},
 }
 
 
@@ -71,13 +71,13 @@ PREAMBLE = r"""\documentclass[a4paper,11pt]{article}
   \setmainlanguage{greek}
   \setotherlanguage{english}
   % Monospaced text (\texttt, verbatim) in Greek needs a font with Greek, also for its italic.
-  \IfFontExistsTF{DejaVu Sans Mono}{\def\marvlmono{DejaVu Sans Mono}}{%
-  \IfFontExistsTF{Consolas}{\def\marvlmono{Consolas}}{%
-  \IfFontExistsTF{Menlo}{\def\marvlmono{Menlo}}{%
-  \IfFontExistsTF{Courier New}{\def\marvlmono{Courier New}}{}}}}
-  \ifdefined\marvlmono
-    \setmonofont{\marvlmono}[Scale=MatchLowercase]
-    \newfontfamily\greekfonttt{\marvlmono}[Scale=MatchLowercase]
+  \IfFontExistsTF{DejaVu Sans Mono}{\def\kyklomamono{DejaVu Sans Mono}}{%
+  \IfFontExistsTF{Consolas}{\def\kyklomamono{Consolas}}{%
+  \IfFontExistsTF{Menlo}{\def\kyklomamono{Menlo}}{%
+  \IfFontExistsTF{Courier New}{\def\kyklomamono{Courier New}}{}}}}
+  \ifdefined\kyklomamono
+    \setmonofont{\kyklomamono}[Scale=MatchLowercase]
+    \newfontfamily\greekfonttt{\kyklomamono}[Scale=MatchLowercase]
   \fi
 \fi
 \usepackage{amsmath,amssymb}
@@ -96,20 +96,20 @@ def preamble(lang):
 
 
 # T007 slice 8 (D144): what a Markdown solution exported to LaTeX needs beyond the solution
-# preamble: the math packages of what KaTeX accepts in MarVl's builders (the monospaced font with
+# preamble: the math packages of what KaTeX accepts in Kykloma's builders (the monospaced font with
 # Greek is in the solution preamble since D158: \texttt failed there too), struck text (~~x~~),
 # colour for the cover page, links. Packages a
 # smaller TeX may lack (ulem is not in Debian's texlive-latex-extra, found in T007 slice 8; the
 # others are optional too) are loaded only if present, with a plain fallback.
-MARKDOWN_PREAMBLE = r"""\newlength{\marvlstrikew}
-\newcommand{\marvlbm}[1]{\boldsymbol{#1}}
-\newcommand{\marvlcancel}[1]{#1}
-\newcommand{\marvlsout}[1]{\settowidth{\marvlstrikew}{#1}\rlap{\rule[0.5ex]{\marvlstrikew}{0.4pt}}#1}
+MARKDOWN_PREAMBLE = r"""\newlength{\kyklomastrikew}
+\newcommand{\kyklomabm}[1]{\boldsymbol{#1}}
+\newcommand{\kyklomacancel}[1]{#1}
+\newcommand{\kyklomasout}[1]{\settowidth{\kyklomastrikew}{#1}\rlap{\rule[0.5ex]{\kyklomastrikew}{0.4pt}}#1}
 \IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
-\IfFileExists{bm.sty}{\usepackage{bm}}{\let\bm\marvlbm}
-\IfFileExists{cancel.sty}{\usepackage{cancel}}{\let\cancel\marvlcancel}
+\IfFileExists{bm.sty}{\usepackage{bm}}{\let\bm\kyklomabm}
+\IfFileExists{cancel.sty}{\usepackage{cancel}}{\let\cancel\kyklomacancel}
 \usepackage{xcolor}
-\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{\let\sout\marvlsout}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{\let\sout\kyklomasout}
 \providecommand{\R}{\mathbb{R}}
 \providecommand{\N}{\mathbb{N}}
 \providecommand{\Z}{\mathbb{Z}}
@@ -117,8 +117,8 @@ MARKDOWN_PREAMBLE = r"""\newlength{\marvlstrikew}
 \providecommand{\C}{\mathbb{C}}
 \usepackage[hidelinks]{hyperref}
 """
-MARKDOWN_NOTE = {'el': '% Από έγγραφο Markdown του MarVl (Έγγραφα → ⇢ LaTeX).',
-                 'en': '% From a MarVl Markdown document (Documents → ⇢ LaTeX).'}
+MARKDOWN_NOTE = {'el': '% Από έγγραφο Markdown του Kykloma (Έγγραφα → ⇢ LaTeX).',
+                 'en': '% From a Kykloma Markdown document (Documents → ⇢ LaTeX).'}
 
 
 def latex_from_markdown(lang, body):

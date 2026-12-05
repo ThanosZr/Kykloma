@@ -1,4 +1,4 @@
-name: MarVl pinned catalogue replay
+name: Kykloma pinned catalogue replay
 # USER D129 (28/11/2026): the repository is public (no Actions cost), but this workflow stays
 # manual (Actions > Run workflow): it replays the pinned public sources, run when they change.
 on:

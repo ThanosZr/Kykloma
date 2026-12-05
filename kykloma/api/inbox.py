@@ -1,14 +1,14 @@
 """R56 downloads Inbox and private files (T006-A iteration 11, USER D094, design D095).
 
-The Inbox is one MarVl-managed folder, ``<root>/private/inbox``. The Forum window saves its
-downloads there; a person can also drop or import a file into it. MarVl only lists that one
+The Inbox is one Kykloma-managed folder, ``<root>/private/inbox``. The Forum window saves its
+downloads there; a person can also drop or import a file into it. Kykloma only lists that one
 folder: not recursively, regular files only, never through a link, at most MAX_ENTRIES of
 them, newest first, and never a partial download (Chromium writes ``.crdownload`` and renames
 when done) or a file that changed in the last SETTLE_S seconds. For each file it records the
 SHA-256 (at most HASH_BUDGET bytes hashed per listing, so a burst of large files is spread
 over several listings), the size, a type sniffed from the first bytes and, where the platform
 keeps one, the host the browser downloaded it from (host only: a download address can carry
-a session id). MarVl never opens, runs or interprets a file by itself. On an explicit action a
+a session id). Kykloma never opens, runs or interprets a file by itself. On an explicit action a
 file is previewed through the sandboxed PDF renderer (PDF only), attached to a course (copied
 into the content-addressed private store ``<root>/private/files/<sha256>`` with a private
 Library record of kind ``attachment``), or discarded (deleted from the Inbox).
@@ -83,7 +83,7 @@ def extension(name):
 
 def sniff(head, name):
     """(media, warning) from the first bytes and the name. media is one of ATTACHMENT_MEDIA;
-    warning is None, 'runnable' (a program or script: MarVl never runs it) or 'mismatch' (the
+    warning is None, 'runnable' (a program or script: Kykloma never runs it) or 'mismatch' (the
     name says PDF but the content is not, or the reverse)."""
     ext = extension(name)
     if head.startswith(b'%PDF-'):

@@ -1,7 +1,7 @@
-"""Developer-only Chromium acceptance of the MarVl chat (USER D186), fully offline, on the synthetic
+"""Developer-only Chromium acceptance of the Kykloma chat (USER D186), fully offline, on the synthetic
 seeded snapshot (headless; no OS window identity claimed). The local-network connection stays off
 here (tools/chat_lan_e2e.py tests it, D202), and this checks that the page makes no request
-outside MarVl's own origin.
+outside Kykloma's own origin.
 
 Checks: the chat opens with its general category and rooms and nothing to set up; the local note;
 categories and channels created from the server menu and a category's "+" (the typed name becomes
@@ -273,7 +273,7 @@ def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
     out = {}
-    with tempfile.TemporaryDirectory(prefix='marvl-chat-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
+    with tempfile.TemporaryDirectory(prefix='kykloma-chat-e2e-') as root, sync_playwright() as playwright, offline_public_sources():
         seed(root)
         browser = launch_engine(playwright)
         try:

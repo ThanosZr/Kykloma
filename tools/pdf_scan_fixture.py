@@ -437,11 +437,11 @@ def _t1_ops(text, width):
 
 def pfb():
     """A synthetic Type 1 font as a PFB file (ASCII, binary eexec and trailer segments)."""
-    clear = ('%!PS-AdobeFont-1.0: MarVlType1 001.000\n'
+    clear = ('%!PS-AdobeFont-1.0: KyklomaType1 001.000\n'
              '12 dict begin\n'
-             '/FontInfo 2 dict dup begin /FullName (MarVl Synthetic Type 1) readonly def '
-             '/FamilyName (MarVl Synthetic) readonly def end readonly def\n'
-             '/FontName /MarVlType1 def\n'
+             '/FontInfo 2 dict dup begin /FullName (Kykloma Synthetic Type 1) readonly def '
+             '/FamilyName (Kykloma Synthetic) readonly def end readonly def\n'
+             '/FontName /KyklomaType1 def\n'
              '/Encoding 256 array 0 1 255 {1 index exch /.notdef put} for\n'
              'dup 65 /square put dup 66 /ring put dup 67 /triangle put readonly def\n'
              '/PaintType 0 def /FontType 1 def\n'
@@ -504,8 +504,8 @@ def cid_cff():
                    200, -550, 'rmoveto', 0, 350, 400, 0, 0, -350, 'rlineto', 'endchar'),
         charstring(900, 100, 0, 'rmoveto', 700, 0, -350, 700, 'rlineto', 'endchar'),
     ]
-    header, name = b'\x01\x00\x04\x04', _index([b'MarVlCID'])
-    strings = _index([b'Adobe', b'Identity', b'MarVlCID-FD0'])  # SIDs 391, 392, 393
+    header, name = b'\x01\x00\x04\x04', _index([b'KyklomaCID'])
+    strings = _index([b'Adobe', b'Identity', b'KyklomaCID-FD0'])  # SIDs 391, 392, 393
     gsubrs = _index([])
     charset = b'\x00' + struct.pack('>HHH', 1, 2, 3)  # format 0: CIDs of glyphs 1..3
     fdselect = b'\x00' + bytes(len(charstrings))      # format 0: every glyph uses FD 0
@@ -536,7 +536,7 @@ def cid_cff():
 
 TO_UNICODE_CJK = ('/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n'
                   '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n'
-                  '/CMapName /MarVl-Synthetic-CJK-UCS def /CMapType 2 def\n'
+                  '/CMapName /Kykloma-Synthetic-CJK-UCS def /CMapType 2 def\n'
                   '1 begincodespacerange <0000> <FFFF> endcodespacerange\n'
                   '3 beginbfchar <0001> <4E00> <0002> <4E8C> <0003> <4E09> endbfchar\n'
                   'endcmap CMapName currentdict /CMap defineresource pop end end\n').encode()
@@ -592,25 +592,25 @@ def fixture():
     descriptor = (b'<< /Type /FontDescriptor /FontName /%s /Flags %d /FontBBox [0 -200 900 800] /ItalicAngle 0 '
                   b'/Ascent 800 /Descent -200 /CapHeight 700 /StemV 80%s >>')
     # Type 1 from the PFB: built-in encoding, and a /Differences encoding of a, b, c
-    objects[30] = b'<< /Type /Font /Subtype /Type1 /BaseFont /MarVlType1 /FirstChar 65 /LastChar 67 /Widths [900 900 900] /FontDescriptor 32 0 R >>'
-    objects[31] = (b'<< /Type /Font /Subtype /Type1 /BaseFont /MarVlType1 /FirstChar 97 /LastChar 99 /Widths [900 900 900] '
+    objects[30] = b'<< /Type /Font /Subtype /Type1 /BaseFont /KyklomaType1 /FirstChar 65 /LastChar 67 /Widths [900 900 900] /FontDescriptor 32 0 R >>'
+    objects[31] = (b'<< /Type /Font /Subtype /Type1 /BaseFont /KyklomaType1 /FirstChar 97 /LastChar 99 /Widths [900 900 900] '
                    b'/Encoding << /Type /Encoding /Differences [97 /square /ring /triangle] >> /FontDescriptor 32 0 R >>')
-    objects[32] = descriptor % (b'MarVlType1', 4, b' /FontFile 33 0 R')
+    objects[32] = descriptor % (b'KyklomaType1', 4, b' /FontFile 33 0 R')
     objects[33] = _stream(t1, b'/Length1 %d /Length2 %d /Length3 %d' % (length1, length2, length3))
     # CJK: CID-keyed CFF, horizontal and vertical; non-embedded Adobe-Japan1 font
-    cid_font = (b'<< /Type /Font /Subtype /CIDFontType0 /BaseFont /MarVlCID /CIDSystemInfo << /Registry (Adobe) '
+    cid_font = (b'<< /Type /Font /Subtype /CIDFontType0 /BaseFont /KyklomaCID /CIDSystemInfo << /Registry (Adobe) '
                 b'/Ordering (Identity) /Supplement 0 >> /FontDescriptor 43 0 R /DW 900 /W [1 [900 900 900]] /DW2 [880 -1000] >>')
-    objects[40] = b'<< /Type /Font /Subtype /Type0 /BaseFont /MarVlCID-Identity-H /Encoding /Identity-H /DescendantFonts [42 0 R] /ToUnicode 46 0 R >>'
-    objects[41] = b'<< /Type /Font /Subtype /Type0 /BaseFont /MarVlCID-Identity-V /Encoding /Identity-V /DescendantFonts [42 0 R] /ToUnicode 46 0 R >>'
+    objects[40] = b'<< /Type /Font /Subtype /Type0 /BaseFont /KyklomaCID-Identity-H /Encoding /Identity-H /DescendantFonts [42 0 R] /ToUnicode 46 0 R >>'
+    objects[41] = b'<< /Type /Font /Subtype /Type0 /BaseFont /KyklomaCID-Identity-V /Encoding /Identity-V /DescendantFonts [42 0 R] /ToUnicode 46 0 R >>'
     objects[42] = cid_font
-    objects[43] = descriptor % (b'MarVlCID', 4, b' /FontFile3 44 0 R')
+    objects[43] = descriptor % (b'KyklomaCID', 4, b' /FontFile3 44 0 R')
     objects[44] = _stream(cid, b'/Subtype /CIDFontType0C')
-    objects[45] = (b'<< /Type /Font /Subtype /Type0 /BaseFont /MarVlNonEmbeddedMincho /Encoding /UniJIS-UCS2-H '
+    objects[45] = (b'<< /Type /Font /Subtype /Type0 /BaseFont /KyklomaNonEmbeddedMincho /Encoding /UniJIS-UCS2-H '
                    b'/DescendantFonts [47 0 R] >>')
     objects[46] = _stream(TO_UNICODE_CJK)
-    objects[47] = (b'<< /Type /Font /Subtype /CIDFontType0 /BaseFont /MarVlNonEmbeddedMincho /CIDSystemInfo << /Registry (Adobe) '
+    objects[47] = (b'<< /Type /Font /Subtype /CIDFontType0 /BaseFont /KyklomaNonEmbeddedMincho /CIDSystemInfo << /Registry (Adobe) '
                    b'/Ordering (Japan1) /Supplement 6 >> /FontDescriptor 48 0 R /DW 1000 >>')
-    objects[48] = descriptor % (b'MarVlNonEmbeddedMincho', 6, b'')
+    objects[48] = descriptor % (b'KyklomaNonEmbeddedMincho', 6, b'')
     for page_number, obj in zip(range(1, PAGES + 1), range(3, 8)):
         w, h = page_size(page_number)
         objects[obj] = (b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Contents %d 0 R /Resources %s >>'

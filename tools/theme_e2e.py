@@ -1,11 +1,11 @@
 """Developer-only acceptance of the themes (D2, USER D285 (2), D308): offline, on the synthetic seeded
-snapshot, in Chromium, Firefox or WebKit (MARVL_E2E_ENGINE), headless.
+snapshot, in Chromium, Firefox or WebKit (KYKLOMA_E2E_ENGINE), headless.
 
-Checks: the default is the system's theme; with the system light the page has MarVl's own light
+Checks: the default is the system's theme; with the system light the page has Kykloma's own light
 colours, with the system dark the navy ones that tools/theme_build.py computes; light chosen in
 Settings wins over a dark system and dark over a light one, both kept after a reload; a view in a
 separate window takes the theme and follows a change; the form controls follow (color-scheme); no
-page error, no request outside MarVl; the system's theme again at the end.
+page error, no request outside Kykloma; the system's theme again at the end.
 """
 from tools.e2e_engine import launch as launch_engine  # USER D257: chromium, firefox or webkit
 import json
@@ -54,7 +54,7 @@ def run(browser, server, out):
     errors, foreign = [], []
     light = [rgb(ROOT_BG), rgb(INK), 'light']
     night = [rgb(dark(ROOT_BG)), rgb(dark(INK)), 'dark']
-    # The system light: MarVl's own colours, the setting at its default.
+    # The system light: Kykloma's own colours, the setting at its default.
     context, page = open_page(browser, server, 'light', errors, foreign)
     require(page.evaluate('settingsValue.workspace.theme') == 'system', 'the system’s theme by default')
     expect(page.locator('html')).to_have_attribute('data-theme', 'system')
@@ -93,7 +93,7 @@ def run(browser, server, out):
     require(colours(page) == night, 'the system’s again: %r' % colours(page))
     context.close()
     require(not errors, 'page errors: %r' % errors)
-    require(not foreign, 'requests outside MarVl: %r' % foreign)
+    require(not foreign, 'requests outside Kykloma: %r' % foreign)
     out.update({'light': light[:2], 'dark': night[:2], 'separate_window': 'follows', 'reload': 'kept'})
 
 

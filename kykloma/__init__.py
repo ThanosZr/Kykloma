@@ -1,4 +1,4 @@
-"""MarVl application package."""
+"""Kykloma application package."""
 import sys
 
 __version__ = "0.5.0"
@@ -9,5 +9,5 @@ def packaged():
 
     T014-A: such a build has no Python interpreter to run the PDF workers with and no PDF
     renderer (no PDF WASM in a package before its licence check), so the PDF paths say so
-    instead of spawning `sys.executable`, which is MarVl itself there."""
+    instead of spawning `sys.executable`, which is Kykloma itself there."""
     return bool(getattr(sys, 'frozen', False))

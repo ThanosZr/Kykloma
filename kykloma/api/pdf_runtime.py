@@ -1,19 +1,19 @@
-"""The PDF renderer's Python packages, installed from inside MarVl (USER D230, D231).
+"""The PDF renderer's Python packages, installed from inside Kykloma (USER D230, D231).
 
 `requirements-pdf.txt` pins the `pdf` extra with the SHA-256 of every wheel
 (tools/pdf_runtime_pin.py). The PDF viewer's "Install the PDF renderer" button runs, on the
 person's click only, as a cancellable job of the scheduler:
 
-    <the Python that runs MarVl> -m pip install --require-hashes --only-binary=:all: --no-deps
+    <the Python that runs Kykloma> -m pip install --require-hashes --only-binary=:all: --no-deps
         --target <temporary folder> -r requirements-pdf.txt
 
 then checks the installed versions and moves the folder into `kykloma/api/pdf-runtime/<tag>`
 (beside the pinned pdfium.wasm; git-ignored; never in a package). Wheels only, so nothing is
 built or run while installing; the person's Python environment is not changed; it is always
-the Python that runs MarVl, not another one on PATH.
+the Python that runs Kykloma, not another one on PATH.
 
 The workers run with `python -I`, which ignores the user's site-packages and PYTHONPATH, so the
-host tells them where the packages are (`MARVL_PDF_PATH`): this folder, or the folder of a
+host tells them where the packages are (`KYKLOMA_PDF_PATH`): this folder, or the folder of a
 package installed outside the isolated path (`pip install --user`, D230 (1)).
 """
 import importlib.metadata
@@ -31,7 +31,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 REQUIREMENTS = ROOT / 'requirements-pdf.txt'
 BASE = Path(__file__).resolve().parent / 'pdf-runtime'
-ENV = 'MARVL_PDF_PATH'
+ENV = 'KYKLOMA_PDF_PATH'
 # The `pdf` extra (pyproject.toml); tests check that the three agree.
 PINS = {'linux': {'pypdfium2': '5.8.0', 'pillow': '12.3.0'}, 'win32': {'wasmtime': '51.0.0'}, 'darwin': {'wasmtime': '51.0.0'}}
 MAX_LOG = 64 * 1024
@@ -92,7 +92,7 @@ def isolated_path():
 
 
 def worker_path(platform=None, base=None, distribution=None, isolated=None):
-    """The folders to put on a worker's path (`MARVL_PDF_PATH`), in order: MarVl's own folder
+    """The folders to put on a worker's path (`KYKLOMA_PDF_PATH`), in order: Kykloma's own folder
     when it holds the pinned packages; otherwise the folders of the packages found by this
     Python that a `python -I` worker would not see (the user's site-packages). Reads package
     metadata only; imports nothing."""
@@ -112,7 +112,7 @@ def worker_path(platform=None, base=None, distribution=None, isolated=None):
 
 
 def worker_env(env, platform=None, base=None):
-    """`env` (the worker's environment) with MARVL_PDF_PATH set when the worker needs it."""
+    """`env` (the worker's environment) with KYKLOMA_PDF_PATH set when the worker needs it."""
     paths = worker_path(platform, base)
     if paths:
         env[ENV] = os.pathsep.join(paths)
@@ -145,7 +145,7 @@ def pip_env(environ=None):
 
 def install(checkpoint=lambda progress=None: None, base=None, run=subprocess.Popen, python=None,
             requirements=None, platform=None, poll=0.2, want=None):
-    """Install the pinned packages into MarVl's folder; returns the folder's tag, or raises
+    """Install the pinned packages into Kykloma's folder; returns the folder's tag, or raises
     `RuntimeError(category)` (pip, hash, wheel, network, space, permission, pip_failed, versions)
     after removing everything it wrote. `checkpoint` raises InterruptedError on cancel/timeout."""
     if not (want or pins(platform)):

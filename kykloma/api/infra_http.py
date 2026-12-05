@@ -1,4 +1,4 @@
-"""Routes of KyKloMA's infrastructure (track G, G0/G3; USER D322, kykloma.core.infra).
+"""Routes of Kykloma's infrastructure (track G, G0/G3; USER D322, kykloma.core.infra).
 
 GET  /api/infra           the infrastructure's state: not-configured, invalid-address, unreachable, invalid or found
 POST /api/infra/check     {}: the same, checked again now (Settings → «Υποδομή» → «Έλεγχος»)

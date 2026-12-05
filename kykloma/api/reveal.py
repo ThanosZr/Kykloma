@@ -1,8 +1,8 @@
 """Open a folder in the system's file manager; on Windows maximized and in front (D265, D266).
 
 Windows gives the foreground only to the process that received the person's last input. A click
-in MarVl's window is input to the browser's (or the own window's) process, so a folder that
-MarVl's server opens with ShellExecute comes up behind, at normal size, its taskbar button
+in Kykloma's window is input to the browser's (or the own window's) process, so a folder that
+Kykloma's server opens with ShellExecute comes up behind, at normal size, its taskbar button
 flashing. Here the folder is opened maximized (``show_cmd``), then its File Explorer window
 (class ``CabinetWClass``) is looked for, for at most two seconds, and brought to the front: the
 looking thread attaches its input to the foreground thread (``AttachThreadInput``), which lets
@@ -56,7 +56,7 @@ def reveal_windows(folder, *, startfile=None, api=None, background=True, clock=t
     if not background:
         return bring_forward(folder, before, api, clock=clock, sleep=sleep)
     thread = threading.Thread(target=_quietly, args=(bring_forward, folder, before, api),
-                              name='marvl-reveal', daemon=True)
+                              name='kykloma-reveal', daemon=True)
     thread.start()
     return thread
 

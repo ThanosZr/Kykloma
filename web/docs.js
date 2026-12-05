@@ -15,7 +15,7 @@ const docsWords={en:{title:'Documents',intro:'Your private solution drafts and L
     tex:'LaTeX on this computer',texFound:'Found: {n}',texNone:'No LaTeX found. Markdown drafts work without it; LaTeX documents need it to compile.',recheck:'Check again',bib:'BibTeX',
     guide:'How to install LaTeX',g_windows:'Windows',g_macos:'macOS',g_linux:'Linux',
     gw1:'MiKTeX (smaller, installs missing packages itself): during setup choose “Install missing packages on-the-fly: Yes”.',gw2:'or TeX Live (complete, about 8 GB).',
-    gm1:'MacTeX (complete TeX Live for macOS). After installing, open MarVl again.',
+    gm1:'MacTeX (complete TeX Live for macOS). After installing, open Kykloma again.',
     gl1:'Debian / Ubuntu (enough for the solution templates and the thesis template):',gl2:'Fedora:',gl3:'Arch:',
     gnote:'The thesis template also needs the extra fonts (Libertinus, Bera Mono): texlive-fonts-extra on Debian/Ubuntu, included in MiKTeX/MacTeX/full TeX Live. After installing, press “Check again”.',
     openSite:'Open {n}',copy:'Copy',copied:'Copied.',
@@ -42,7 +42,7 @@ el:{title:'Έγγραφα',intro:'Τα ιδιωτικά σου πρόχειρα 
     tex:'LaTeX στον υπολογιστή σου',texFound:'Βρέθηκε: {n}',texNone:'Δεν βρέθηκε LaTeX. Τα πρόχειρα Markdown δουλεύουν χωρίς αυτό· τα έγγραφα LaTeX το χρειάζονται για μεταγλώττιση.',recheck:'Έλεγχος ξανά',bib:'BibTeX',
     guide:'Πώς εγκαθιστώ LaTeX',g_windows:'Windows',g_macos:'macOS',g_linux:'Linux',
     gw1:'MiKTeX (μικρότερο, εγκαθιστά μόνο του όσα πακέτα λείπουν): στην εγκατάσταση διάλεξε «Install missing packages on-the-fly: Yes».',gw2:'ή TeX Live (πλήρες, περίπου 8 GB).',
-    gm1:'MacTeX (πλήρες TeX Live για macOS). Μετά την εγκατάσταση άνοιξε ξανά το MarVl.',
+    gm1:'MacTeX (πλήρες TeX Live για macOS). Μετά την εγκατάσταση άνοιξε ξανά το Kykloma.',
     gl1:'Debian / Ubuntu (αρκούν για τα πρότυπα λύσης και το πρότυπο διπλωματικής):',gl2:'Fedora:',gl3:'Arch:',
     gnote:'Το πρότυπο διπλωματικής θέλει και τις επιπλέον γραμματοσειρές (Libertinus, Bera Mono): texlive-fonts-extra σε Debian/Ubuntu· περιλαμβάνονται στο MiKTeX/MacTeX/πλήρες TeX Live. Μετά την εγκατάσταση πάτα «Έλεγχος ξανά».',
     openSite:'Άνοιγμα {n}',copy:'Αντιγραφή',copied:'Αντιγράφηκε.',
@@ -605,7 +605,7 @@ async function docsAddImage(st,file){
     st.image=null;
     if(!file||file.size>16*1024*1024||!/\.(png|jpe?g|pdf)$/i.test(file.name)){st.message=dsw('imageFailed');docsEditorUpdate(st);return;}
     try{const r=await fetch('/api/documents/import',{method:'POST',cache:'no-store',credentials:'omit',body:file,
-            headers:{'X-Marvl-Session':session,'Content-Type':'application/octet-stream','X-Marvl-Name':encodeURIComponent(file.name),'X-Marvl-Document':st.id}});
+            headers:{'X-Kykloma-Session':session,'Content-Type':'application/octet-stream','X-Kykloma-Name':encodeURIComponent(file.name),'X-Kykloma-Document':st.id}});
         if(!r.ok)throw Error('import');const out=await r.json();st.image=out.path;st.message='';
         const info=await api('/api/documents/files',{id:st.id});st.files=info.files;}
     catch{st.message=dsw('imageFailed');}

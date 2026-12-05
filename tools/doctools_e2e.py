@@ -301,9 +301,9 @@ def run(browser, server, root):
         lc = led.locator('.dt-panel[data-dt-panel="cover"]')
         lc.locator('[data-dt-cover="author"]').fill('Α. Φοιτητής & Σία')
         lc.locator('[data-dt-cover-save]').click()
-        expect(lc.locator('[data-dt-cover-status]')).to_contain_text('between the “marvl:cover” comments')
+        expect(lc.locator('[data-dt-cover-status]')).to_contain_text('between the “kykloma:cover” comments')
         with_cover = led.locator('.docs-source').input_value()
-        require('% marvl:cover begin' in with_cover and '\\usepackage{xcolor} % marvl:cover' in with_cover and 'Α. Φοιτητής \\& Σία' in with_cover, 'titlepage written')
+        require('% kykloma:cover begin' in with_cover and '\\usepackage{xcolor} % kykloma:cover' in with_cover and 'Α. Φοιτητής \\& Σία' in with_cover, 'titlepage written')
         require(server.documents.files(tex['id'])['cover']['author'] == 'Α. Φοιτητής & Σία', 'LaTeX cover kept in the record')
         if server.latex.tex_state(force=True)['engines']:
             led.locator('[data-docs-compile]').click()
@@ -375,7 +375,7 @@ def main():
     from kykloma.documents.assets import Assets
     from tools.synthetic_cache import offline_public_sources, seed
     report = {'doctools_e2e': 'passed', 'source': 'synthetic seeded catalogue', 'network': 'page: none; KaTeX: ' + ('copied' if args.assets else 'pinned install')}
-    with tempfile.TemporaryDirectory(prefix='marvl-doctools-e2e-') as root:
+    with tempfile.TemporaryDirectory(prefix='kykloma-doctools-e2e-') as root:
         target = Path(root) / 'cache' / 'assets'
         if args.assets:
             shutil.copytree(args.assets, target)

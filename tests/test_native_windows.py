@@ -23,7 +23,7 @@ class NativeWindowHTTP(unittest.TestCase):
             server.native_windows.launch = launch
             def req(path, data=None, token=None):
                 c = http.client.HTTPConnection('127.0.0.1',server.server_port,timeout=5)
-                headers={'Origin':server.origin,'X-Marvl-Session':token or server.secret,'Content-Type':'application/json'}
+                headers={'Origin':server.origin,'X-Kykloma-Session':token or server.secret,'Content-Type':'application/json'}
                 try:
                     c.request('GET' if data is None else 'POST',path,None if data is None else json.dumps(data),headers)
                     response=c.getresponse(); return response.status,json.loads(response.read())
@@ -69,7 +69,7 @@ class NativeWindowHTTP(unittest.TestCase):
             server.native_windows.launch = lambda ticket, geometry: (tickets.append(ticket), Host())[1]
             def req(path, data=None, token=None):
                 c = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
-                headers = {'Origin': server.origin, 'X-Marvl-Session': token or server.secret, 'Content-Type': 'application/json'}
+                headers = {'Origin': server.origin, 'X-Kykloma-Session': token or server.secret, 'Content-Type': 'application/json'}
                 try:
                     c.request('GET' if data is None else 'POST', path, None if data is None else json.dumps(data), headers)
                     response = c.getresponse(); response.read(); return response.status

@@ -10,13 +10,13 @@
 const fvWords={en:{fit:'Fit',actual:'100%',zoomIn:'Zoom in',zoomOut:'Zoom out',rotate:'Rotate',wrap:'Wrap lines',rendered:'Rendered',source:'Source',window:'⧉ New window',windowTitle:'Open in a separate window',
     loading:'Reading the file…',missing:'The file is not in the local cache.',download:'Download the pinned file',failed:'This file cannot be shown.',tooLarge:'Too large to show here (at most 64 MiB; images 32 MiB).',
     image:'Image',text:'Text',archive:'Archive',office:'Office document ({n})',other:'File',size:'Size',type:'Type',sha:'SHA-256',encoding:'Encoding',truncated:'Only the first 1 MiB is shown.',
-    entries:'{n} entries',notListed:'Too many entries to list ({n}).',folder:'folder',otherNote:'MarVl cannot show this type of file; it never opens files with other programs or runs them.',
-    runnable:'A program or script: MarVl never runs it.',officeNote:'The text of Office files is not shown yet; this is the list of what the file contains.',preview:'Preview'},
+    entries:'{n} entries',notListed:'Too many entries to list ({n}).',folder:'folder',otherNote:'Kykloma cannot show this type of file; it never opens files with other programs or runs them.',
+    runnable:'A program or script: Kykloma never runs it.',officeNote:'The text of Office files is not shown yet; this is the list of what the file contains.',preview:'Preview'},
 el:{fit:'Προσαρμογή',actual:'100%',zoomIn:'Μεγέθυνση',zoomOut:'Σμίκρυνση',rotate:'Περιστροφή',wrap:'Αναδίπλωση γραμμών',rendered:'Απόδοση',source:'Πηγή',window:'⧉ Νέο παράθυρο',windowTitle:'Άνοιγμα σε ξεχωριστό παράθυρο',
     loading:'Ανάγνωση του αρχείου…',missing:'Το αρχείο δεν βρίσκεται στην τοπική cache.',download:'Λήψη του δεσμευμένου αρχείου',failed:'Αυτό το αρχείο δεν μπορεί να εμφανιστεί.',tooLarge:'Πολύ μεγάλο για προβολή εδώ (έως 64 MiB· εικόνες 32 MiB).',
     image:'Εικόνα',text:'Κείμενο',archive:'Συμπιεσμένο',office:'Έγγραφο Office ({n})',other:'Αρχείο',size:'Μέγεθος',type:'Τύπος',sha:'SHA-256',encoding:'Κωδικοποίηση',truncated:'Εμφανίζεται μόνο το πρώτο 1 MiB.',
-    entries:'{n} καταχωρίσεις',notListed:'Πάρα πολλές καταχωρίσεις για λίστα ({n}).',folder:'φάκελος',otherNote:'Το MarVl δεν μπορεί να δείξει αυτόν τον τύπο αρχείου· δεν ανοίγει ποτέ αρχεία με άλλα προγράμματα και δεν τα εκτελεί.',
-    runnable:'Πρόγραμμα ή script: το MarVl δεν το εκτελεί ποτέ.',officeNote:'Το κείμενο των αρχείων Office δεν εμφανίζεται ακόμη· αυτή είναι η λίστα του περιεχομένου τους.',preview:'Προβολή'}};
+    entries:'{n} καταχωρίσεις',notListed:'Πάρα πολλές καταχωρίσεις για λίστα ({n}).',folder:'φάκελος',otherNote:'Το Kykloma δεν μπορεί να δείξει αυτόν τον τύπο αρχείου· δεν ανοίγει ποτέ αρχεία με άλλα προγράμματα και δεν τα εκτελεί.',
+    runnable:'Πρόγραμμα ή script: το Kykloma δεν το εκτελεί ποτέ.',officeNote:'Το κείμενο των αρχείων Office δεν εμφανίζεται ακόμη· αυτή είναι η λίστα του περιεχομένου τους.',preview:'Προβολή'}};
 const fvw=(k,n)=>{const s=fvWords[typeof lang==='string'&&lang==='el'?'el':'en'][k]??k;return n===undefined?s:s.replace('{n}',String(n));};
 const fvIsPdf=ref=>!!ref&&(!!ref.doc||String(ref.path||ref.name||'').toLowerCase().endsWith('.pdf'));
 function fvSize(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(n<10240?1:0)+' KiB':(n/1048576).toFixed(1)+' MiB';}
@@ -36,7 +36,7 @@ function viewerButtons(ref,label){
     return [a,b];
 }
 async function fvPost(path,ref,signal){
-    return fetch(path,{method:'POST',headers:{'X-Marvl-Session':session,'Content-Type':'application/json'},credentials:'omit',cache:'no-store',signal,body:JSON.stringify({ref})});
+    return fetch(path,{method:'POST',headers:{'X-Kykloma-Session':session,'Content-Type':'application/json'},credentials:'omit',cache:'no-store',signal,body:JSON.stringify({ref})});
 }
 function filePanel(panel,t){
     let objectURL=null,disposed=false,controller=new AbortController(),info=null,fit=true,rotate=0,rendered=true,wrap=true;

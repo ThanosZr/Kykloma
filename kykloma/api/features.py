@@ -1,4 +1,4 @@
-"""What works on this computer, for the "What MarVl does" view (USER D216, web/features.js).
+"""What works on this computer, for the "What Kykloma does" view (USER D216, web/features.js).
 
 GET /api/features: whether this is a packaged build, what the PDF renderer lacks (None when it
 is installed; kykloma.api.pdf_preview.renderer_missing reads package metadata and files only and

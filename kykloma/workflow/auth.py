@@ -1,21 +1,21 @@
 """Sign-in to GitHub without git (USER D135): a GitHub App's device code, or a fine-grained token.
 
-Device code (main way, GitHub "Generating a user access token for a GitHub App"): MarVl asks
-github.com for a code with the App's **client ID only** (no client secret exists in MarVl), the
-person enters the code at https://github.com/login/device in any browser or phone, MarVl polls
+Device code (main way, GitHub "Generating a user access token for a GitHub App"): Kykloma asks
+github.com for a code with the App's **client ID only** (no client secret exists in Kykloma), the
+person enters the code at https://github.com/login/device in any browser or phone, Kykloma polls
 at the interval GitHub gives (``slow_down`` adds 5 s) and receives a user access token (8 hours)
 and a refresh token (about 6 months); the refresh needs no client secret for a device-code token.
 The token can do only what both the person and the App may do, in the repositories where the
 owner installed the App.
 
 Fine-grained token (alternative): the person creates it on github.com from a pre-filled link
-(name, owner, expiry, contents and pull requests write) and pastes it into MarVl. GitHub does not
+(name, owner, expiry, contents and pull requests write) and pastes it into Kykloma. GitHub does not
 let a fine-grained token contribute where its owner is only an outside or repository collaborator,
 so this works in an organization's repository (members) or for the repository's owner.
 
 Either token is kept by the operating system's credential store (Windows Credential Manager,
 macOS Keychain, the Secret Service on Linux through ``secret-tool``); if none is available it is
-kept in memory until MarVl stops, never in a file. The page never receives it.
+kept in memory until Kykloma stops, never in a file. The page never receives it.
 """
 import base64
 import ctypes
@@ -27,9 +27,12 @@ import threading
 import time
 from urllib.parse import urlencode
 
+from kykloma import legacy
 from kykloma.workflow.github import GitHubError, Http, bases
 
-SERVICE = 'MarVl'
+SERVICE = 'Kykloma'  # macOS Keychain
+SECRET_SERVICE = 'kykloma'  # Linux Secret Service
+TARGET = 'Kykloma/github'  # Windows Credential Manager
 ACCOUNT = 'github'
 GRANT = 'urn:ietf:params:oauth:grant-type:device_code'
 CLIENT_ID = __import__('re').compile(r'(?:Iv[0-9]\.[0-9a-f]{16}|Iv[0-9]{2}[A-Za-z0-9]{12,40}|[A-Za-z0-9]{20})')
@@ -44,10 +47,10 @@ def valid_token(value):
     return type(value) is str and TOKEN.fullmatch(value) is not None
 
 
-def token_link(owner, name='MarVl', days=90):
+def token_link(owner, name='Kykloma', days=90):
     """The pre-filled github.com page for a fine-grained token (contents and pull requests
     write, metadata read implied); the person still picks the repository there."""
-    query = urlencode({'name': name, 'description': 'MarVl: submit and review solutions', 'target_name': owner,
+    query = urlencode({'name': name, 'description': 'Kykloma: submit and review solutions', 'target_name': owner,
                        'expires_in': days, 'contents': 'write', 'pull_requests': 'write'})
     return bases()[1] + '/settings/personal-access-tokens/new?' + query
 
@@ -118,7 +121,7 @@ class DeviceLogin:
         self.info = device_start(client_id, http)
         self.status, self.reason = 'waiting', None
         self.deadline = time.time() + self.info['expires_in']
-        self.thread = threading.Thread(target=self._run, name='marvl-device-login', daemon=True)
+        self.thread = threading.Thread(target=self._run, name='kykloma-device-login', daemon=True)
         self.thread.start()
 
     def _run(self):
@@ -178,7 +181,7 @@ class WindowsStore:
     """Windows Credential Manager (CredWriteW / CredReadW / CredDeleteW), a generic credential."""
     name = 'windows'
 
-    def __init__(self, target='MarVl/github'):
+    def __init__(self, target=TARGET):
         from ctypes import wintypes
         self.TARGET = target  # tests use their own target, never the person's credential
 
@@ -223,8 +226,9 @@ class WindowsStore:
 class CommandStore:
     """macOS ``security`` or Linux ``secret-tool``; the secret goes through stdin, never argv."""
 
-    def __init__(self, kind, exe, account=ACCOUNT):
+    def __init__(self, kind, exe, account=ACCOUNT, service=None):
         self.name, self.exe, self.account = kind, exe, account
+        self.service = service or (SECRET_SERVICE if kind == 'secret-tool' else SERVICE)
 
     def _run(self, args, data=None):
         return subprocess.run([self.exe] + args, input=data, capture_output=True, timeout=15)
@@ -232,17 +236,17 @@ class CommandStore:
     def save(self, text):
         encoded = base64.b64encode(text.encode('utf-8')).decode('ascii')  # no quoting issues
         if self.name == 'secret-tool':
-            r = self._run(['store', '--label=MarVl GitHub', 'service', 'marvl', 'account', self.account], encoded.encode('ascii'))
+            r = self._run(['store', '--label=Kykloma GitHub', 'service', self.service, 'account', self.account], encoded.encode('ascii'))
         else:
-            r = self._run(['-i'], ('add-generic-password -U -s %s -a %s -w %s\n' % (SERVICE, self.account, encoded)).encode('ascii'))
+            r = self._run(['-i'], ('add-generic-password -U -s %s -a %s -w %s\n' % (self.service, self.account, encoded)).encode('ascii'))
         if r.returncode != 0:
             raise OSError('credential store refused')
 
     def load(self):
         if self.name == 'secret-tool':
-            r = self._run(['lookup', 'service', 'marvl', 'account', self.account])
+            r = self._run(['lookup', 'service', self.service, 'account', self.account])
         else:
-            r = self._run(['find-generic-password', '-s', SERVICE, '-a', self.account, '-w'])
+            r = self._run(['find-generic-password', '-s', self.service, '-a', self.account, '-w'])
         if r.returncode != 0 or not r.stdout.strip():
             return None
         try:
@@ -252,23 +256,58 @@ class CommandStore:
 
     def delete(self):
         if self.name == 'secret-tool':
-            self._run(['clear', 'service', 'marvl', 'account', self.account])
+            self._run(['clear', 'service', self.service, 'account', self.account])
         else:
-            self._run(['delete-generic-password', '-s', SERVICE, '-a', self.account])
+            self._run(['delete-generic-password', '-s', self.service, '-a', self.account])
+
+
+class Migrating:
+    """A store under the new names. An entry saved before D330 under the earlier names is read
+    once, saved under the new one and removed from the old place; signing out removes both."""
+
+    def __init__(self, store, old):
+        self.store, self.old, self.name = store, old, store.name
+
+    def save(self, text):
+        self.store.save(text)
+
+    def load(self):
+        text = self.store.load()
+        if text is not None:
+            return text
+        try:
+            text = self.old.load()
+        except OSError:
+            return None
+        if text is not None:
+            try:
+                self.store.save(text)
+                self.old.delete()
+            except OSError:
+                pass  # read again from the old place next time; nothing is lost
+        return text
+
+    def delete(self):
+        self.store.delete()
+        try:
+            self.old.delete()
+        except OSError:
+            pass
 
 
 def system_store():
     """The operating system's credential store, or a MemoryStore when there is none."""
     try:
         if sys.platform == 'win32':
-            return WindowsStore()
+            return Migrating(WindowsStore(), WindowsStore(legacy.WINDOWS_TARGET))
         if sys.platform == 'darwin' and shutil.which('security'):
-            return CommandStore('keychain', shutil.which('security'))
+            exe = shutil.which('security')
+            return Migrating(CommandStore('keychain', exe), CommandStore('keychain', exe, service=legacy.KEYCHAIN_SERVICE))
         exe = shutil.which('secret-tool')
         if exe:
-            probe = subprocess.run([exe, 'lookup', 'service', 'marvl-probe', 'account', 'none'], capture_output=True, timeout=10)
+            probe = subprocess.run([exe, 'lookup', 'service', 'kykloma-probe', 'account', 'none'], capture_output=True, timeout=10)
             if probe.returncode in (0, 1) and b'org.freedesktop' not in probe.stderr:
-                return CommandStore('secret-tool', exe)
+                return Migrating(CommandStore('secret-tool', exe), CommandStore('secret-tool', exe, service=legacy.SECRET_SERVICE))
     except (OSError, subprocess.SubprocessError, AttributeError):
         pass
     return MemoryStore()
@@ -301,7 +340,7 @@ class Credentials:
                 self.store.save(text)
                 where = self.store.name
             except (OSError, ValueError):
-                where = 'memory'  # kept until MarVl stops; the page says so
+                where = 'memory'  # kept until Kykloma stops; the page says so
             self._cached, self._loaded = dict(value, where=where), True
 
     def clear(self):

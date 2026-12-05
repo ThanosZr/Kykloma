@@ -5,7 +5,7 @@ counted browser processes, and `resource.getrusage` (pdf_stress) does not exist 
 Windows. This sampler walks the descendants of given root PIDs with psutil, classifies
 each process by role (browser, renderer, renderer:extension, renderer:top_chrome (the
 browser's own WebUI, e.g. the omnibox popup), gpu, utility:<service>, zygote, crashpad, the
-MarVl PDF workers, the Playwright driver, ...) from its executable name and its
+Kykloma PDF workers, the Playwright driver, ...) from its executable name and its
 Chromium `--type=` / `--utility-sub-type=` switches, and reports per-role counts and
 memory. Only roles, counts and sizes are reported; never command lines, paths or
 arguments (they could contain the session fragment of the app URL).

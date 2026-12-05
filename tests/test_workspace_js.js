@@ -83,9 +83,9 @@ eq(opened.length,1);eq(opened[0][0],'/viewhost.html','fixed aux page');
 eq(opened.flat().join(' ').includes('SECRET'),false,'no credential in URL, name or features');
 eq(/^popup=yes,width=\d+,height=\d+,left=300,top=200$/.test(opened[0][2]),true,opened[0][2]);
 const wgroup=run(`dockGroupOf('${homeId}').id`);eq(run(`windowsState(dockGroup('${wgroup}'))`),'opening');
-run('marvlAuxReady')(fakeWin);eq(run(`windowsState(dockGroup('${wgroup}'))`),'open');
+run('kyklomaAuxReady')(fakeWin);eq(run(`windowsState(dockGroup('${wgroup}'))`),'open');
 eq(run(`windowsGeometry(dockGroup('${wgroup}'))`),{x:300,y:200,width:1000,height:756});
-run('marvlAuxReady')({close(){this.closed=true}});// unknown window is ignored/closed, nothing changes
+run('kyklomaAuxReady')({close(){this.closed=true}});// unknown window is ignored/closed, nothing changes
 eq(run(`dockGroupOf('${homeId}').id`),wgroup);
 listeners.pagehide();// user closes the OS window: views return to their default position
 eq(run(`dockGroupOf('${homeId}').id`),'left');eq(run(`dockGroup('${wgroup}')`),undefined);
@@ -118,7 +118,7 @@ eq(run('auxProbe({get closed(){throw Error("cross-origin")}})').page,'inaccessib
 // Clamping: saved geometry on an unplugged monitor returns to the current screen.
 eq(run("windowsClamp({x:-3000,y:5000,width:9000,height:400})"),{x:0,y:680,width:1920,height:400});
 eq(run("windowsClamp({x:-1500,y:40,width:800,height:600},{availLeft:-1920,availTop:0,availWidth:1920,availHeight:1080})"),{x:-1500,y:40,width:800,height:600});
-// USER D257: MarVl's own window (pywebview) opens no other windows; an app window and a tab may.
+// USER D257: Kykloma's own window (pywebview) opens no other windows; an app window and a tab may.
 for (const [host, can] of [['app', true], ['tab', true], ['window', false]]) {
   run(`appHost=${JSON.stringify(host)}`);
   assert.equal(run("windowsCanOpen(dockTabs().find(t=>t.kind==='course'))"), can, 'separate windows in host ' + host);

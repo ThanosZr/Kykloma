@@ -44,7 +44,7 @@ class ComplexFixtureStructure(unittest.TestCase):
         self.assertEqual(cff[:4], b'\x01\x00\x04\x01')
         count, size, first, end = struct.unpack('>HBBB', cff[4:9])
         self.assertEqual((count, size, first), (1, 1, 1))
-        self.assertEqual(cff[9:9 + end - 1], b'MarVlCFF')
+        self.assertEqual(cff[9:9 + end - 1], b'KyklomaCFF')
 
     def test_jpeg_markers_and_g4_length(self):
         jpg = fx.jpeg()
@@ -90,7 +90,7 @@ class ComplexNativeFidelity(unittest.TestCase):
         finally:
             document.close()
         self.assertIn(fx.GREEK, text)
-        for word in ('MarVl 2027', 'Exam', 'A3/A4'):
+        for word in ('Kykloma 2027', 'Exam', 'A3/A4'):
             self.assertIn(word, text)
 
 
