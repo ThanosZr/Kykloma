@@ -51,7 +51,7 @@
    - Για αλλαγή αργότερα (π.χ. ρόλοι): ruleset → Disabled → αλλαγή → ξανά Active.
    - Σε organization, προαιρετικά: στο ruleset του κύριου κλάδου πρόσθεσε απαίτηση εγκρίσεων από teams (2 από το team ελεγκτών, 1 από το team συντονιστών).
 6. **GitHub App, στο organization (github.com).** Κουμπί «Νέο GitHub App (στο organization)». Ανοίγει τη `https://github.com/organizations/kykloma-sandbox/settings/apps/new?…` συμπληρωμένη με:
-   - όνομα `Kykloma Sandbox (kykloma-sandbox)`, homepage `https://github.com/ThanosZr/M-KyKloMA`,
+   - όνομα `Kykloma Sandbox (kykloma-sandbox)`, homepage `https://github.com/ThanosZr/Kykloma`,
    - webhook off, Contents και Pull requests: Read and write, Only on this account.
 
    Εσύ:

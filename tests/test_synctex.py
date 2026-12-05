@@ -416,7 +416,7 @@ SOLUTION_MD = textwrap.dedent('''\
 
     ---
 
-    Δες [το Kykloma](https://github.com/ThanosZr/M-KyKloMA) και ![σχήμα](fig.png). Ειδικά: \\\\ _ ~ ^ { } \\R
+    Δες [το Kykloma](https://github.com/ThanosZr/Kykloma) και ![σχήμα](fig.png). Ειδικά: \\\\ _ ~ ^ { } \\R
     ''')
 
 

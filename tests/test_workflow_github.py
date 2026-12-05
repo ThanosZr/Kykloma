@@ -283,7 +283,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(app.path, '/organizations/kykloma-sandbox/settings/apps/new')
         q = parse_qs(app.query)
         self.assertEqual({k: v[0] for k, v in q.items()}, {
-            'name': 'Kykloma Sandbox (kykloma-sandbox)', 'url': 'https://github.com/ThanosZr/M-KyKloMA', 'public': 'false',
+            'name': 'Kykloma Sandbox (kykloma-sandbox)', 'url': 'https://github.com/ThanosZr/Kykloma', 'public': 'false',
             'webhook_active': 'false', 'contents': 'write', 'pull_requests': 'write'})
         self.assertNotIn('secret', app.query)
         personal = urlsplit(setup_page(web, 'new-app-personal', repo))
