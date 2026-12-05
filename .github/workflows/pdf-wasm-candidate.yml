@@ -5,7 +5,7 @@ name: MarVl portable WASM raster candidate
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-marvl-*']
+    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

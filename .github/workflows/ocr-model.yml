@@ -7,7 +7,7 @@ name: MarVl image to LaTeX model
 # measurement). Nothing here is a release: no model file is committed or distributed by MarVl.
 on:
   push:
-    branches: ['lab-marvl-*']
+    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
     paths:
       - 'marvl/ocr_model.py'
       - 'marvl/api/ocr_http.py'
