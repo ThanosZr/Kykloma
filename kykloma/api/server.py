@@ -43,11 +43,13 @@ from kykloma.api import chat as chat_http
 from kykloma.api import workflow as workflow_http
 from kykloma.api import search as search_http
 from kykloma.api import file_view
+from kykloma.api import infra_http  # track G (USER D320–D322): KyKloMA's infrastructure
 from kykloma.documents import Documents
 from kykloma.documents.assets import Assets
 from kykloma.documents.latex import LatexRunner
 from kykloma.library import RevisionConflict
 from kykloma.core.calendar import HOST as CALENDAR_HOST, calendar_link
+from kykloma.core.infra import Infra
 from kykloma.portable import pairs, reject
 from kykloma.sync import SyncService, public_handlers, valid_path
 from kykloma.workers.scheduler import Busy, Scheduler, demo
@@ -56,6 +58,7 @@ ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js',
           '/app.css': ('app.css', 'text/css; charset=utf-8'),
           '/theme.css': ('theme.css', 'text/css; charset=utf-8'),  # D2: the colours of the light and dark themes
           '/shell.css': ('shell.css', 'text/css; charset=utf-8'),  # D3: the new KyKloMA shell, a choice beside MarVl's own
+          '/shell.js': ('shell.js', 'text/javascript; charset=utf-8'),  # D3b–D3e, G3: the mockup's screens in «Νέα», the statistics
           '/planner.js': ('planner.js', 'text/javascript; charset=utf-8'),
           '/planner.css': ('planner.css', 'text/css; charset=utf-8'),
           '/docking.js': ('docking.js', 'text/javascript; charset=utf-8'),
@@ -115,6 +118,9 @@ class Server(ThreadingHTTPServer):
         self.layout = LayoutAPI(workspace_root)
         self.settings_slot = threading.BoundedSemaphore(1)
         self.settings = SettingsAPI(workspace_root)
+        # Track G (USER D322): the School's infrastructure, at the address in the settings (or KYKLOMA_INFRA_URL);
+        # «Δεν βρέθηκε υποδομή» without one. Its course files are kept in the cache folder for offline reading.
+        self.infra = Infra(lambda: self.settings.read()['value']['infra']['url'], self.settings.root / 'cache')
         self.drafts_slot = threading.BoundedSemaphore(1)
         self.drafts = DraftStore(workspace_root)
         # D081 (PROPOSED, opt-in setting read at launch): static sub-resources cacheable.
@@ -411,6 +417,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if ocr_http.handle(self, 'GET'):
             return
+        if infra_http.handle(self, 'GET'):
+            return
         if self.path == '/api/features':  # USER D216: what works on this computer, for "What MarVl does"
             if getattr(self, 'window_context', None) is not None:
                 return self.deny()
@@ -569,6 +577,8 @@ class Handler(BaseHTTPRequestHandler):
         if chat_http.handle(self, 'POST'):
             return
         if navigator_model_http.handle(self, 'POST'):
+            return
+        if infra_http.handle(self, 'POST'):
             return
         if self.path == '/api/search':
             return search_http.handle(self)
