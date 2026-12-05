@@ -34,7 +34,7 @@ def png(width=400, height=300):
 
 def seed_image(root):
     """Add the synthetic scan to the seeded snapshot (published like tools.pdf_e2e.seed_pdf)."""
-    from marvl.sync import PublicCache, git_hash
+    from kykloma.sync import PublicCache, git_hash
     class Context:
         def checkpoint(self): pass
         def commit(self, action): action()

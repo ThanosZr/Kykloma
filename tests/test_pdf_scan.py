@@ -348,7 +348,7 @@ class DecoderSideLibtiff(unittest.TestCase):
                      'Linux native renderer test (pypdfium2, Pillow)')
 class ScanNativeFidelity(unittest.TestCase):
     def test_all_pages_through_sandboxed_native_renderer(self):
-        from marvl.api.pdf_preview import render
+        from kykloma.api.pdf_preview import render
         data = fx.fixture()
         for page in range(1, fx.PAGES + 1):
             result = render(data, page, 100)

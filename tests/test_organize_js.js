@@ -37,12 +37,12 @@ eq(run(`orgItemFor(arts[0], null, {name: 'θέματα.pdf', course_id: 'c1', ye
 eq(run(`orgItemFor(arts[1], null, {period: 'ΚΑΝ'})`), null, 'ΚΑΝ equals Latin-K ΚΑΝ');
 eq(run(`orgItemFor(arts[0], ${JSON.stringify(item({ blob: C, year: 2020 }))}, {}).blob`), B, 'the blob follows the snapshot');
 
-// Names: the same rule as marvl.core.organize.valid_name (checked against Python when available).
+// Names: the same rule as kykloma.core.organize.valid_name (checked against Python when available).
 const names = ['Θέμα 1.pdf', 'a/b.pdf', '..', '.hidden', 'CON', 'nul.txt', 'com1.tex', 'a:b', 'x'.repeat(200), 'x'.repeat(201), ' a.pdf', 'a.', 'a\u0001.pdf', 'Ιούνιος 2024 – λύσεις (2).pdf', 'a|b', 'a?b'];
 const js = run(`${JSON.stringify(names)}.map(orgNameValid)`);
 eq(js, [true, false, false, false, false, false, false, false, true, false, false, false, false, true, false, false], 'names');
 try {
-  const py = JSON.parse(cp.execFileSync('python3', ['-c', 'import json,sys;from marvl.core.organize import valid_name;print(json.dumps([valid_name(n) for n in json.load(sys.stdin)]))'],
+  const py = JSON.parse(cp.execFileSync('python3', ['-c', 'import json,sys;from kykloma.core.organize import valid_name;print(json.dumps([valid_name(n) for n in json.load(sys.stdin)]))'],
     { input: JSON.stringify(names), cwd: path.join(__dirname, '..') }).toString());
   eq(js, py, 'JS and Python agree on names');
 } catch (e) { if (e.code !== 'ENOENT') throw e; }

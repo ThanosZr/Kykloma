@@ -2,7 +2,7 @@
 
 REAL: a fresh virtual environment (only pip in it) runs MarVl's server; the test presses the
 button's route (POST /api/pdf-renderer/install), which runs pip with the pinned hashes into
-marvl/api/pdf-runtime and, on Windows/macOS, the pinned pdfium.wasm; then a page is rendered by
+kykloma/api/pdf-runtime and, on Windows/macOS, the pinned pdfium.wasm; then a page is rendered by
 the sandboxed worker of that same Python (`python -I`, MARVL_PDF_PATH). This is the owner's
 Windows case of D230 (1): wasmtime not in the Python that runs MarVl. Network: PyPI and
 raw.githubusercontent.com. CI: the Portable WASM workflow, on its three runners.
@@ -27,9 +27,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def child(workspace, keep):
     sys.path.insert(0, str(ROOT))
-    from marvl.api import pdf_runtime
-    from marvl.api.pdf_preview import render, renderer_missing
-    from marvl.api.server import Server
+    from kykloma.api import pdf_runtime
+    from kykloma.api.pdf_preview import render, renderer_missing
+    from kykloma.api.server import Server
     for name in pdf_runtime.pins():
         try:
             __import__({'pillow': 'PIL'}.get(name, name))
@@ -37,7 +37,7 @@ def child(workspace, keep):
         except ImportError:
             pass
     if pdf_runtime.ready():
-        raise SystemExit('marvl/api/pdf-runtime already holds the packages; remove it first')
+        raise SystemExit('kykloma/api/pdf-runtime already holds the packages; remove it first')
     before = renderer_missing()
     if before not in ('runtime', 'runtime_asset'):
         raise SystemExit(f'expected the renderer to be missing, got {before!r}')

@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
-from marvl.sync import PublicTransport, PublicCache, SyncService, IntegrityError, Unavailable, git_hash
+from kykloma.sync import PublicTransport, PublicCache, SyncService, IntegrityError, Unavailable, git_hash
 
 
 class Context:
@@ -94,7 +94,7 @@ class Wire(unittest.TestCase):
         self.assertEqual([e['path'] for e in entries],['demo','demo/test.pdf'])
         self.assertEqual(len(self.calls),3)
     def test_cancel_running_http_read(self):
-        from marvl.workers.scheduler import Scheduler, TERMINAL
+        from kykloma.workers.scheduler import Scheduler, TERMINAL
         import time
         started=threading.Event(); release=threading.Event()
         class Slow(http.server.BaseHTTPRequestHandler):
@@ -170,7 +170,7 @@ class Cache(unittest.TestCase):
 
 class CommitBoundary(unittest.TestCase):
     def test_cancel_after_commit_is_not_cancelled(self):
-        from marvl.workers.scheduler import Scheduler
+        from kykloma.workers.scheduler import Scheduler
         import time
         committed = threading.Event()
         release = threading.Event()
@@ -193,7 +193,7 @@ class Service(unittest.TestCase):
     def test_incremental_selective_and_offline(self):
         # Synthetic transport; actual source reconciliation is exercised separately in CI.
         from types import SimpleNamespace
-        from marvl.sync import SOURCES
+        from kykloma.sync import SOURCES
         artifact = {'path':'1o_Εξάμηνο/Demo/2026/KΑΝ/demo.pdf','type':'blob','size':3,'sha':git_hash(b'pdf')}
         class Transport:
             def __init__(self): self.calls=[]; self.revision=1; self.offline=False
@@ -241,14 +241,14 @@ class Service(unittest.TestCase):
 class Api(unittest.TestCase):
     def test_explicit_jobs_and_session_boundary(self):
         from http.client import HTTPConnection
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         from unittest.mock import patch
         import time
         calls=[]
         def handler(payload, ctx):
             calls.append(payload)
             return {'ok':True}
-        with patch('marvl.api.server.public_handlers',return_value={'public-sync':handler,'public-download':handler}):
+        with patch('kykloma.api.server.public_handlers',return_value={'public-sync':handler,'public-download':handler}):
             server=Server()
         thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()
         try:

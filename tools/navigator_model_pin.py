@@ -1,6 +1,6 @@
 """Developer-only (USER D222): read the pins of the Navigator's models from Hugging Face.
 
-For each model of marvl/navigator_model.py MODELS: the repository's current commit (the
+For each model of kykloma/navigator_model.py MODELS: the repository's current commit (the
 revision to pin), its declared licence, and for each file the size and SHA-256 (Git LFS files:
 from the Hub's own metadata, `lfs.oid`; other files: downloaded and hashed). Nothing is
 installed. Run where huggingface.co is reachable (the navigator-model CI workflow); its output is
@@ -15,7 +15,7 @@ import sys
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from marvl.navigator_model import HF, MODELS
+from kykloma.navigator_model import HF, MODELS
 
 
 def get_json(url):

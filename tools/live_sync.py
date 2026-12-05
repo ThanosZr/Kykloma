@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 
-from marvl.sync import PublicTransport, SyncService, Unavailable
+from kykloma.sync import PublicTransport, SyncService, Unavailable
 
 
 def require(condition, label):

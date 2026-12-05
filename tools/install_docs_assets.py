@@ -9,7 +9,7 @@ its git blob SHA-1), into <data root>/cache/assets. Never runs at startup.
 import argparse
 import json
 
-from marvl.documents.assets import Assets
+from kykloma.documents.assets import Assets
 
 
 def main(argv=None):

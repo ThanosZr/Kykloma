@@ -16,10 +16,10 @@ import unittest
 from unittest import mock
 from urllib.request import Request, urlopen
 
-from marvl.api.chat import ChatAPI
-from marvl.community import chat as model
-from marvl.community import ed25519
-from marvl.community.relay import ENV, relay_url
+from kykloma.api.chat import ChatAPI
+from kykloma.community import chat as model
+from kykloma.community import ed25519
+from kykloma.community.relay import ENV, relay_url
 
 ROOT = Path(__file__).resolve().parents[1]
 RELAY = ROOT / 'relay' / 'marvl-chat'
@@ -41,11 +41,11 @@ class Address(unittest.TestCase):
         for bad in ('http://marvl-chat.example.workers.dev', 'http://localhost:8787', 'http://127.0.0.1', 'ftp://x.org',
                     'https://x.org/path', 'https://x.org/?a=1', 'https://user:pw' + chr(64) + 'x.org', 'https://', 'javascript:alert(1)', ' '):
             self.assertIsNone(relay_url({ENV: bad}), bad)
-        with mock.patch('marvl.community.relay.DEFAULT_URL', ''):
+        with mock.patch('kykloma.community.relay.DEFAULT_URL', ''):
             self.assertIsNone(relay_url({}))
 
     def test_not_offered_without_an_address(self):
-        with tempfile.TemporaryDirectory() as root, mock.patch.dict(os.environ, {ENV: ''}), mock.patch('marvl.community.relay.DEFAULT_URL', ''):
+        with tempfile.TemporaryDirectory() as root, mock.patch.dict(os.environ, {ENV: ''}), mock.patch('kykloma.community.relay.DEFAULT_URL', ''):
             api = ChatAPI(root)
             self.assertEqual(api.state()['relay'], {'mode': 'internet', 'on': False, 'available': False, 'host': None})
             with self.assertRaises(ValueError):

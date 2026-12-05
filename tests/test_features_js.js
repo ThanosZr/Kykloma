@@ -1,6 +1,6 @@
 'use strict';
 // Contract of "What MarVl does" (USER D216, web/features.js) and of the Greek Navigator that
-// reads it, without a browser: every feature opens a view that exists (marvl/core/docking.py
+// reads it, without a browser: every feature opens a view that exists (kykloma/core/docking.py
 // KINDS, mounted by web/docking.js) or a page function that is defined, its tour lights up
 // elements of views that exist, its existing guide exists, its words are in Greek and English,
 // its request is answered by the Navigator with that feature, its state never says "works"
@@ -40,7 +40,7 @@ const run = (code) => vm.runInContext(code, ctx);
 const F = run('FEATURES'), SECTIONS = run('FEATURE_SECTIONS'), FORMATS = run('FEATURE_FORMATS'), WORDS = run('FEAT_WORDS');
 
 // ---------------------------------------------------------------- the registry
-const kinds = [...fs.readFileSync(path.join(ROOT, 'marvl/core/docking.py'), 'utf8').match(/^KINDS = \(([^)]*)\)/m)[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
+const kinds = [...fs.readFileSync(path.join(ROOT, 'kykloma/core/docking.py'), 'utf8').match(/^KINDS = \(([^)]*)\)/m)[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
 ok(kinds.includes('features'), 'the layout validator knows the features view');
 const docking = read('docking.js');
 const mounted = (k) => k === 'course' || docking.includes(`t.kind === "${k}"`);

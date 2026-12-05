@@ -30,7 +30,7 @@ ANSWER = '```markdown\n## Θέμα 1\nΝα βρεθεί το $\\int_0^1 x\\,dx$.
 
 
 def seed(root):
-    from marvl.sync import SOURCES, PublicCache, git_hash
+    from kykloma.sync import SOURCES, PublicCache, git_hash
     from tools.pdf_e2e import seed_pdf
 
     class Ctx:

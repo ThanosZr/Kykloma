@@ -1,5 +1,5 @@
-"""USER D240: image → LaTeX (marvl/ocr_model.py, marvl/api/ocr_http.py) and the models' runtime
-installed from inside MarVl (marvl/model_runtime.py). No network and no model here: the MOCK model
+"""USER D240: image → LaTeX (kykloma/ocr_model.py, kykloma/api/ocr_http.py) and the models' runtime
+installed from inside MarVl (kykloma/model_runtime.py). No network and no model here: the MOCK model
 answers the routes; the real model is measured by the ocr-model workflow (tools/ocr_model_eval.py)."""
 import base64
 import http.client
@@ -14,7 +14,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from marvl import model_runtime, ocr_model
+from kykloma import model_runtime, ocr_model
 
 ROOT = Path(__file__).resolve().parents[1]
 PINNED = {'repo': 'x/y', 'revision': 'a' * 40, 'params': 'TrOCR', 'licence': 'MIT', 'title': {'en': 'T', 'el': 'T'},
@@ -23,7 +23,7 @@ PINNED = {'repo': 'x/y', 'revision': 'a' * 40, 'params': 'TrOCR', 'licence': 'MI
 
 class Server:
     def __init__(self, test):
-        from marvl.api.server import Server as S
+        from kykloma.api.server import Server as S
         self.s = S(tempfile.mkdtemp())
         self.t = threading.Thread(target=self.s.serve_forever)
         self.t.start()
@@ -82,10 +82,10 @@ class RoutesTests(unittest.TestCase):
     def test_install_runtime_then_model_in_its_own_thread(self):
         calls = []
         with patch.dict(ocr_model.MODELS, {'p2t-mfr': PINNED}), \
-                patch('marvl.ocr_model.runtime_missing', side_effect=lambda: [] if calls else ['onnxruntime']), \
-                patch('marvl.model_runtime.install', side_effect=lambda checkpoint: calls.append('runtime') or 'tag'), \
-                patch('marvl.navigator_model.install', side_effect=lambda *a, **k: calls.append('model')), \
-                patch('marvl.navigator_model.installed', return_value=False):
+                patch('kykloma.ocr_model.runtime_missing', side_effect=lambda: [] if calls else ['onnxruntime']), \
+                patch('kykloma.model_runtime.install', side_effect=lambda checkpoint: calls.append('runtime') or 'tag'), \
+                patch('kykloma.navigator_model.install', side_effect=lambda *a, **k: calls.append('model')), \
+                patch('kykloma.navigator_model.installed', return_value=False):
             models = ocr_model.OcrModels(tempfile.mkdtemp())
             self.assertIn(models.start_install()['state'], ('running', 'succeeded'))  # a fast thread may already be done
             for _ in range(200):
@@ -94,8 +94,8 @@ class RoutesTests(unittest.TestCase):
                 time.sleep(0.01)
             self.assertEqual((models.job_state()['state'], calls), ('succeeded', ['runtime', 'model']))
         # A pip failure is named by its category, nothing else.
-        with patch.dict(ocr_model.MODELS, {'p2t-mfr': PINNED}), patch('marvl.ocr_model.runtime_missing', return_value=['numpy']), \
-                patch('marvl.model_runtime.install', side_effect=RuntimeError('network')):
+        with patch.dict(ocr_model.MODELS, {'p2t-mfr': PINNED}), patch('kykloma.ocr_model.runtime_missing', return_value=['numpy']), \
+                patch('kykloma.model_runtime.install', side_effect=RuntimeError('network')):
             models = ocr_model.OcrModels(tempfile.mkdtemp())
             models.start_install()
             for _ in range(200):
@@ -155,7 +155,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(found, {'onnxruntime': {'1.22.1'}, 'tokenizers': {'0.23.3'}, 'numpy': {'2.4.6', '2.5.5'}})
         for name, version in model_runtime.PINS.items():
             self.assertIn(version, found[name])
-        self.assertIn('marvl/model-runtime/', (ROOT / '.gitignore').read_text(encoding='utf-8').splitlines())
+        self.assertIn('kykloma/model-runtime/', (ROOT / '.gitignore').read_text(encoding='utf-8').splitlines())
 
     def test_activate_and_install(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -169,7 +169,7 @@ class RuntimeTests(unittest.TestCase):
             self.assertTrue(model_runtime.activate(directory, path))
             self.assertTrue(model_runtime.activate(directory, path))
             self.assertEqual(path, ['/x', str(folder)])  # once, after the person's own entries
-        with patch('marvl.api.pdf_runtime.install', return_value='tag') as install, patch('marvl.model_runtime.activate') as activate:
+        with patch('kykloma.api.pdf_runtime.install', return_value='tag') as install, patch('kykloma.model_runtime.activate') as activate:
             self.assertEqual(model_runtime.install(), 'tag')
             kwargs = install.call_args.kwargs
             self.assertEqual((kwargs['requirements'], kwargs['want'], kwargs['base']), (model_runtime.REQUIREMENTS, model_runtime.PINS, model_runtime.BASE))

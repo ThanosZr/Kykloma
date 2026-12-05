@@ -5,8 +5,8 @@
 // semester) and that people build: create, rename, describe, reorder (drag and drop or
 // Alt+↑/↓) and delete; messages grouped by author and day, Markdown and LaTeX, replies,
 // reactions, edits; a pseudonym made on first use (nothing to set up, D185). The log lives in
-// marvl/api/chat.py. USER D200 / D202: peer-to-peer with MarVl copies on the same network, turned on
-// by the person (signed events, marvl/community/lan.py); otherwise nothing leaves this computer.
+// kykloma/api/chat.py. USER D200 / D202: peer-to-peer with MarVl copies on the same network, turned on
+// by the person (signed events, kykloma/community/lan.py); otherwise nothing leaves this computer.
 // D211: a channel or a category is changed (rename, topic, move, delete) only by the pseudonym that
 // made it, so its tools appear only there; the general rooms and course channels belong to nobody.
 const chatWords={en:{

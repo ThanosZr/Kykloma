@@ -57,7 +57,7 @@ def run(browser, server, root):
             page.locator('[data-nm-bar]').screenshot(path=os.environ['MARVL_E2E_SHOT'])
         # The E5 models: pinned; offered for download only with the runtime (never clicked here).
         pick.select_option('e5-small')
-        from marvl.navigator_model import runtime_missing
+        from kykloma.navigator_model import runtime_missing
         if runtime_missing():
             expect(bar.locator('.nm-status')).to_contain_text('runtime')
             expect(bar.locator('[data-nm-install]')).to_have_count(0)

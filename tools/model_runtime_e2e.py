@@ -1,7 +1,7 @@
 """The models' runtime installed from inside MarVl, in a Python without it (USER D240).
 
-REAL: a fresh virtual environment (only pip in it) runs marvl.model_runtime.install (pip with the
-pinned hashes of requirements-models.txt into marvl/model-runtime), puts the folder on the path and
+REAL: a fresh virtual environment (only pip in it) runs kykloma.model_runtime.install (pip with the
+pinned hashes of requirements-models.txt into kykloma/model-runtime), puts the folder on the path and
 imports onnxruntime, tokenizers and numpy from there. Network: PyPI. CI: the Portable WASM workflow
 on its three runners. The folder is removed afterwards unless --keep.
 """
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def child(keep):
     sys.path.insert(0, str(ROOT))
-    from marvl import model_runtime
+    from kykloma import model_runtime
     for name in ('onnxruntime', 'tokenizers', 'numpy'):
         try:
             __import__(name)

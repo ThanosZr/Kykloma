@@ -152,7 +152,7 @@ function wfPoll(){clearTimeout(wf.timer);wf.timer=setTimeout(async()=>{try{wf.lo
 function wfSubmitButton(st){const b=button('⇪ '+(lang==='el'?'Υποβολή':'Submit'),()=>wfSubmitDoc(st.id));b.dataset.wfSubmit='1';b.title=wfw('submit');return b;}
 async function wfSubmitDoc(id){if(typeof docsFlushAll==='function')await docsFlushAll();wf.doc=id;wf.preview=null;wf.consent=false;wf.update=null;wf.folder='';workspaceOpen('github');await wfLoadDocs();wfDraw();}
 async function wfLoadDocs(){try{wf.docs=(await api('/api/documents')).documents.filter(d=>!d.missing);}catch{wf.docs=[];}if(!wf.doc&&wf.docs.length)wf.doc=wf.docs[0].id;if(!wf.folder)wf.folder=wfDefaultFolder(wf.docs.find(d=>d.id===wf.doc));}
-// The exam folder a document most likely belongs to (marvl.workflow.package.default_folder).
+// The exam folder a document most likely belongs to (kykloma.workflow.package.default_folder).
 function wfDefaultFolder(d){
     if(!d)return '';
     if(d.statement?.path&&d.statement.path.includes('/'))return d.statement.path.slice(0,d.statement.path.lastIndexOf('/'));

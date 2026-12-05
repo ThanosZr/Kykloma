@@ -112,7 +112,7 @@ class NativeWindowHTTP(unittest.TestCase):
             self.assertEqual(server.native_windows.consume_open('view-1'), other)
 
     def test_bad_view_and_expired_claim(self):
-        from marvl.api.native_windows import NativeWindows
+        from kykloma.api.native_windows import NativeWindows
         clock=[0];tickets=[]
         def launch(ticket, geometry): tickets.append(ticket);return Host()
         windows=NativeWindows(launch,clock=lambda:clock[0])
@@ -126,7 +126,7 @@ class NativeWindowHTTP(unittest.TestCase):
     def test_claim_replay_revokes_the_window(self):
         """D080: the ticket is on the host's command line; a second claim of it means another
         process holds it, so the window's capability is revoked (fail closed)."""
-        from marvl.api.native_windows import NativeWindows
+        from kykloma.api.native_windows import NativeWindows
         tickets=[];hosts=[]
         def launch(ticket, geometry): tickets.append(ticket);host=Host();hosts.append(host);return host
         windows=NativeWindows(launch)
@@ -141,7 +141,7 @@ class NativeWindowHTTP(unittest.TestCase):
         self.assertEqual(windows.close('view-1')['state'],'closed');self.assertTrue(hosts[0].closed)
 
     def test_repeated_return_lifecycle_and_window_limit(self):
-        from marvl.api.native_windows import NativeWindows
+        from kykloma.api.native_windows import NativeWindows
         tickets=[];hosts=[]
         def launch(ticket, geometry):
             tickets.append(ticket);host=Host();hosts.append(host);return host

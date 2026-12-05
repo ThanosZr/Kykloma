@@ -7,7 +7,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from marvl.sync import PublicCache
+from kykloma.sync import PublicCache
 from tools.browser_e2e import running_server
 from tools.pdf_portable_e2e import seed
 from tools.pdf_stress import stats

@@ -18,7 +18,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'requirements-pdf.txt'
-# USER D240: the runtime of the optional local models (marvl/model_runtime.py), on every platform;
+# USER D240: the runtime of the optional local models (kykloma/model_runtime.py), on every platform;
 # numpy 2.5 needs Python 3.12, so 3.11 gets 2.4.6. Installed with --no-deps: the packages' own
 # dependencies are not needed to run a model.
 MODELS_OUT = ROOT / 'requirements-models.txt'
@@ -30,12 +30,12 @@ MODELS_HEADER = '''# The runtime of MarVl's optional local models (USER D240): t
 # own dependencies are not needed to run a model).
 #
 # The install button of image -> LaTeX installs these with the Python that runs MarVl, into
-# MarVl's own folder (marvl/model-runtime). By hand, with the same Python:
+# MarVl's own folder (kykloma/model-runtime). By hand, with the same Python:
 #     python -m pip install --no-deps -r requirements-models.txt
 --only-binary :all:
 --require-hashes
 '''
-# USER D256/D257: MarVl's own window with the system's web view (marvl/api/embedded.py): pywebview
+# USER D256/D257: MarVl's own window with the system's web view (kykloma/api/embedded.py): pywebview
 # and what it needs per platform; proxy_tools (sdist only) is replaced by MarVl itself, so these
 # install with --no-deps. Linux uses the system's PyGObject and WebKitGTK (or Qt WebEngine).
 WINDOW_OUT = ROOT / 'requirements-window.txt'
@@ -46,7 +46,7 @@ WINDOW = [('pywebview', '6.2.1', None), ('bottle', '0.13.5', None), ('typing_ext
           ('pyobjc-framework-Quartz', '13.1', 'sys_platform == "darwin"'), ('pyobjc-framework-WebKit', '13.1', 'sys_platform == "darwin"'),
           ('pyobjc-framework-Security', '13.1', 'sys_platform == "darwin"'),
           ('pyobjc-framework-UniformTypeIdentifiers', '13.1', 'sys_platform == "darwin"')]
-WINDOW_HEADER = '''# MarVl's own window with the system's web view (USER D256, D257; marvl/api/embedded.py):
+WINDOW_HEADER = '''# MarVl's own window with the system's web view (USER D256, D257; kykloma/api/embedded.py):
 # used when no Chromium-family browser is found, or with `--window`. Optional. Every wheel PyPI
 # serves for the marker's platforms is pinned by its SHA-256 (python -m tools.pdf_runtime_pin).
 # Wheels only and --no-deps: installing builds and runs nothing (pywebview's proxy_tools exists
@@ -63,7 +63,7 @@ HEADER = '''# The PDF renderer's packages: the `pdf` extra of pyproject.toml (US
 # (python -m tools.pdf_runtime_pin). Wheels only: installing builds and runs nothing.
 #
 # The PDF viewer's "Install the PDF renderer" button installs these with the Python that runs
-# MarVl, into MarVl's own folder (marvl/api/pdf-runtime). By hand, with the same Python:
+# MarVl, into MarVl's own folder (kykloma/api/pdf-runtime). By hand, with the same Python:
 #     python -m pip install -r requirements-pdf.txt
 # Windows and macOS also need the pinned pdfium.wasm (the same button, or
 # python -m tools.install_pdf_wasm); Linux also needs the system library libseccomp.

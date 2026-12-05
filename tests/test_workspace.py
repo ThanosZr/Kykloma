@@ -3,7 +3,7 @@ import unittest
 from dataclasses import dataclass
 from types import SimpleNamespace as NS
 from unittest.mock import patch
-from marvl.api.workspace import project, read_catalogue
+from kykloma.api.workspace import project, read_catalogue
 
 
 @dataclass(frozen=True, order=True)
@@ -45,12 +45,12 @@ class WorkspaceProjection(unittest.TestCase):
 
     def test_read_last_snapshot_no_transport(self):
         service = NS(cache=NS(head=lambda: ('synthetic', {'x':1})), catalogue=lambda manifest: (NS(courses={}), [], [], [], []))
-        with patch('marvl.api.workspace.SyncService', return_value=service):
+        with patch('kykloma.api.workspace.SyncService', return_value=service):
             self.assertEqual(read_catalogue('synthetic')['snapshot'], 'synthetic')
 
     def test_artifact_id_distinguishes_paths_and_content(self):
-        from marvl.catalogue.adapters import Artifact
-        from marvl.catalogue.model import Source
+        from kykloma.catalogue.adapters import Artifact
+        from kykloma.catalogue.model import Source
         source = Source('synthetic', 'https://example.invalid/material', 'rev', 'locator')
         cat = NS(courses={}, resolve=lambda kind, key: 'synthetic-course')
         artifacts = [Artifact(path, 'course', 2026, 'resit', 'resit', blob, source)
@@ -63,19 +63,19 @@ class WorkspaceProjection(unittest.TestCase):
 
     def test_empty_snapshot(self):
         with tempfile.TemporaryDirectory() as root:
-            with patch('marvl.api.workspace.SyncService', return_value=NS(cache=NS(head=lambda: (None,None)))):
+            with patch('kykloma.api.workspace.SyncService', return_value=NS(cache=NS(head=lambda: (None,None)))):
                 self.assertEqual(read_catalogue(root), {'snapshot':None,'courses':[],'exams':[],'folders':[],'artifacts':[],'flows':{}})
 
 
     def test_actual_empty_cache_does_not_construct_transport(self):
         with tempfile.TemporaryDirectory() as root:
-            with patch('marvl.sync.PublicTransport', side_effect=AssertionError('offline read initialized transport')):
+            with patch('kykloma.sync.PublicTransport', side_effect=AssertionError('offline read initialized transport')):
                 self.assertEqual(read_catalogue(root), {'snapshot':None,'courses':[],'exams':[],'folders':[],'artifacts':[],'flows':{}})
 
     def test_transport_created_once_on_demand(self):
-        from marvl.sync import SyncService
+        from kykloma.sync import SyncService
         with tempfile.TemporaryDirectory() as root:
-            with patch('marvl.sync.PublicTransport', return_value=object()) as factory:
+            with patch('kykloma.sync.PublicTransport', return_value=object()) as factory:
                 service = SyncService(root)
                 factory.assert_not_called()
                 self.assertIs(service.transport, service.transport)

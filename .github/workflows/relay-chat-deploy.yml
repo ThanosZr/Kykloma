@@ -96,5 +96,5 @@ jobs:
             echo ""
             echo "Address: \`$RELAY_URL\`"
             echo ""
-            echo "Next: this address goes into \`DEFAULT_URL\` in \`marvl/community/relay.py\`, so that MarVl offers \"Connect through the internet\"."
+            echo "Next: this address goes into \`DEFAULT_URL\` in \`kykloma/community/relay.py\`, so that MarVl offers \"Connect through the internet\"."
           } >> "$GITHUB_STEP_SUMMARY"

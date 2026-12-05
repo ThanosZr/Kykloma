@@ -2,8 +2,8 @@
 
 Developer-only and explicit (never in CI): reads the three pinned public sources of
 tools/replay_catalogue.py (same commits, same blob SHAs, same replay invariants), builds
-the catalogue with marvl.catalogue.ntua.reconcile and the web projection with
-marvl.api.workspace.project, and keeps for every course only its id, title, other titles
+the catalogue with kykloma.catalogue.ntua.reconcile and the web projection with
+kykloma.api.workspace.project, and keeps for every course only its id, title, other titles
 and semesters. No exam dates, files, folders or anything else of the sources is kept.
 The Navigator's title test (tests/test_navigator_js.js) asks for every title in it.
 
@@ -14,9 +14,9 @@ import argparse
 import json
 from pathlib import Path
 
-from marvl.api.workspace import project
-from marvl.catalogue.model import Source
-from marvl.catalogue.ntua import reconcile
+from kykloma.api.workspace import project
+from kykloma.catalogue.model import Source
+from kykloma.catalogue.ntua import reconcile
 from tools import replay_catalogue as pinned
 
 FIXTURE = Path(__file__).resolve().parent.parent / 'fixtures' / 'catalogue_courses.json'

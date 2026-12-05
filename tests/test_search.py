@@ -11,13 +11,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from marvl.api.inbox import Inbox
-from marvl.api.server import Server
-from marvl.documents import MAX_TEXT, Documents
-from marvl.library import Library, RevisionConflict
-from marvl.search import index as search_index
-from marvl.search import latin, latin_variants, normalize, stem
-from marvl.search.index import LocalIndex, Query
+from kykloma.api.inbox import Inbox
+from kykloma.api.server import Server
+from kykloma.documents import MAX_TEXT, Documents
+from kykloma.library import Library, RevisionConflict
+from kykloma.search import index as search_index
+from kykloma.search import latin, latin_variants, normalize, stem
+from kykloma.search.index import LocalIndex, Query
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = json.loads((ROOT / 'fixtures' / 'search_normalization.json').read_text(encoding='utf-8'))
@@ -199,10 +199,10 @@ class CatalogueFacts(unittest.TestCase):
     """D108: the course facts the Navigator lists by (flows, guide category, taught)."""
 
     def test_flow_categories_and_projection(self):
-        from marvl.api.workspace import project
-        from marvl.catalogue.adapters import flow_categories
-        from marvl.catalogue.model import Source
-        from marvl.catalogue.ntua import reconcile
+        from kykloma.api.workspace import project
+        from kykloma.catalogue.adapters import flow_categories
+        from kykloma.catalogue.model import Source
+        from kykloma.catalogue.ntua import reconcile
         from tools.synthetic_cache import ATLAS
         flow = 'const RAW = `\n#Λ|Λογισμικό Η/Υ\n3.4.3186.8|Μεταγλωττιστές\n3.4.3254.8|Υπολογισιμότητα και Πολυπλοκότητα|‡\n#Κ|Κορμός 6ου–7ου εξαμήνου\n3.7.3035.7|Ηλεκτρολογικό Σχέδιο\n`;'
         self.assertEqual(flow_categories(flow), {'Λ': 'Λογισμικό Η/Υ', 'Κ': 'Κορμός 6ου–7ου εξαμήνου'})
@@ -228,7 +228,7 @@ class DocumentsInbox(unittest.TestCase):
         self.temp.cleanup()
 
     def test_statement_from_the_inbox_is_kept_and_released(self):
-        from marvl.api.documents import statement
+        from kykloma.api.documents import statement
         server = type('S', (), {'documents': self.docs, 'inbox': self.inbox})()
         d = self.docs.create(request())
         self.assertIsNone(d['statement'])
@@ -270,7 +270,7 @@ class DocumentsInbox(unittest.TestCase):
     def test_record_saved_before_slice_2_reads_and_updates(self):
         """A document record of slice 1 (no `statement` field) reads as statement None and is
         upgraded by its next save."""
-        import marvl.library as library_module
+        import kykloma.library as library_module
         doc_id = 'doc-' + 'a' * 32
         (self.docs.folder / doc_id).mkdir(parents=True)
         (self.docs.folder / doc_id / 'main.md').write_text('# x\n', encoding='utf-8')
@@ -378,7 +378,7 @@ class FileViewers(unittest.TestCase):
 
     def test_describe(self):
         import zipfile
-        from marvl.api.file_view import MAX_TEXT, decode_text, describe, zip_entries
+        from kykloma.api.file_view import MAX_TEXT, decode_text, describe, zip_entries
         gif = b'GIF89a' + b'\x00' * 40
         self.assertEqual((describe('Στοχαστικά 2004.gif', gif)['kind'], describe('x.gif', gif)['mime']), ('image', 'image/gif'))
         self.assertEqual(describe('a.jpg', b'\xff\xd8\xff' + b'\x00' * 40)['mime'], 'image/jpeg')
@@ -408,7 +408,7 @@ class FileViewers(unittest.TestCase):
         # handed to zipfile (it reads them all: 32 s and 485 MiB for 1.3 M); counted, bounded.
         import struct
         import time
-        from marvl.api.file_view import MAX_CENTRAL
+        from kykloma.api.file_view import MAX_CENTRAL
         record = struct.pack('<4s4B4HL2L5H2L', b'PK\x01\x02', 20, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0) + b'a'
         cd = record * 300000
         lying = b'PK\x03\x04' + cd + struct.pack('<4s4H2LH', b'PK\x05\x06', 0, 0, 1, 1, len(cd), 4, 0)

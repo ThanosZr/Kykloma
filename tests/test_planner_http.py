@@ -6,7 +6,7 @@ import tempfile
 import threading
 import unittest
 
-from marvl.api.server import Server
+from kykloma.api.server import Server
 
 
 class PlannerHTTPTests(unittest.TestCase):

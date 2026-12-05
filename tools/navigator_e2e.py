@@ -126,7 +126,7 @@ def run(browser, server, root):
         out['titles'] = 'passed'
         # USER D180: the ΣΗΜΜΥ Discord, from the Navigator and from the sidebar (no Chromium known
         # here, so the system-browser opener records it; the window itself is tests/test_inbox.py).
-        from marvl.api.forum_window import DiscordWindow
+        from kykloma.api.forum_window import DiscordWindow
         answer = ask(page, 'open the ΣΗΜΜΥ discord')
         expect(answer).to_have_attribute('data-intent', 'discord')
         before = len(opened)

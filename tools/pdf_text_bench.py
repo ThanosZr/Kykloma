@@ -20,10 +20,10 @@ def main(argv=None):
     parser.add_argument('--portable', action='store_true')
     parser.add_argument('--runs', type=int, default=5)
     args = parser.parse_args(argv)
-    from marvl.api.pdf_preview import extract_text, render
+    from kykloma.api.pdf_preview import extract_text, render
     compiled = None
     if args.portable:
-        from marvl.api.pdf_compile_cache import CompiledPDF
+        from kykloma.api.pdf_compile_cache import CompiledPDF
         compiled = CompiledPDF()
     line = 'Kirchhoff current law: the sum of currents into a node is zero (I1 + I2 = I3)'
     dense = text_pdf([[(40, 780 - 18 * i, 9, line) for i in range(40)]])

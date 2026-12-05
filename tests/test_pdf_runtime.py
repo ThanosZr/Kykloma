@@ -16,8 +16,8 @@ import tomllib
 import unittest
 from unittest.mock import patch
 
-from marvl.api import pdf_runtime
-from marvl.api.pdf_external import ExternalPdfs, MAX_TICKETS, MAX_USES, TTL, file_name
+from kykloma.api import pdf_runtime
+from kykloma.api.pdf_external import ExternalPdfs, MAX_TICKETS, MAX_USES, TTL, file_name
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,9 +93,9 @@ class RequirementsTests(unittest.TestCase):
         self.assertIn('-r requirements-pdf.txt', text.splitlines())
 
     def test_the_folder_is_never_committed_or_packaged(self):
-        self.assertIn('marvl/api/pdf-runtime/', (ROOT / '.gitignore').read_text(encoding='utf-8').splitlines())
+        self.assertIn('kykloma/api/pdf-runtime/', (ROOT / '.gitignore').read_text(encoding='utf-8').splitlines())
         build = runpy.run_path(str(ROOT / 'tools/build_app.py'))
-        self.assertTrue(any(p.search('marvl/api/pdf-runtime/cpython-313-win-amd64/wasmtime/x.dll') for p in build['FORBIDDEN']))
+        self.assertTrue(any(p.search('kykloma/api/pdf-runtime/cpython-313-win-amd64/wasmtime/x.dll') for p in build['FORBIDDEN']))
 
 
 class InstallTests(unittest.TestCase):
@@ -180,12 +180,12 @@ class InstallTests(unittest.TestCase):
             pdf_runtime.install_job({}, Ctx())
         with self.assertRaises(ValueError):
             pdf_runtime.install_job({'missing': 'seccomp'}, Ctx())
-        with patch('marvl.api.pdf_runtime.install', side_effect=RuntimeError('network')), \
-                patch('marvl.api.pdf_wasm_install.install') as asset:
+        with patch('kykloma.api.pdf_runtime.install', side_effect=RuntimeError('network')), \
+                patch('kykloma.api.pdf_wasm_install.install') as asset:
             self.assertEqual(pdf_runtime.install_job({'missing': 'runtime_asset'}, Ctx()), {'error': 'network'})
             asset.assert_not_called()  # the asset only after the packages
-        with patch('marvl.api.pdf_runtime.install', return_value='tag'), \
-                patch('marvl.api.pdf_wasm_install.install', return_value='b' * 64):
+        with patch('kykloma.api.pdf_runtime.install', return_value='tag'), \
+                patch('kykloma.api.pdf_wasm_install.install', return_value='b' * 64):
             self.assertEqual(pdf_runtime.install_job({'missing': 'runtime_asset'}, Ctx()), {'runtime': 'tag', 'sha256': 'b' * 64})
             self.assertEqual(pdf_runtime.install_job({'missing': 'runtime'}, Ctx()), {'runtime': 'tag'})
             self.assertEqual(pdf_runtime.install_job({'missing': 'asset'}, Ctx()), {'sha256': 'b' * 64})
@@ -220,7 +220,7 @@ class PathTests(unittest.TestCase):
         # The Linux worker imports `resource` (Linux only) and never runs elsewhere.
         for worker in ('pdf_worker.py', 'pdf_wasm_worker.py') if sys.platform == 'linux' else ('pdf_wasm_worker.py',):
             with self.subTest(worker):
-                code = runpy.run_path(str(ROOT / 'marvl/api' / worker), run_name='not_main')
+                code = runpy.run_path(str(ROOT / 'kykloma/api' / worker), run_name='not_main')
                 path = [own, stdlib]
                 with patch.dict(os.environ, {'MARVL_PDF_PATH': os.pathsep.join([a, 'relative', b])}), \
                         patch.object(sys, 'path', path):
@@ -228,7 +228,7 @@ class PathTests(unittest.TestCase):
                 self.assertEqual(path, [own, a, b, stdlib])  # absolute folders only
 
     def test_renderer_missing_counts_the_folder(self):
-        from marvl.api.pdf_preview import renderer_missing
+        from kykloma.api.pdf_preview import renderer_missing
         none = lambda name: None  # noqa: E731
         self.assertEqual(renderer_missing('linux', find=none, library=lambda n: 'x', runtime=lambda: False), 'runtime')
         self.assertIsNone(renderer_missing('linux', find=none, library=lambda n: 'x', runtime=lambda: True))
@@ -275,7 +275,7 @@ class ExternalTests(unittest.TestCase):
 
 class RouteTests(unittest.TestCase):
     def setUp(self):
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         self.s = Server(tempfile.mkdtemp())
         self.t = threading.Thread(target=self.s.serve_forever)
         self.t.start()
@@ -302,9 +302,9 @@ class RouteTests(unittest.TestCase):
 
     def test_install_route_accepts_the_packages(self):
         self.assertEqual(self.req('/api/ready', 'POST', '{}', self.auth())[0], 200)
-        with patch('marvl.api.server.renderer_missing', return_value='runtime'), \
-                patch('marvl.api.pdf_runtime.install', return_value='tag') as install, \
-                patch('marvl.api.pdf_wasm_install.install') as asset:
+        with patch('kykloma.api.server.renderer_missing', return_value='runtime'), \
+                patch('kykloma.api.pdf_runtime.install', return_value='tag') as install, \
+                patch('kykloma.api.pdf_wasm_install.install') as asset:
             status, _, body = self.req('/api/pdf-renderer/install', 'POST', '{}', self.auth())
             self.assertEqual(status, 202)
             key = json.loads(body)['id']
@@ -320,10 +320,10 @@ class RouteTests(unittest.TestCase):
     def test_chromium_viewer_ticket(self):
         ref = {'snapshot': 'a' * 64, 'path': '1o/Θέμα 1.pdf', 'blob': 'b' * 40}
         body = json.dumps({'ref': ref})
-        with patch('marvl.api.pdf_http.renderer_missing', return_value=None):
+        with patch('kykloma.api.pdf_http.renderer_missing', return_value=None):
             self.assertEqual(self.req('/api/pdf-external', 'POST', body, self.auth())[0], 409)  # MarVl's renderer works
-        with patch('marvl.api.pdf_http.renderer_missing', return_value='runtime'), \
-                patch('marvl.api.pdf_http.pdf_bytes', return_value=self.pdf):
+        with patch('kykloma.api.pdf_http.renderer_missing', return_value='runtime'), \
+                patch('kykloma.api.pdf_http.pdf_bytes', return_value=self.pdf):
             self.assertEqual(self.req('/api/pdf-external', 'POST', body, {'Origin': self.s.origin, 'Content-Type': 'application/json'})[0], 403)
             self.assertEqual(self.req('/api/pdf-external', 'POST', json.dumps({'ref': ref, 'x': 1}), self.auth())[0], 400)
             status, _, answer = self.req('/api/pdf-external', 'POST', body, self.auth())
@@ -342,11 +342,11 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(self.req(url, headers={'Origin': 'http://evil.example'})[0], 403)
         self.assertEqual(self.req('/pdf-external/' + 'A' * 43)[0], 404)
         self.assertEqual(self.req('/pdf-external/../api/status')[0], 404)
-        with patch('marvl.api.pdf_http.renderer_missing', return_value='runtime'), \
-                patch('marvl.api.pdf_http.pdf_bytes', return_value=b'<html>not a pdf'):
+        with patch('kykloma.api.pdf_http.renderer_missing', return_value='runtime'), \
+                patch('kykloma.api.pdf_http.pdf_bytes', return_value=b'<html>not a pdf'):
             self.assertEqual(self.req('/api/pdf-external', 'POST', body, self.auth())[0], 400)
-        with patch('marvl.api.pdf_http.renderer_missing', return_value='runtime'), \
-                patch('marvl.api.pdf_http.pdf_bytes', side_effect=KeyError('PDF not cached')):
+        with patch('kykloma.api.pdf_http.renderer_missing', return_value='runtime'), \
+                patch('kykloma.api.pdf_http.pdf_bytes', side_effect=KeyError('PDF not cached')):
             self.assertEqual(self.req('/api/pdf-external', 'POST', body, self.auth())[0], 404)
 
 

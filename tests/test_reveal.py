@@ -7,8 +7,8 @@ import sys
 import unittest
 from unittest import mock
 
-from marvl.api import reveal as module
-from marvl.api.reveal import SW_SHOWMAXIMIZED, bring_forward, front, pick, reveal, title_matches
+from kykloma.api import reveal as module
+from kykloma.api.reveal import SW_SHOWMAXIMIZED, bring_forward, front, pick, reveal, title_matches
 
 FOLDER = PureWindowsPath(r'D:\MarVl data\Μαθήματα')
 
@@ -220,7 +220,7 @@ class RevealTests(unittest.TestCase):
                 reveal(PurePosixPath('/tmp/x'), platform='linux')
 
     def test_the_inbox_uses_it(self):
-        from marvl.api import inbox
+        from kykloma.api import inbox
         with mock.patch.object(module, 'reveal') as called:
             inbox._reveal('/tmp/x')
         called.assert_called_once_with('/tmp/x')

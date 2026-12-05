@@ -185,14 +185,14 @@ def run(browser, server, fake, root):
 def main():
     from playwright.sync_api import sync_playwright
     from tools.synthetic_cache import offline_public_sources, seed
-    from marvl.workflow.auth import Credentials, MemoryStore
+    from kykloma.workflow.auth import Credentials, MemoryStore
     fake = FakeGitHub().start()
     os.environ['MARVL_GITHUB_TEST_BASE'] = fake.base
     repo = fake.add_repo(REPO, 'Owner')
     for login in ('Solver', 'RevA', 'RevB', 'Coord'):
         repo.permissions[login.lower()] = 'write'
     repo.code_owners = {'coord'}
-    from marvl.workflow import sandbox
+    from kykloma.workflow import sandbox
     fake.put_file(REPO, '.marvl/roles.json', json.dumps(sandbox.roles_file(['Coord'], ['RevA', 'RevB'], maintainers=['Owner'])).encode(), 'Owner')
     try:
         with tempfile.TemporaryDirectory(prefix='marvl-workflow-e2e-') as root, sync_playwright() as playwright, offline_public_sources():

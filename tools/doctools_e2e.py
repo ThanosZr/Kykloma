@@ -372,7 +372,7 @@ def main():
     parser.add_argument('--assets', help='an installed <root>/cache/assets folder to copy instead of installing')
     args = parser.parse_args()
     from playwright.sync_api import sync_playwright
-    from marvl.documents.assets import Assets
+    from kykloma.documents.assets import Assets
     from tools.synthetic_cache import offline_public_sources, seed
     report = {'doctools_e2e': 'passed', 'source': 'synthetic seeded catalogue', 'network': 'page: none; KaTeX: ' + ('copied' if args.assets else 'pinned install')}
     with tempfile.TemporaryDirectory(prefix='marvl-doctools-e2e-') as root:

@@ -1,9 +1,9 @@
 import threading
 import unittest
 from concurrent.futures import ThreadPoolExecutor
-from marvl.api.pdf_raster_cache import RasterCache
-from marvl.api.pdf_preview import PNG
-from marvl.api.pdf_process import RenderCancelled
+from kykloma.api.pdf_raster_cache import RasterCache
+from kykloma.api.pdf_preview import PNG
+from kykloma.api.pdf_process import RenderCancelled
 
 
 class RasterCacheTests(unittest.TestCase):

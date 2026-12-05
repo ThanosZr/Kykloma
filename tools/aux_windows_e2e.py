@@ -26,7 +26,7 @@ from urllib.parse import urlsplit
 
 import psutil
 
-from marvl.api.launcher import NativeApp, command, find_browser
+from kykloma.api.launcher import NativeApp, command, find_browser
 from tools.browser_e2e import running_server, list_view
 from tools.docking_e2e import distribution
 from tools.synthetic_cache import offline_public_sources, seed
@@ -190,7 +190,7 @@ def main():
         root = Path(root).resolve()
         refs = seed(root)
         with running_server(root) as server:
-            from marvl.api.pdf_raster_cache import RasterCache
+            from kykloma.api.pdf_raster_cache import RasterCache
             server.pdf_rasters = RasterCache(max_entries=0, max_bytes=0)  # every render is a real child
             # Test-only DevTools endpoint; the production command has no debugging port.
             args = command(exe, server.origin + '/#boot:' + server.issue_launch_ticket() + ':en', profile) + ['--remote-debugging-port=0']
@@ -340,7 +340,7 @@ def main():
 
                     # 8) PDF in flight: return keeps the same request; closing the view cancels and reaps.
                     paused = PausedRaster()
-                    with patch('marvl.api.pdf_process.subprocess.Popen', side_effect=paused):
+                    with patch('kykloma.api.pdf_process.subprocess.Popen', side_effect=paused):
                         main.locator(f'#left [data-view="{course}"]').click()
                         main.locator('#left .org-file').filter(has_text='beta.pdf').get_by_role('button', name='Preview PDF').click()
                         assert paused.spawned.wait(15), 'raster child not started'
@@ -356,7 +356,7 @@ def main():
                         os.kill(paused.children[0].pid, signal.SIGCONT)
                         expect(main.locator(f'#left .panel[data-panel-view="{beta}"]')).to_have_attribute('data-pdf-ready', '1:100')
                     paused = PausedRaster()
-                    with patch('marvl.api.pdf_process.subprocess.Popen', side_effect=paused):
+                    with patch('kykloma.api.pdf_process.subprocess.Popen', side_effect=paused):
                         with context.expect_page() as info:
                             main.locator('#left [data-dock-action="detach"]').click()
                         aux5 = info.value

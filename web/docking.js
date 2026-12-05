@@ -170,7 +170,7 @@ Object.assign(dockWords.el, {
   k_courses: "Μαθήματα", k_files: "Αρχεία", k_writing: "Γραφή", k_community: "Κοινότητα", k_tools: "Εργαλεία",
 });
 const STRIP_ID = "strip";
-const STRIP_COLORS = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"]; // marvl.core.docking.STRIP_COLORS
+const STRIP_COLORS = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"]; // kykloma.core.docking.STRIP_COLORS
 const dockStrip = { shown: false, groups: [] }; // shown: a strip tab (not the workspace) fills the main area
 const DOCK_AREAS = ["left", "right", "bottom"];
 const DOCK_LIMIT = { views: 32, floats: 6 };
@@ -464,7 +464,7 @@ function dockResetPositions() {
   dockMessage = "positionsReset";
   dockStatus();
 }
-// The saved in-app frame stays inside the bounds of marvl.core.docking (CSS pixels): at a
+// The saved in-app frame stays inside the bounds of kykloma.core.docking (CSS pixels): at a
 // very low browser zoom on a large display the viewport can exceed 16384 CSS pixels, and a
 // frame beyond the bounds made every later layout save fail (D160). Restore clamps to the
 // viewport anyway, so nothing visible is lost.
@@ -513,7 +513,7 @@ function dockSnapshot(name = "Current") {
       : {}),
   };
 }
-// v2/v3 -> v4 (mirrors marvl.core.docking.migrate). v3 popup hints stay runtime hints.
+// v2/v3 -> v4 (mirrors kykloma.core.docking.migrate). v3 popup hints stay runtime hints.
 function dockMigrate(value) {
   if (value?.schema_version === 4) return value;
   if (![2, 3].includes(value?.schema_version) || !Array.isArray(value.views) || value.groups?.length !== 2)

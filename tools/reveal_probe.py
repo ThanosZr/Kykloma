@@ -1,6 +1,6 @@
 """Measure, on a real Windows, what MarVl's «open the folder» does (D266, S0).
 
-Opens a new, empty, uniquely named folder the way MarVl does (marvl.api.reveal, the same code)
+Opens a new, empty, uniquely named folder the way MarVl does (kykloma.api.reveal, the same code)
 and reports whether its File Explorer window was found, how, how fast, and whether it ended up
 maximized and in the foreground; then closes that window and removes the folder.
 
@@ -25,7 +25,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from marvl.api.reveal import Win32, reveal  # noqa: E402
+from kykloma.api.reveal import Win32, reveal  # noqa: E402
 
 WM_CLOSE = 0x0010
 

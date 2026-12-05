@@ -1,6 +1,6 @@
 """A conflicted uncoded source key stays addressable but never confirmed."""
 import unittest
-from marvl.catalogue.model import Catalogue, Course, Source, course_id, stable_id
+from kykloma.catalogue.model import Catalogue, Course, Source, course_id, stable_id
 
 
 class SourceKeyConflictTests(unittest.TestCase):

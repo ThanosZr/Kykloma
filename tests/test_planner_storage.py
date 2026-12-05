@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from marvl.library import Library, RevisionConflict
-from marvl.library.planner import Planner, schedule
+from kykloma.library import Library, RevisionConflict
+from kykloma.library.planner import Planner, schedule
 from test_planner_projection import catalogue, Exam
 
 

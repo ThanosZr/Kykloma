@@ -10,8 +10,8 @@ const run = (code) => vm.runInContext(code, context);
 let checks = 0;
 const eq = (a, b, m) => { assert.deepEqual(JSON.parse(JSON.stringify(a)), b, m); checks++; };
 
-// The rows are those of marvl/api/workspace.py (MAP_ROWS), in the same order.
-const py = fs.readFileSync(path.join(__dirname, '../marvl/api/workspace.py'), 'utf8');
+// The rows are those of kykloma/api/workspace.py (MAP_ROWS), in the same order.
+const py = fs.readFileSync(path.join(__dirname, '../kykloma/api/workspace.py'), 'utf8');
 const flows = py.match(/FLOW_LETTERS = \(([^)]*)\)/)[1].match(/'([^']+)'/g).map((x) => x.slice(1, -1));
 const rest = py.match(/MAP_ROWS = \('Κ',\) \+ FLOW_LETTERS \+ \(([^)]*)\)/)[1].match(/'([^']+)'/g).map((x) => x.slice(1, -1));
 eq(run('CM_ROWS'), ['Κ', ...flows, ...rest], 'CM_ROWS = MAP_ROWS');

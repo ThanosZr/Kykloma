@@ -35,7 +35,7 @@ class ProcessTreeTest(unittest.TestCase):
             (Fake('chrome', '--type=zygote'), 'zygote'),
             (Fake('chrome_crashpad_handler', '--type=crashpad-handler'), 'crashpad'),
             (Fake('chrome-headless-shell', '--type=renderer'), 'renderer'),
-            (Fake('python3', '-I', '/x/marvl/api/pdf_worker.py', '1', '100'), 'pdf_worker'),
+            (Fake('python3', '-I', '/x/kykloma/api/pdf_worker.py', '1', '100'), 'pdf_worker'),
             (Fake('python.exe', '-I', 'C:\\x\\pdf_wasm_worker.py', 'compile'), 'pdf_worker'),
             (Fake('python3', '-m', 'tools.window_soak'), 'python'),
             (Fake('node', 'cli.js', 'run-driver'), 'driver'),

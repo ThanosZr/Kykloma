@@ -1,6 +1,6 @@
 import threading
 import unittest
-from marvl.api.pdf_requests import PDFRequests
+from kykloma.api.pdf_requests import PDFRequests
 
 
 class PDFRequestTests(unittest.TestCase):

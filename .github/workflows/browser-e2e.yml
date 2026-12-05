@@ -5,7 +5,7 @@ name: MarVl desktop browser acceptance
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
+    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -103,7 +103,7 @@ jobs:
       # its 30 s at 0ae20a4 (USER D257, D260). Paid and printed here, as in ci.yml.
       - name: Read the system Chrome's files once (runner disk, OPT-001)
         run: |
-          exe=$(python -c 'from marvl.api.launcher import find_browser; print(find_browser() or "")')
+          exe=$(python -c 'from kykloma.api.launcher import find_browser; print(find_browser() or "")')
           dir=$(dirname "$(readlink -f "$exe")")
           start=$(date +%s%N)
           bytes=$(find "$dir" -type f -exec cat {} + | wc -c)
@@ -303,7 +303,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/smoke"
           run() { if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1600x1000x24" "$@"; else "$@"; fi; }
-          MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke" run "$MARVL_PY" -m marvl --window --smoke-browser --lang el | tee window.txt
+          MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke" run "$MARVL_PY" -m kykloma --window --smoke-browser --lang el | tee window.txt
           grep -q "readiness confirmed (own window" window.txt
           grep -q '"spawn_to_usable_ms"' window.txt
       # USER D257: the first start above pays the system web view's first start on a fresh
@@ -312,14 +312,14 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/smoke-warm"
           run() { if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1600x1000x24" "$@"; else "$@"; fi; }
-          MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke-warm" run "$MARVL_PY" -m marvl --window --smoke-browser --lang el | tee warm.txt
+          MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke-warm" run "$MARVL_PY" -m kykloma --window --smoke-browser --lang el | tee warm.txt
           grep -q "readiness confirmed (own window" warm.txt
           grep -q '"spawn_to_usable_ms"' warm.txt
       - name: No Chromium on the PATH, the automatic choice (Linux)
         if: runner.os == 'Linux'
         run: |
           mkdir -p "$RUNNER_TEMP/smoke2"
-          xvfb-run -a -s "-screen 0 1600x1000x24" env PATH="$RUNNER_TEMP/wv/bin" MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke2" "$MARVL_PY" -m marvl --smoke-browser 2>&1 | tee auto.txt
+          xvfb-run -a -s "-screen 0 1600x1000x24" env PATH="$RUNNER_TEMP/wv/bin" MARVL_SMOKE_DATA_ROOT="$RUNNER_TEMP/smoke2" "$MARVL_PY" -m kykloma --smoke-browser 2>&1 | tee auto.txt
           grep -q "No Chromium-family browser found: MarVl opens in its own window" auto.txt
           grep -q "readiness confirmed (own window: gtk)" auto.txt
 

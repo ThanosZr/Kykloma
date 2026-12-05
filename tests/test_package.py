@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from marvl import packaged
-from marvl import tls
+from kykloma import packaged
+from kykloma import tls
 
 
 class Frozen:
@@ -30,7 +30,7 @@ class EntryPoint(unittest.TestCase):
         self.assertFalse(packaged())
 
     def test_windowed_build_has_no_console(self):
-        from marvl.__main__ import quiet_streams
+        from kykloma.__main__ import quiet_streams
         with patch.object(sys, 'stdout', None), patch.object(sys, 'stderr', None):
             quiet_streams()
             try:
@@ -42,7 +42,7 @@ class EntryPoint(unittest.TestCase):
                 sys.stderr.close()
 
     def test_report_file_only_in_a_package(self):
-        from marvl.__main__ import report_stream, REPORT
+        from kykloma.__main__ import report_stream, REPORT
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / 'report.txt'
             self.assertIsNone(report_stream({REPORT: str(target)}))  # source checkout: ignored
@@ -64,7 +64,7 @@ class EntryPoint(unittest.TestCase):
                              ['MarVl browser readiness confirmed', '{"launch_phases_ms": {}}'])
 
     def test_programs_started_by_a_package_get_the_persons_library_path(self):
-        from marvl.__main__ import child_environment
+        from kykloma.__main__ import child_environment
         sys._MEIPASS = os.path.join(tempfile.gettempdir(), 'bundle')
         try:
             env = {'LD_LIBRARY_PATH': sys._MEIPASS, 'LD_LIBRARY_PATH_ORIG': '/opt/mine', 'PATH': 'x'}
@@ -77,7 +77,7 @@ class EntryPoint(unittest.TestCase):
             del sys._MEIPASS
 
     def test_package_check_in_the_source_checkout(self):
-        from marvl.__main__ import main
+        from kykloma.__main__ import main
         out = io.StringIO()
         with patch.object(sys, 'stdout', out):
             code = main(['--package-check'])
@@ -94,8 +94,8 @@ class EntryPoint(unittest.TestCase):
         self.assertNotIn(str(Path.home()), out.getvalue())
 
     def test_package_check_fails_on_a_missing_interface_file(self):
-        from marvl import package_check
-        from marvl.api import server
+        from kykloma import package_check
+        from kykloma.api import server
         with patch.dict(server.ASSETS, {'/missing.js': ('missing.js', 'text/javascript')}):
             self.assertEqual(package_check.web_files()['missing'], ['missing.js'])
 
@@ -103,7 +103,7 @@ class EntryPoint(unittest.TestCase):
 class ServerBind(unittest.TestCase):
     def test_no_reverse_dns_lookup_at_start(self):
         # D197: http.server's server_bind asked for socket.getfqdn('127.0.0.1'), 35 s on a macOS runner.
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         with tempfile.TemporaryDirectory() as root, patch('socket.getfqdn', side_effect=AssertionError('reverse lookup')), \
                 patch('socket.gethostbyaddr', side_effect=AssertionError('reverse lookup')):
             server = Server(Path(root))
@@ -118,15 +118,15 @@ class ServerBind(unittest.TestCase):
 
 class PdfInAPackage(unittest.TestCase):
     def test_renderer_missing_says_package(self):
-        from marvl.api.pdf_preview import renderer_missing
+        from kykloma.api.pdf_preview import renderer_missing
         for platform in ('win32', 'darwin', 'linux', 'freebsd'):
             self.assertEqual(renderer_missing(platform, frozen=True), 'package')
         with Frozen():
             self.assertEqual(renderer_missing(), 'package')
 
     def test_render_never_spawns_marvl_itself(self):
-        from marvl.api import pdf_preview
-        with Frozen(), patch('marvl.api.pdf_preview.supervise') as spawn:
+        from kykloma.api import pdf_preview
+        with Frozen(), patch('kykloma.api.pdf_preview.supervise') as spawn:
             with self.assertRaisesRegex(OSError, 'packaged build'):
                 pdf_preview.render(b'%PDF-1.4\n', 1, 100)
             spawn.assert_not_called()
@@ -189,7 +189,7 @@ class CertificateAuthorities(unittest.TestCase):
             env = {}
             note = tls.ensure(directory, 'linux', env, usable=lambda: False, find=lambda p: None)
             self.assertEqual((note['source'], note['ca_certs'], env), (None, 0, {}))
-            with patch('marvl.tls.loaded', return_value=140):
+            with patch('kykloma.tls.loaded', return_value=140):
                 env = {}
                 note = tls.ensure(directory, 'darwin', env, usable=lambda: False,
                                   find=lambda p: ('keychain', tls.BEGIN + b'\nAAAA\n'))
@@ -200,7 +200,7 @@ class CertificateAuthorities(unittest.TestCase):
                 env = {}
                 note = tls.ensure(directory, 'linux', env, usable=lambda: False, find=lambda p: ('file', '/etc/ssl/cert.pem'))
                 self.assertEqual(env, {'SSL_CERT_FILE': '/etc/ssl/cert.pem'})
-            with patch('marvl.tls.loaded', return_value=0):  # an unreadable bundle is not used
+            with patch('kykloma.tls.loaded', return_value=0):  # an unreadable bundle is not used
                 env = {}
                 note = tls.ensure(directory, 'linux', env, usable=lambda: False, find=lambda p: ('file', '/etc/ssl/cert.pem'))
                 self.assertEqual((note['ca_certs'], env), (0, {}))
@@ -212,8 +212,8 @@ class CertificateAuthorities(unittest.TestCase):
         self.assertGreater(tls.loaded(found[1]), 10)
 
     def test_launcher_calls_it_only_in_a_package(self):
-        from marvl.api.launcher import packaged_tls
-        with tempfile.TemporaryDirectory() as directory, patch('marvl.tls.ensure', return_value={'source': None}) as ensure:
+        from kykloma.api.launcher import packaged_tls
+        with tempfile.TemporaryDirectory() as directory, patch('kykloma.tls.ensure', return_value={'source': None}) as ensure:
             self.assertIsNone(packaged_tls(Path(directory)))
             ensure.assert_not_called()
             with Frozen():

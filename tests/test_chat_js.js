@@ -15,7 +15,7 @@ for (const [typed, slug] of [['Σήματα και Συστήματα', 'σήμ�
   ['Off Topic', 'off-topic'], ['a/b.c,d', 'a-b-c-d'], ['--x--', 'x'], ['###', ''], ['Θέμα_3 (λύσεις)', 'θέμα_3-λύσεις'], ['ΑΒΓ', 'αβγ'],
   ['x'.repeat(49) + ' y', 'x'.repeat(49)], ['emoji 🎉 ok', 'emoji-ok']])
   eq(run(`chatSlug(${JSON.stringify(typed)})`), slug, typed);
-// A slug always passes the backend's rule (marvl.community.chat.channel_name).
+// A slug always passes the backend's rule (kykloma.community.chat.channel_name).
 for (const typed of ['Ά Β', 'test--x', 'Ω_ω-1', ' - ', 'ﬁ ligature', 'İstanbul']) {
   const s = run(`chatSlug(${JSON.stringify(typed)})`);
   assert.ok(s === '' || (s === s.toLowerCase() && !/^-|-$|--/.test(s) && [...s].length <= 50 && /^[\p{L}\p{N}_-]+$/u.test(s)), typed + ' -> ' + s); checks++;

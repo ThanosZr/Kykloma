@@ -1,7 +1,7 @@
 import struct
 import unittest
 import zlib
-from marvl.api.pdf_wasm import check_artifact, dimensions, host_function, png_rgba
+from kykloma.api.pdf_wasm import check_artifact, dimensions, host_function, png_rgba
 
 
 class Host(unittest.TestCase):

@@ -24,14 +24,14 @@ context.lang = 'el';
 // Every Greek word has an English one and the reverse.
 eq(Object.keys(run('wfWords.el')).filter((k) => !(k in run('wfWords.en'))), [], 'el ⊆ en');
 eq(Object.keys(run('wfWords.en')).filter((k) => !(k in run('wfWords.el')) && run('wfWords.en')[k] !== ''), [], 'en ⊆ el');
-// The summary of an evaluation (marvl.workflow.model.evaluate).
+// The summary of an evaluation (kykloma.workflow.model.evaluate).
 const e = { state: 'IN_REVIEW', reviewers: ['RevA'], required_reviews: 2, coordinator: null, stale: [{ login: 'RevB' }], blocking: [], objections: [{ login: 'X' }] };
 eq(run(`wfSummary(${JSON.stringify(e)})`), 'Ελεγκτές 1/2 (@RevA) · Συντονιστής: λείπει · ενέκρινε παλιότερη έκδοση: @RevB · ενστάσεις (όχι ελεγκτές): @X', 'summary');
 context.lang = 'en';
 eq(run(`wfSummary(${JSON.stringify({ ...e, reviewers: ['A', 'B'], coordinator: 'C', stale: [], objections: [] })})`), 'Reviewers 2/2 (@A, @B) · Coordinator: @C ✓', 'summary en');
 // Every refusal text of the backend has a Greek rendering (R12).
 context.lang = 'el';
-const py = ['marvl/workflow/package.py', 'marvl/api/workflow.py', 'marvl/workflow/key.py', 'marvl/workflow/auth.py'].map((f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('\n');
+const py = ['kykloma/workflow/package.py', 'kykloma/api/workflow.py', 'kykloma/workflow/key.py', 'kykloma/workflow/auth.py'].map((f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('\n');
 const samples = ['no PDF: compile the LaTeX document or choose the PDF you printed (Print / PDF)', 'choose the exam folder of the repository (e.g. 3ο_Εξάμηνο/Σήματα_και_Συστήματα/2025/ΚΑΝ)',
   'file name not allowed in the repository: a<b>.md (letters, digits, spaces, _ - . ( ) only)', 'sign in to GitHub first', 'no write access to the repository (accept the invitation first)',
   'the files changed since "Prepare"; look at the preview again', 'no key', '1 independent reviewer approval(s) of this revision missing', 'published (merged)',

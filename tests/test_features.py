@@ -20,8 +20,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from marvl.api.file_view import describe
-from marvl.api.inbox import Inbox, OFFICE, sniff
+from kykloma.api.file_view import describe
+from kykloma.api.inbox import Inbox, OFFICE, sniff
 
 ROOT = Path(__file__).resolve().parents[1]
 MAGIC = {'png': b'\x89PNG\r\n\x1a\n' + b'\0' * 24, 'jpg': b'\xff\xd8\xff\xe0' + b'\0' * 24, 'jpeg': b'\xff\xd8\xff\xdb' + b'\0' * 24,
@@ -91,7 +91,7 @@ class StateRouteTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         from tools.synthetic_cache import seed
         seed(self.temp.name)
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         self.server = Server(self.temp.name)
         self.server.latex.detect_fn = lambda: {'engines': {'xelatex': '/usr/bin/xelatex'}, 'bibtex': None, 'distribution': 'TeX Live'}
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -144,7 +144,7 @@ class StateRouteTest(unittest.TestCase):
             c.close()
             self.assertEqual(r.status, 200, path)
             self.assertEqual(body, (ROOT / 'web' / path[1:]).read_bytes())
-        from marvl.core.docking import KINDS
+        from kykloma.core.docking import KINDS
         self.assertIn('features', KINDS)
 
 

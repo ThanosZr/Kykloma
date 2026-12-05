@@ -2,7 +2,7 @@
 // Model-based walk over the real placement model (web/docking.js + windows.js, v4, T006-A
 // iteration 04; checks per piece part 2, D160). Random dock actions in a synthetic DOM;
 // after every action the snapshot that would be saved is printed as one JSON line, for
-// tests/test_docking_walk.py to check with the server's validator (marvl.core.docking).
+// tests/test_docking_walk.py to check with the server's validator (kykloma.core.docking).
 // Also checked here: dockRestore(snapshot) -> dockSnapshot() is lossless.
 // Usage: node tests/docking_walk_js.js SEED STEPS
 const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm'), path = require('node:path');

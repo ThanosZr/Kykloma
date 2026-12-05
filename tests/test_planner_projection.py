@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from types import SimpleNamespace as Obj
 import unittest
 
-from marvl.library.planner import course_value, exam_value, recommendations, schedule
+from kykloma.library.planner import course_value, exam_value, recommendations, schedule
 
 
 @dataclass(frozen=True, order=True)

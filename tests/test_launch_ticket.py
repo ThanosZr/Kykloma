@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from marvl.api.peer import peer_uid, same_user
+from kykloma.api.peer import peer_uid, same_user
 from tools.browser_e2e import running_server
 
 LINUX = sys.platform.startswith('linux')

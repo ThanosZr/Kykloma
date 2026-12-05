@@ -1,5 +1,5 @@
 name: MarVl image to LaTeX model
-# USER D240 (30/11/2026): image -> LaTeX with an optional local model (marvl/ocr_model.py,
+# USER D240 (30/11/2026): image -> LaTeX with an optional local model (kykloma/ocr_model.py,
 # Pix2Text-MFR in ONNX, MIT). Measured here because huggingface.co is reachable from GitHub's
 # runners: the pins (the repository's commit, each file's size and SHA-256 from the Hub's own
 # metadata), then MarVl's own installer checks every byte against them, MarVl's engine runs the model
@@ -7,11 +7,11 @@ name: MarVl image to LaTeX model
 # measurement). Nothing here is a release: no model file is committed or distributed by MarVl.
 on:
   push:
-    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
+    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
     paths:
-      - 'marvl/ocr_model.py'
-      - 'marvl/api/ocr_http.py'
-      - 'marvl/model_runtime.py'
+      - 'kykloma/ocr_model.py'
+      - 'kykloma/api/ocr_http.py'
+      - 'kykloma/model_runtime.py'
       - 'tools/ocr_model_*.py'
       - 'fixtures/ocr_formulas.json'
       - 'tests/test_ocr_model.py'

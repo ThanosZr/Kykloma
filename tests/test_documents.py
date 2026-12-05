@@ -26,15 +26,15 @@ import unittest
 from unittest import mock
 from urllib.parse import quote
 
-from marvl.api.server import Server
-from marvl.core.docking import validate as validate_layout
-from marvl.documents import Documents, MAX_TEXT
-from marvl.documents import assets as assets_module
-from marvl.documents.assets import Assets, git_blob_sha1
-from marvl.documents.latex import LatexRunner, contains, parse_log, find_tex, tail_bytes
-from marvl.documents.templates import latex_text
-from marvl.library import RevisionConflict
-from marvl.library.records import encode
+from kykloma.api.server import Server
+from kykloma.core.docking import validate as validate_layout
+from kykloma.documents import Documents, MAX_TEXT
+from kykloma.documents import assets as assets_module
+from kykloma.documents.assets import Assets, git_blob_sha1
+from kykloma.documents.latex import LatexRunner, contains, parse_log, find_tex, tail_bytes
+from kykloma.documents.templates import latex_text
+from kykloma.library import RevisionConflict
+from kykloma.library.records import encode
 
 COURSE = 'ntua-ece:course:1'
 POSIX = sys.platform != 'win32'
@@ -243,8 +243,8 @@ class Store(unittest.TestCase):
             self.docs.set_cover({'id': 'doc-' + 'f' * 32, 'expected': None, 'cover': None})
 
     def test_record_saved_before_slice_3_reads_without_a_cover(self):
-        import marvl.library as library_module
-        from marvl.library import Library
+        import kykloma.library as library_module
+        from kykloma.library import Library
         doc_id = 'doc-' + 'c' * 32
         (self.docs.folder / doc_id).mkdir(parents=True)
         (self.docs.folder / doc_id / 'main.md').write_text('# x\n', encoding='utf-8')
@@ -433,7 +433,7 @@ class Runner(unittest.TestCase):
     def test_one_compile_at_a_time_cancel_and_bounded_output(self):
         self.set_source('HANG')
         job = self.runner.start(self.doc['id'], self.folder, self.main, 'xelatex')
-        from marvl.documents.latex import Busy
+        from kykloma.documents.latex import Busy
         with self.assertRaises(Busy):
             self.runner.start(self.doc['id'], self.folder, self.main, 'xelatex')
         time.sleep(0.3)
@@ -454,8 +454,8 @@ class Runner(unittest.TestCase):
         # D151: an endless \message/\write loop writes about 36 MiB/s with XeLaTeX.
         self.set_source('BOMB')
         t0 = time.monotonic()
-        with mock.patch('marvl.documents.latex.FILES_LIMIT', 4 * 1024 * 1024), \
-                mock.patch('marvl.documents.latex.WATCH_INTERVAL', 0.05):
+        with mock.patch('kykloma.documents.latex.FILES_LIMIT', 4 * 1024 * 1024), \
+                mock.patch('kykloma.documents.latex.WATCH_INTERVAL', 0.05):
             result = self.compile()
         self.assertLess(time.monotonic() - t0, 20)
         self.assertFalse(result['ok'])
@@ -475,14 +475,14 @@ class Runner(unittest.TestCase):
             self.runner.current['cancelled'] = True
             return real(*a, **k)
         t0 = time.monotonic()
-        with mock.patch('marvl.documents.latex.subprocess.Popen', popen):
+        with mock.patch('kykloma.documents.latex.subprocess.Popen', popen):
             result = self.compile()
         self.assertLess(time.monotonic() - t0, 10)  # the engine sleeps 60 s
         self.assertEqual(result['errors'][0]['message'], 'cancelled')
 
     def test_total_deadline_stops_a_hanging_engine(self):
         self.set_source('HANG')
-        with mock.patch('marvl.documents.latex.RUN_TIMEOUT', 1), mock.patch('marvl.documents.latex.TOTAL_TIMEOUT', 1):
+        with mock.patch('kykloma.documents.latex.RUN_TIMEOUT', 1), mock.patch('kykloma.documents.latex.TOTAL_TIMEOUT', 1):
             result = self.compile()
         self.assertEqual(result['errors'][0]['message'], 'timed out')
 
@@ -731,12 +731,12 @@ class HTTP(unittest.TestCase):
         # USER D173 (D176): a renderer that is not installed is named in the 503; other failures stay generic.
         from unittest.mock import patch
         body = json.dumps({'ref': ref, 'page': 1, 'zoom': 110})  # not in the raster cache
-        with patch('marvl.api.pdf_http.render', side_effect=OSError('pinned WASM renderer asset unavailable')):
+        with patch('kykloma.api.pdf_http.render', side_effect=OSError('pinned WASM renderer asset unavailable')):
             for missing in ('runtime_asset', 'asset', 'seccomp'):
-                with patch('marvl.api.pdf_http.renderer_missing', return_value=missing):
+                with patch('kykloma.api.pdf_http.renderer_missing', return_value=missing):
                     status, answer = self.req('/api/pdf-preview', 'POST', body, self.write)
                     self.assertEqual((status, answer), (503, {'error': 'request rejected', 'renderer': missing}))
-            with patch('marvl.api.pdf_http.renderer_missing', return_value=None):
+            with patch('kykloma.api.pdf_http.renderer_missing', return_value=None):
                 status, answer = self.req('/api/pdf-preview', 'POST', body, self.write)
                 self.assertEqual((status, answer), (503, {'error': 'request rejected'}))
 

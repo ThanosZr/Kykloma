@@ -4,7 +4,7 @@ Not part of MarVl or its CI. Two steps:
 
   python -m tools.api_fuzz record --out corpus.jsonl [--e2e search_e2e workflow_e2e ...]
       runs the unit tests (and, if named, browser checks) in this process with a wrapper on
-      marvl.api.server.Handler.do_POST that keeps every request body and its status;
+      kykloma.api.server.Handler.do_POST that keeps every request body and its status;
   python -m tools.api_fuzz run --corpus corpus.jsonl [--iterations 6000] [--seed 11] [--out r.json]
       starts the real Server on a throw-away data folder with every connection refused except to
       the server's own port (proxies cleared) and every opener stubbed, then sends mutated recorded
@@ -164,7 +164,7 @@ class Harness:
         self.base = Path(tempfile.mkdtemp(prefix='marvl-api-fuzz-'))
         self.ws = self.base / 'ws'; self.ws.mkdir()
         (self.base / 'canary').write_text('canary')
-        from marvl.api.server import Server, Handler
+        from kykloma.api.server import Server, Handler
         self.Handler = Handler
         self.local = threading.local()
         self.defects, self.slow, self.opened = [], [], []
@@ -359,7 +359,7 @@ class Harness:
         return {'claims': n, 'refused': refused, 'ticket_once': first, 'replay_stops': replay_stops}
 
     def fuzz_get(self):
-        for p in ['/', '/vendor/katex/../../marvl/api/server.py', '/vendor/katex/%2e%2e/%2e%2e/run.py', '/vendor/katex/katex.min.js',
+        for p in ['/', '/vendor/katex/../../kykloma/api/server.py', '/vendor/katex/%2e%2e/%2e%2e/run.py', '/vendor/katex/katex.min.js',
                   '/vendor/katex//etc/passwd', '/api/documents', '/api/organize', '/api/inbox', '/api/attachments', '/api/tex',
                   '/api/jobs/' + '0' * 32, '/api/jobs/../../x', '/api/../api/status', '/web/../run.py', '/%00', '/api/window-self']:
             self.send('GET', p, ctype=None)
@@ -379,7 +379,7 @@ def record(out, e2e):
     """Run the unit tests (and the named browser checks) with every POST body kept."""
     import runpy
     import unittest
-    from marvl.api import server as srv
+    from kykloma.api import server as srv
     lock, stream = threading.Lock(), open(out, 'a', encoding='utf-8')
     orig_post, orig_send = srv.Handler.do_POST, srv.Handler.send_response
 

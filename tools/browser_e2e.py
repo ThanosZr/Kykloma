@@ -41,7 +41,7 @@ def foreign_request(url, origin):
 
 @contextmanager
 def running_server(root):
-    from marvl.api.server import Server
+    from kykloma.api.server import Server
     server = Server(Path(root).resolve(strict=True))  # macOS: the real path of the temporary folder (USER D257)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

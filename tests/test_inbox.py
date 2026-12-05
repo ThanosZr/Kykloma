@@ -14,12 +14,12 @@ from pathlib import Path
 from unittest import mock
 from urllib.parse import quote
 
-from marvl.api import inbox as inbox_module
-from marvl.api.forum_window import ForumWindow, command, write_preferences
-from marvl.api.inbox import Inbox, clean_name, listable, sniff
-from marvl.api.server import Server
-from marvl.core.settings import default_settings, upgrade, validate
-from marvl.library import Library, RevisionConflict
+from kykloma.api import inbox as inbox_module
+from kykloma.api.forum_window import ForumWindow, command, write_preferences
+from kykloma.api.inbox import Inbox, clean_name, listable, sniff
+from kykloma.api.server import Server
+from kykloma.core.settings import default_settings, upgrade, validate
+from kykloma.library import Library, RevisionConflict
 from tests.test_pdf_preview import fixture
 
 COURSE = 'ntua-ece:course:3008'
@@ -323,7 +323,7 @@ class ForumWindowProfile(unittest.TestCase):
         """CI 46251333426: the temporary profile (the Forum sign-in of that window) stayed on the
         disk after the window closed. A removal that fails, e.g. while a helper process of the
         browser still writes into the profile, is retried and never dropped silently."""
-        from marvl.api import forum_window as fw
+        from kykloma.api import forum_window as fw
         real = fw.shutil.rmtree
         with tempfile.TemporaryDirectory() as root:
             window = ForumWindow(root)
@@ -460,13 +460,13 @@ class SettingsUpgrade(unittest.TestCase):
         self.assertEqual(upgrade({'schema_version': 2}), {'schema_version': 2})  # a newer schema stays unsupported
 
     def test_stored_old_value_reads_as_saved(self):
-        from marvl.api.settings import SettingsAPI
+        from kykloma.api.settings import SettingsAPI
         with tempfile.TemporaryDirectory() as root:
             library = Library(root)
             value = default_settings()
             value['course_list']['group'] = 'semester'
             del value['forum']['window'], value['forum']['keep_signin']
-            from marvl.library import transaction, connect
+            from kykloma.library import transaction, connect
             from contextlib import closing
             with closing(connect(library.paths.database)) as db, transaction(db):  # as iteration 10 stored it
                 db.execute("INSERT INTO revisions(kind,entity_id,revision,parent,data,created_at) VALUES ('settings','current','11111111-1111-4111-8111-111111111111',NULL,?,'2026-11-28T08:00:00+00:00')",
@@ -481,7 +481,7 @@ class SettingsUpgrade(unittest.TestCase):
 
 class Layout(unittest.TestCase):
     def test_private_file_document_ref_and_inbox_view(self):
-        from marvl.core.docking import default_layout, document_ref, validate as validate_layout
+        from kykloma.core.docking import default_layout, document_ref, validate as validate_layout
         document_ref({'file': 'a' * 64, 'name': 'Θέμα 1.pdf'})
         for bad in ({'file': 'a' * 63, 'name': 'x.pdf'}, {'file': 'a' * 64, 'name': '../x.pdf'}, {'file': 'a' * 64, 'name': '.x'},
                     {'file': 'a' * 64, 'name': 'x.pdf', 'path': 'x'}, {'file': 'A' * 64, 'name': 'x.pdf'}):
@@ -599,7 +599,7 @@ class HTTP(unittest.TestCase):
 
     def test_discord_window_opens_the_fixed_address(self):
         # USER D180: the ΣΗΜΜΥ Discord in its own window at a fixed address; the person signs in there.
-        from marvl.api.forum_window import DiscordWindow
+        from kykloma.api.forum_window import DiscordWindow
         opened = []
         self.server.opener = opened.append
         status, reply = self.req('/api/discord/open', 'POST', json.dumps({'keep': True}), self.write)

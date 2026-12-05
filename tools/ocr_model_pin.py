@@ -1,6 +1,6 @@
 """Developer-only (USER D240): read the pins of the image → LaTeX model from Hugging Face.
 
-For each model of marvl/ocr_model.py MODELS: the repository's current commit (the revision to pin),
+For each model of kykloma/ocr_model.py MODELS: the repository's current commit (the revision to pin),
 its declared licence, and for every file the model needs that the repository has (the encoder and
 the decoder in ONNX, config.json, generation and preprocessor configuration, the tokenizer), its
 size and SHA-256 (Git LFS: the Hub's own metadata; other files: downloaded and hashed). Nothing is
@@ -13,8 +13,8 @@ import argparse
 import json
 import sys
 
-from marvl.navigator_model import HF
-from marvl.ocr_model import MODELS
+from kykloma.navigator_model import HF
+from kykloma.ocr_model import MODELS
 from tools.navigator_model_pin import get_json, hashed
 
 WANTED = ('encoder_model.onnx', 'decoder_model.onnx', 'config.json', 'generation_config.json', 'preprocessor_config.json',

@@ -8,7 +8,7 @@
 //  - Select and copy: an invisible text layer over the page, one line per span, so a drag selects
 //    the page's text and Ctrl+C copies it; "Copy the page's text" copies all of it.
 //  - Drawings: highlighter, pen and text boxes on the page, an eraser and Undo; private, one record
-//    per PDF (/api/ink, marvl/core/ink.py); the PDF is never changed.
+//    per PDF (/api/ink, kykloma/core/ink.py); the PDF is never changed.
 //  - "✍️ New solution beside": a Markdown solution of this PDF's course, with this PDF as its
 //    statement, opened in the editor beside the PDF (docs.js).
 // Nothing runs by itself; nothing leaves this computer. DOM built with createElement/textContent.
@@ -338,7 +338,7 @@ function ptMount(panel,t,ctx){
         const text=e.area.value.replace(/\r/g,'').slice(0,2000);e.area.remove();
         if(!cancel&&text.trim())add({id:ptId(),page:t.page,kind:'text',color:e.color,width:PT_WIDTH.text,points:e.at,text,created:Math.floor(Date.now()/1000)});
     }
-    // -- image → LaTeX (USER D240; marvl/ocr_model.py): a box on the page, read by a local model
+    // -- image → LaTeX (USER D240; kykloma/ocr_model.py): a box on the page, read by a local model
     function drawBox(){const l=Math.min(box.a[0],box.b[0]),t=Math.min(box.a[1],box.b[1]);Object.assign(box.el.style,{left:l/100+'%',top:t/100+'%',width:Math.abs(box.b[0]-box.a[0])/100+'%',height:Math.abs(box.b[1]-box.a[1])/100+'%'});}
     function ocrShow(...items){if(!ocr.isConnected)(find.isConnected?find:bar).after(ocr);ocr.hidden=false;ocr.replaceChildren(...items);}
     async function ocrOpen(){

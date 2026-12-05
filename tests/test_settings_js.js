@@ -50,7 +50,7 @@ run("lang='el'");
 eq(run(`[settingsGroupLabel({kind:'year',key:2}),settingsGroupLabel({kind:'semester',key:3}),settingsGroupLabel({kind:'unknown',key:'?'})]`), ['2ο έτος', '3ο εξάμηνο', 'Άγνωστο']);
 run("lang='en'");
 
-// Client-side relay check mirrors marvl/core/settings.py (the server validates again).
+// Client-side relay check mirrors kykloma/core/settings.py (the server validates again).
 for (const [url, route, ok] of [['', 'maintainer', true], ['', 'relay', false], ['https://marvl-submit.example.workers.dev', 'relay', true],
   ['http://relay.example.org', 'relay', false], ['https://relay.example.org/?q=1', 'maintainer', false], ['https://user' + String.fromCharCode(64) + 'relay.example.org', 'relay', false]])
   eq(run(`settingsValid({...SETTINGS_DEFAULTS, contribution:{route:${JSON.stringify(route)}, relay_url:${JSON.stringify(url)}, license:'CC0-1.0'}})`), ok, url);

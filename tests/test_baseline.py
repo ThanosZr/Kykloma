@@ -6,7 +6,7 @@ import sys
 import tomllib
 import unittest
 
-import marvl
+import kykloma
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINES = "core catalogue library sync workflow documents extensions materials search community security workers api".split()
@@ -15,17 +15,23 @@ ENGINES = "core catalogue library sync workflow documents extensions materials s
 class BaselineTests(unittest.TestCase):
     def test_version_matches_metadata(self):
         metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
-        self.assertEqual(marvl.__version__, metadata["version"])
+        self.assertEqual(kykloma.__version__, metadata["version"])
         self.assertEqual(metadata["dependencies"], [])
 
     def test_entrypoint_version(self):
         p = subprocess.run([sys.executable, "run.py", "--version"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True, timeout=10)
-        self.assertEqual(p.stdout.strip(), marvl.__version__)
+        self.assertEqual(p.stdout.strip(), kykloma.__version__)
 
     def test_module_entrypoint(self):
-        p = subprocess.run([sys.executable, "-X", "utf8", "-m", "marvl", "--status", "--lang", "el"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True, timeout=10)
+        p = subprocess.run([sys.executable, "-X", "utf8", "-m", "kykloma", "--status", "--lang", "el"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True, timeout=10)
         self.assertIn("Βάση εφαρμογής", p.stdout)
         self.assertIn("T002", p.stdout)
+
+    def test_package_renamed(self):
+        # R1 (D311): the code lives in kykloma/.
+        self.assertTrue((ROOT / "kykloma" / "__init__.py").is_file())
+        metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertEqual(metadata["project"]["name"], "kykloma")
 
     def test_invalid_language(self):
         p = subprocess.run([sys.executable, "run.py", "--lang", "invalid"], cwd=ROOT, capture_output=True, timeout=10)
@@ -34,7 +40,7 @@ class BaselineTests(unittest.TestCase):
     def test_engine_namespaces(self):
         for name in ENGINES:
             with self.subTest(name=name):
-                self.assertIsNotNone(importlib.import_module(f"marvl.{name}").__doc__)
+                self.assertIsNotNone(importlib.import_module(f"kykloma.{name}").__doc__)
 
     def test_observed_snapshot_consistency(self):
         data = json.loads((ROOT / "fixtures/upstream_snapshot.json").read_text(encoding="utf-8"))

@@ -2,7 +2,7 @@
 // T007 slice 8 (USER D135 (4), D144): a Markdown solution exported to LaTeX. The Markdown is read
 // by the preview's own parser (web/markdown.js, mdParse), so what is exported is what the person
 // sees. This file builds the body only; the preamble is MarVl's LaTeX solution preamble plus the
-// packages the export needs, added by the backend (marvl/documents/templates.py,
+// packages the export needs, added by the backend (kykloma/documents/templates.py,
 // latex_from_markdown), so one preamble serves both. The cover page of the Markdown document
 // becomes the LaTeX titlepage of web/doctools.js (dtCoverTex).
 //   # → \section*, ## → \subsection*, ### → \subsubsection*, #### → \paragraph*, ##### → \subparagraph*

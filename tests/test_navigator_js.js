@@ -111,7 +111,7 @@ assert.deepEqual(calls, [], 'no request ran an action by itself'); checks++;
   expect('άνοιξε τα έγγραφα', 'open_view', (x) => x.text === 'Άνοιγμα: τα Έγγραφα');
   assert.notEqual(ask('παλιά θέματα σήματα 2024').intent, 'doc_new', 'finding past exams is not a new draft'); checks++;
   assert.equal(calls.length, drafted, 'answering created nothing'); checks++;
-  // T007 slice 2 (D106): the normalization shared with marvl/search (one table for both).
+  // T007 slice 2 (D106): the normalization shared with kykloma/search (one table for both).
   const table = JSON.parse(fs.readFileSync(path.join(__dirname, '../fixtures/search_normalization.json'), 'utf8'));
   for (const row of table.rows) {
     context.__t = row.text;

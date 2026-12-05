@@ -1,5 +1,5 @@
 [project]
-name = "marvl"
+name = "kykloma"
 version = "0.5.0"
 description = "Open Engineering Workspace — public read and private library"
 requires-python = ">=3.11"
@@ -7,8 +7,8 @@ dependencies = []
 
 [project.optional-dependencies]
 pdf = ["pypdfium2==5.8.0; sys_platform == 'linux'", "Pillow==12.3.0; sys_platform == 'linux'", "wasmtime==51.0.0; sys_platform == 'win32' or sys_platform == 'darwin'"]
-# USER D222: the runtime of the Navigator's optional local models (marvl/navigator_model.py).
+# USER D222: the runtime of the Navigator's optional local models (kykloma/navigator_model.py).
 navigator = ["onnxruntime==1.22.1", "tokenizers==0.23.3", "numpy>=2.1,<3"]
 
 [tool.setuptools.packages.find]
-include = ["marvl*"]
+include = ["kykloma*", "marvl*"]  # marvl: the bridge of R1 (D311)

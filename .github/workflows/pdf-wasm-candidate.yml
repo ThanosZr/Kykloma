@@ -5,7 +5,7 @@ name: MarVl portable WASM raster candidate
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
+    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -32,12 +32,12 @@ jobs:
       - name: Privacy gate
         run: python tools/privacy_check.py --tracked
       # USER D230: the PDF viewer's install button, REAL, in a fresh virtual environment without
-      # the renderer (pip with the pinned hashes into marvl/api/pdf-runtime, the pinned asset on
+      # the renderer (pip with the pinned hashes into kykloma/api/pdf-runtime, the pinned asset on
       # Windows/macOS, then a page from the sandboxed worker); before anything else is installed.
       - name: The PDF viewer's install button in a Python without the renderer
         run: python -m tools.pdf_runtime_e2e
       # USER D240: the models' runtime (onnxruntime, tokenizers, numpy) installed from inside MarVl,
-      # REAL, in a fresh virtual environment (pip with the pinned hashes into marvl/model-runtime).
+      # REAL, in a fresh virtual environment (pip with the pinned hashes into kykloma/model-runtime).
       - name: The models' runtime installed from inside MarVl
         run: python -m tools.model_runtime_e2e
       - name: Install candidate runtime

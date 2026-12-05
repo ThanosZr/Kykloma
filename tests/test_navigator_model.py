@@ -1,4 +1,4 @@
-"""USER D222: the Navigator's optional local models (marvl/navigator_model.py).
+"""USER D222: the Navigator's optional local models (kykloma/navigator_model.py).
 
 The installer writes nothing unless every file has its pinned size and SHA-256, refuses a model
 whose pins are not recorded, never installs the MOCK model; the person's choice is kept in
@@ -19,7 +19,7 @@ import time
 import unittest
 from unittest import mock
 
-from marvl import navigator_model as nm
+from kykloma import navigator_model as nm
 
 PAYLOAD = {'model.onnx': b'synthetic model bytes ' * 50, 'tokenizer.json': b'{"synthetic": true}'}
 
@@ -213,7 +213,7 @@ class Routes(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.env = mock.patch.dict(os.environ, {'MARVL_NAVIGATOR_FAKE_MODEL': '1'})
         self.env.start()
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         self.server = Server(self.temp.name)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self.thread.start()

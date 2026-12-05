@@ -12,7 +12,7 @@ Linux x86_64 with the glibc of the build machine or newer. The result is one fol
 nothing is unpacked at each start): dist/MarVl/ holds MarVl.exe (Windows), MarVl (Linux) or
 MarVl.app (macOS), next to README.txt, LICENSE.txt (MarVl's MIT licence), THIRD_PARTY_NOTICES.txt, licenses/ and BUILD-INFO.json.
 
-In the package: MarVl's code (marvl/), its interface files (web/), and the Python of the build
+In the package: MarVl's code (kykloma/), its interface files (web/), and the Python of the build
 machine with the standard-library modules MarVl uses. Not in it: the PDF renderer (no PDF WASM
 and no PDF Python package before a licence check; the packaged PDF viewer says so, and nothing
 is installed into the package), tests, docs, fixtures, tools, and no data of anyone: the data
@@ -137,17 +137,17 @@ def arch(machine=None):
 
 
 def version():
-    tree = ast.parse((ROOT / 'marvl' / '__init__.py').read_text(encoding='utf-8'))
+    tree = ast.parse((ROOT / 'kykloma' / '__init__.py').read_text(encoding='utf-8'))
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(getattr(t, 'id', None) == '__version__' for t in node.targets):
             return node.value.value
-    raise BuildError('no __version__ in marvl/__init__.py')
+    raise BuildError('no __version__ in kykloma/__init__.py')
 
 
 def preflight(get_version=importlib.metadata.version):
     if sys.version_info < (3, 11):
         raise BuildError('Python 3.11 or newer is needed (pyproject.toml)')
-    for part in ('run.py', 'marvl', 'web'):
+    for part in ('run.py', 'kykloma', 'web'):
         if not (ROOT / part).exists():
             raise BuildError('run this from a MarVl source folder (%s is missing)' % part)
     try:
@@ -161,14 +161,14 @@ def preflight(get_version=importlib.metadata.version):
 
 
 # Scripts that MarVl runs with its own Python, never imports; a package has no Python to run
-# them with (marvl.packaged), and the Linux worker would bring libseccomp (LGPL-2.1) along.
-WORKERS = ('marvl.api.pdf_worker', 'marvl.api.pdf_wasm_worker')
+# them with (kykloma.packaged), and the Linux worker would bring libseccomp (LGPL-2.1) along.
+WORKERS = ('kykloma.api.pdf_worker', 'kykloma.api.pdf_wasm_worker')
 
 
 def hidden_imports():
-    """Every module of the marvl package (some are imported only inside functions), but WORKERS."""
-    import marvl
-    names = ['marvl'] + [m.name for m in pkgutil.walk_packages(marvl.__path__, 'marvl.')]
+    """Every module of the kykloma package (some are imported only inside functions), but WORKERS."""
+    import kykloma
+    names = ['kykloma'] + [m.name for m in pkgutil.walk_packages(kykloma.__path__, 'kykloma.')]
     return sorted(n for n in names if n not in WORKERS)
 
 
@@ -297,11 +297,11 @@ def pyinstaller_licence():
 
 
 def ported_notice():
-    """The MIT notice of the code ported into marvl/documents/latex.py (D101); bytecode drops comments."""
-    doc = ast.get_docstring(ast.parse((ROOT / 'marvl' / 'documents' / 'latex.py').read_text(encoding='utf-8')))
+    """The MIT notice of the code ported into kykloma/documents/latex.py (D101); bytecode drops comments."""
+    doc = ast.get_docstring(ast.parse((ROOT / 'kykloma' / 'documents' / 'latex.py').read_text(encoding='utf-8')))
     start = doc.index('MIT License.')
     end = doc.index('THE SOFTWARE.', start) + len('THE SOFTWARE.')
-    return ('marvl/documents/latex.py of MarVl contains a ported, changed subset of compile.py of\n'
+    return ('kykloma/documents/latex.py of MarVl contains a ported, changed subset of compile.py of\n'
             'ThanosZr/ntua-ece-thesis-template at commit 1d9012af5b38a74912de7bbb457df0c6ead85eb9.\n'
             'Original notice of that repository:\n\n' + ' '.join(doc[start:end].split()) + '\n')
 
@@ -646,7 +646,7 @@ def build(dist, measure=False, do_archive=False, samples=5):
     components = audit(target)
     exe = executable(target, os_name)
     # Resolved scratch paths: on macOS the temporary folder is under /var, a symbolic link, and
-    # MarVl refuses a data root with a linked parent (marvl.sync.PublicCache, by design; D197).
+    # MarVl refuses a data root with a linked parent (kykloma.sync.PublicCache, by design; D197).
     with tempfile.TemporaryDirectory(prefix='marvl-package-check-') as scratch:
         check = package_check(exe, Path(scratch).resolve())  # offline, no window: always
     if not (check.get('ok') and check.get('packaged') and check.get('exit') == 0):

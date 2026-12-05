@@ -9,7 +9,7 @@ from tools.browser_e2e import list_view
 
 
 def seed_pdf(root):
-    from marvl.sync import PublicCache, git_hash
+    from kykloma.sync import PublicCache, git_hash
     class Context:
         def checkpoint(self): pass
         def commit(self, action): action()
@@ -58,7 +58,7 @@ def prove_backend_cancellation(page, server, ref, ready):
             return child
 
         try:
-            with patch('marvl.api.pdf_process.subprocess.Popen', side_effect=observed):
+            with patch('kykloma.api.pdf_process.subprocess.Popen', side_effect=observed):
                 value = action()
                 assert spawned.wait(5), 'real raster child not observed'
                 start = time.perf_counter()
@@ -121,7 +121,7 @@ def prove_backend_cancellation(page, server, ref, ready):
 
 def run_pdf(browser, server, refs, expected=None):
     from playwright.sync_api import expect
-    from marvl.api.pdf_raster_cache import RasterCache
+    from kykloma.api.pdf_raster_cache import RasterCache
     # Preserve the historical cold-render and real child cancellation benchmark.
     # The separate raster_cache_e2e runs the default production cache.
     server.pdf_rasters = RasterCache(max_entries=0, max_bytes=0)

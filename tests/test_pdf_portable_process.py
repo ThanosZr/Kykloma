@@ -3,7 +3,7 @@ import sys
 import tempfile
 import time
 import unittest
-from marvl.api.pdf_process import RenderCancelled, supervise
+from kykloma.api.pdf_process import RenderCancelled, supervise
 
 
 class PortableProcess(unittest.TestCase):

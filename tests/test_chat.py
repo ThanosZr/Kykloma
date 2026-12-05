@@ -15,9 +15,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from marvl.api.chat import ChatAPI
-from marvl.api.server import Server
-from marvl.community import chat as model
+from kykloma.api.chat import ChatAPI
+from kykloma.api.server import Server
+from kykloma.community import chat as model
 
 ME, OTHER = 'a' * 32, 'b' * 32
 

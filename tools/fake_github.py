@@ -5,7 +5,7 @@ loopback address, so the workflow can be exercised end to end without a network 
 What it does like GitHub (from GitHub's documentation, not measured against github.com): git blob
 ids are real (SHA-1 of ``blob <n>\\0`` + bytes); a pull request's files are the difference between
 its head and the base it started from; the author cannot approve their own pull request; a merge
-needs the head SHA it was asked for and the ruleset of ``marvl.workflow.sandbox`` (approvals from
+needs the head SHA it was asked for and the ruleset of ``kykloma.workflow.sandbox`` (approvals from
 people with write access at the head, a code owner among them, no open request for changes); the
 device flow answers ``authorization_pending`` until the test approves the code. Imported rulesets
 are kept and read back (list, detail, rules in force on a branch name); the merge rule they
@@ -377,7 +377,7 @@ class FakeGitHub:
         return 200, review
 
     def mergeable(self, repo, p):
-        """The ruleset of marvl.workflow.sandbox, as GitHub would apply it (mock)."""
+        """The ruleset of kykloma.workflow.sandbox, as GitHub would apply it (mock)."""
         head = repo.refs[p['head_ref']]
         latest = {}
         for r in repo.reviews[p['number']]:

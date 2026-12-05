@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools import sandbox_readback as rb  # noqa: E402
 from tools.fake_github import FakeGitHub  # noqa: E402
-from marvl.workflow import github, key as keys, sandbox  # noqa: E402
+from kykloma.workflow import github, key as keys, sandbox  # noqa: E402
 
 REPO = 'marvl-sandbox/marvl-solutions-sandbox'
 PDF = b'%PDF-1.7\n% synthetic solution\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'

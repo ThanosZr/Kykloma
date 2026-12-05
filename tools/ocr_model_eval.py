@@ -1,7 +1,7 @@
 """Developer-only (USER D240): measure image → LaTeX on GitHub's runners (the ocr-model workflow).
 
 With the pins read from Hugging Face (tools/ocr_model_pin.py; a developer override of MODELS),
-MarVl's own installer downloads and checks every file; MarVl's engine (marvl/ocr_model.py) loads
+MarVl's own installer downloads and checks every file; MarVl's engine (kykloma/ocr_model.py) loads
 the model on the CPU (2 threads) and reads the synthetic formulas of fixtures/ocr_formulas.json,
 rendered by matplotlib's mathtext and cropped and resized as the page does (the region's box with a
 margin, bilinear to the model's input). Reported: download size, install, load, time per formula
@@ -72,8 +72,8 @@ def main(argv=None):
     parser.add_argument('--pins', required=True)
     parser.add_argument('--out', required=True)
     args = parser.parse_args(argv)
-    from marvl import navigator_model as store
-    from marvl import ocr_model
+    from kykloma import navigator_model as store
+    from kykloma import ocr_model
     pins = json.loads(Path(args.pins).read_text(encoding='utf-8'))
     formulas = json.loads((ROOT / 'fixtures/ocr_formulas.json').read_text(encoding='utf-8'))['formulas']
     report = {}

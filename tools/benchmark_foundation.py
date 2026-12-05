@@ -9,8 +9,8 @@ import tracemalloc
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from marvl.api.server import Server
-from marvl.workers.scheduler import Scheduler, TERMINAL
+from kykloma.api.server import Server
+from kykloma.workers.scheduler import Scheduler, TERMINAL
 
 
 def report(samples):

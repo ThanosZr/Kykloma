@@ -9,9 +9,9 @@ import time
 from pathlib import Path
 from unittest.mock import patch
 
-from marvl.api.launcher import NativeApp, command, find_browser
-from marvl.api.startup_profile import StartupProfile
-from marvl.api.workspace import read_catalogue
+from kykloma.api.launcher import NativeApp, command, find_browser
+from kykloma.api.startup_profile import StartupProfile
+from kykloma.api.workspace import read_catalogue
 from tools.browser_e2e import running_server
 from tools.pdf_portable_e2e import seed
 
@@ -41,7 +41,7 @@ def active_pdf_lifecycle(server, main_ids, refs):
 
     The OS window is exercised on Xvfb; physical dragging and DPI are separate.
     """
-    from marvl.api.pdf_raster_cache import RasterCache
+    from kykloma.api.pdf_raster_cache import RasterCache
     server.pdf_rasters = RasterCache(max_entries=0, max_bytes=0)
     timings = {}
     for index, mode in enumerate(('return', 'close')):
@@ -59,7 +59,7 @@ def active_pdf_lifecycle(server, main_ids, refs):
         view = {'id':ident, 'kind':'document', 'ref':refs[index], 'visible':True,
                 'page':1, 'zoom':100, 'year':'', 'period':''}
         try:
-            with patch('marvl.api.pdf_process.subprocess.Popen', side_effect=observed):
+            with patch('kykloma.api.pdf_process.subprocess.Popen', side_effect=observed):
                 server.native_windows.create({'view':view,'geometry':{'x':40,'y':50,'width':800,'height':600},'lang':'en'})
                 wait(lambda: len(titles()-main_ids)>=1)
                 assert spawned.wait(15), 'actual native-window raster child not started'

@@ -3,8 +3,8 @@ import time
 import unittest
 from unittest.mock import patch
 
-from marvl.api.pdf_compile_cache import CompiledPDF
-from marvl.api.pdf_process import RenderCancelled
+from kykloma.api.pdf_compile_cache import CompiledPDF
+from kykloma.api.pdf_process import RenderCancelled
 
 
 class CompileCache(unittest.TestCase):
@@ -19,7 +19,7 @@ class CompileCache(unittest.TestCase):
             return 0
         def get():
             values.append(cache.get('worker.py', {}, lambda: False, time.monotonic()+2))
-        with patch('marvl.api.pdf_compile_cache.supervise', side_effect=fake) as run:
+        with patch('kykloma.api.pdf_compile_cache.supervise', side_effect=fake) as run:
             threads = [threading.Thread(target=get) for _ in range(2)]
             for t in threads: t.start()
             for t in threads: t.join()
@@ -28,7 +28,7 @@ class CompileCache(unittest.TestCase):
 
     def test_failure_and_cancel_do_not_publish(self):
         cache = CompiledPDF()
-        with patch('marvl.api.pdf_compile_cache.supervise', return_value=1):
+        with patch('kykloma.api.pdf_compile_cache.supervise', return_value=1):
             with self.assertRaises(OSError): cache.get('worker.py', {}, lambda: False, time.monotonic()+2)
         with self.assertRaises(RenderCancelled): cache.get('worker.py', {}, lambda: True, time.monotonic()+2)
         self.assertIsNone(cache._value)

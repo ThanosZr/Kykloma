@@ -11,8 +11,8 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from marvl.api.pdf_preview import check_text, extract_text, renderer_missing
-from marvl.core.ink import validate
+from kykloma.api.pdf_preview import check_text, extract_text, renderer_missing
+from kykloma.core.ink import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,7 +43,7 @@ def renderers():
     out = []
     if sys.platform == 'linux' and renderer_missing() is None:
         out.append(None)
-    if (ROOT / 'marvl/api/pdfium.wasm').is_file() and importlib.util.find_spec('wasmtime') is not None:
+    if (ROOT / 'kykloma/api/pdfium.wasm').is_file() and importlib.util.find_spec('wasmtime') is not None:
         out.append(True)
     return out
 
@@ -127,7 +127,7 @@ class InkTests(unittest.TestCase):
             validate('pdf:' + 'c' * 40, good)  # the key is the file's
 
     def test_store_and_routes(self):
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         s = Server(tempfile.mkdtemp())
         thread = threading.Thread(target=s.serve_forever)
         thread.start()
@@ -156,7 +156,7 @@ class InkTests(unittest.TestCase):
         self.assertEqual(s.annotations.read(self.KEY)['value'], None)
 
     def test_text_route(self):
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         s = Server(tempfile.mkdtemp())
         thread = threading.Thread(target=s.serve_forever)
         thread.start()
@@ -173,8 +173,8 @@ class InkTests(unittest.TestCase):
                 c.close()
         ref = {'snapshot': 'a' * 64, 'path': '1o/x.pdf', 'blob': 'b' * 40}
         answer = {'pages': 1, 'page': 1, 'text': 'Ω', 'boxes': [1, 2, 3, 4]}
-        with patch('marvl.api.pdf_http.pdf_bytes', return_value=b'%PDF-1.4 x'), \
-                patch('marvl.api.pdf_http.extract_text', return_value=answer) as extract:
+        with patch('kykloma.api.pdf_http.pdf_bytes', return_value=b'%PDF-1.4 x'), \
+                patch('kykloma.api.pdf_http.extract_text', return_value=answer) as extract:
             for _ in range(3):
                 status, body = req({'ref': ref, 'page': 1})
                 self.assertEqual((status, json.loads(body)), (200, answer))
@@ -182,11 +182,11 @@ class InkTests(unittest.TestCase):
             for bad in ({'ref': ref}, {'ref': ref, 'page': 0}, {'ref': ref, 'first': 1, 'last': 26}, {'ref': ref, 'first': 3, 'last': 2},
                         {'ref': ref, 'page': 1, 'first': 1}, {'ref': ref, 'page': True}):
                 self.assertEqual(req(bad)[0], 400, bad)
-        with patch('marvl.api.pdf_http.pdf_bytes', side_effect=KeyError('PDF not cached')):
+        with patch('kykloma.api.pdf_http.pdf_bytes', side_effect=KeyError('PDF not cached')):
             self.assertEqual(req({'ref': ref, 'page': 2})[0], 404)
-        with patch('marvl.api.pdf_http.pdf_bytes', return_value=b'%PDF-1.4 y'), \
-                patch('marvl.api.pdf_http.extract_text', side_effect=OSError('no renderer')), \
-                patch('marvl.api.pdf_http.renderer_missing', return_value='runtime'):
+        with patch('kykloma.api.pdf_http.pdf_bytes', return_value=b'%PDF-1.4 y'), \
+                patch('kykloma.api.pdf_http.extract_text', side_effect=OSError('no renderer')), \
+                patch('kykloma.api.pdf_http.renderer_missing', return_value='runtime'):
             status, body = req({'ref': ref, 'page': 1})
             self.assertEqual((status, json.loads(body)['renderer']), (503, 'runtime'))
 

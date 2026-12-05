@@ -1,6 +1,6 @@
 """Developer-only (USER D222): the Navigator's optional models measured on the Greek corpora.
 
-For each model: installed through MarVl's own installer (marvl.navigator_model.install: every
+For each model: installed through MarVl's own installer (kykloma.navigator_model.install: every
 file checked against its pins before anything is written; the pins of MODELS, or of a pins file
 written by tools/navigator_model_pin.py from the Hub's metadata when MODELS has none yet), then
 a real MarVl server is started on a temporary data root with that model chosen, and
@@ -83,7 +83,7 @@ def objective(corpora, names, floor):
 
 
 def measure(model, root, pins):
-    from marvl import navigator_model as nm
+    from kykloma import navigator_model as nm
     if pins and model in pins and model in nm.MODELS and not nm.pinned(nm.MODELS[model]):
         p = pins[model]
         nm.MODELS[model] = {**nm.MODELS[model], 'revision': p['revision'], 'files': {k: tuple(v) for k, v in p['files'].items()}}
@@ -102,7 +102,7 @@ def measure(model, root, pins):
     if not nm.installed(model, root):
         nm.install(model, root)
     out['install_s'] = round(time.perf_counter() - start, 1)
-    from marvl.api.server import Server
+    from kykloma.api.server import Server
     server = Server(str(root))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

@@ -1,7 +1,7 @@
 import importlib.util
 import sys
 import unittest
-from marvl.api.pdf_preview import cached_pdf, render, PNG
+from kykloma.api.pdf_preview import cached_pdf, render, PNG
 
 
 def fixture():
@@ -26,7 +26,7 @@ def fixture():
 class Preview(unittest.TestCase):
     def test_cached_reference(self):
         from tempfile import TemporaryDirectory
-        from marvl.sync import PublicCache, git_hash, IntegrityError
+        from kykloma.sync import PublicCache, git_hash, IntegrityError
         class Context:
             def checkpoint(self): pass
             def commit(self, action): action()
@@ -73,7 +73,7 @@ class Preview(unittest.TestCase):
     def test_sandbox_denies_open_and_socket(self):
         from pathlib import Path
         import subprocess
-        worker = Path(__file__).resolve().parents[1] / 'marvl/api/pdf_worker.py'
+        worker = Path(__file__).resolve().parents[1] / 'kykloma/api/pdf_worker.py'
         code = """import os, runpy, socket, sys
 sandbox = runpy.run_path(sys.argv[1])['sandbox']
 sandbox()
@@ -91,7 +91,7 @@ for operation in (lambda: os.open('/dev/null', os.O_RDONLY), lambda: socket.sock
         from unittest.mock import patch
         for platform in ('freebsd', 'aix'):
             with self.subTest(platform=platform):
-                with patch('marvl.api.pdf_preview.sys.platform', platform), patch('marvl.api.pdf_preview.supervise') as spawn:
+                with patch('kykloma.api.pdf_preview.sys.platform', platform), patch('kykloma.api.pdf_preview.supervise') as spawn:
                     with self.assertRaisesRegex(OSError, 'unavailable on this platform'):
                         render(fixture(), 1, 100)
                     spawn.assert_not_called()
@@ -99,7 +99,7 @@ for operation in (lambda: os.open('/dev/null', os.O_RDONLY), lambda: socket.sock
     def test_portable_missing_asset_fails_closed(self):
         from unittest.mock import patch
         for platform in ('win32', 'darwin'):
-            with self.subTest(platform=platform), patch('marvl.api.pdf_preview.sys.platform', platform), patch('marvl.api.pdf_preview.Path.is_file', return_value=False), patch('marvl.api.pdf_preview.supervise') as spawn:
+            with self.subTest(platform=platform), patch('kykloma.api.pdf_preview.sys.platform', platform), patch('kykloma.api.pdf_preview.Path.is_file', return_value=False), patch('kykloma.api.pdf_preview.supervise') as spawn:
                 with self.assertRaisesRegex(OSError, 'asset unavailable'):
                     render(fixture(), 1, 100)
                 spawn.assert_not_called()
@@ -108,7 +108,7 @@ for operation in (lambda: os.open('/dev/null', os.O_RDONLY), lambda: socket.sock
     def test_renderer_missing_names_what_to_install(self):
         # USER D173 (D176): metadata and files only; nothing is imported or run.
         from importlib.metadata import PackageNotFoundError
-        from marvl.api.pdf_preview import renderer_missing
+        from kykloma.api.pdf_preview import renderer_missing
         class File:
             def __init__(self, present): self.present = present
             def is_file(self): return self.present

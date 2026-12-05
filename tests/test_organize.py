@@ -10,9 +10,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from marvl.core.organize import validate
-from marvl.api.organize import CourseFolders, OrganizeAPI, course_folders, overlay, safe_name, unique
-from marvl.library import Library, RevisionConflict
+from kykloma.core.organize import validate
+from kykloma.api.organize import CourseFolders, OrganizeAPI, course_folders, overlay, safe_name, unique
+from kykloma.library import Library, RevisionConflict
 
 BLOB = 'a' * 40
 
@@ -95,7 +95,7 @@ class Helpers(unittest.TestCase):
 
 class Folders(unittest.TestCase):
     def setUp(self):
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         from tools.synthetic_cache import seed
         self.temp = tempfile.TemporaryDirectory()
         self.root = self.temp.name
@@ -106,7 +106,7 @@ class Folders(unittest.TestCase):
         self.links = []
         self.server.opener = self.links.append  # never a real browser
         self.folders = self.server.folders
-        from marvl.api.workspace import read_catalogue
+        from kykloma.api.workspace import read_catalogue
         cat = read_catalogue(self.root)
         self.cat = cat
         self.course = next(a['course_id'] for a in cat['artifacts'] if a['path'] == self.refs[0]['path'])
@@ -128,7 +128,7 @@ class Folders(unittest.TestCase):
         self.assertEqual(self.files(), ['.marvl-folders.json', top + '/Repo.md', top + '/Θέματα/2026/ΚΑΝ/alpha.pdf',
                                         top + '/Θέματα/2026/ΚΑΝ/beta.pdf', 'README.txt'])
         base = Path(self.root) / 'Μαθήματα'
-        from marvl.sync import PublicCache
+        from kykloma.sync import PublicCache
         self.assertEqual((base / top / 'Θέματα/2026/ΚΑΝ/alpha.pdf').read_bytes(), PublicCache(self.root).get(self.refs[0]['blob']))
         repo = (base / top / 'Repo.md').read_text(encoding='utf-8')
         self.assertIn('missing.pdf', repo)

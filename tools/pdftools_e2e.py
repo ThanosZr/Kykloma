@@ -55,7 +55,7 @@ def text_pdf(pages, salt=b''):
 
 def seed_text(root):
     """Add notes.pdf and later.pdf to the seeded snapshot (published like tools.pdf_e2e.seed_pdf)."""
-    from marvl.sync import PublicCache, git_hash
+    from kykloma.sync import PublicCache, git_hash
     class Context:
         def checkpoint(self): pass
         def commit(self, action): action()
@@ -246,7 +246,7 @@ def run(browser, server, root, headed=False):
         require('$$\n\\frac{a}{b} + ' in source, 'formula in the solution: %r' % source[-120:])
         out['ocr'] = 'MOCK model: box, LaTeX, into the solution'
         # The renderer missing (simulated on the server); install with pip replaced; Chromium's viewer.
-        from marvl.api import pdf_http, pdf_runtime, server as server_module
+        from kykloma.api import pdf_http, pdf_runtime, server as server_module
         state = {'installed': False}
         real_render = pdf_http.render
 

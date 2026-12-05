@@ -8,7 +8,7 @@ file chooser and another dropped anywhere on the page, discards one (two steps),
 attachment (its private copy goes), and saves the Forum window settings.
 
 Part 2 (`--forum-window`, needs a display, e.g. `xvfb-run -a`): the real Forum window path
-with a Chromium browser: marvl.api.forum_window starts an isolated app window on a local test
+with a Chromium browser: kykloma.api.forum_window starts an isolated app window on a local test
 page (instead of the Forum, which this check never contacts) that offers a PDF as a download;
 the file must land in the Inbox without a prompt, be listed with the host it came from, and the
 temporary profile must be gone after the window closes. Not a physical-desktop result.
@@ -173,8 +173,8 @@ class Offer(http.server.BaseHTTPRequestHandler):
 
 
 def forum_window(exe):
-    from marvl.api.forum_window import ForumWindow
-    from marvl.api.inbox import Inbox
+    from kykloma.api.forum_window import ForumWindow
+    from kykloma.api.inbox import Inbox
     Offer.data = pdf_fixture()
     site = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Offer)
     threading.Thread(target=site.serve_forever, daemon=True).start()
@@ -251,7 +251,7 @@ def main():
             finally:
                 browser.close()
     if args.part in ('forum-window', 'all'):
-        from marvl.api.launcher import find_browser
+        from kykloma.api.launcher import find_browser
         exe = find_browser()
         require(exe is not None, 'no Chromium browser found (MARVL_BROWSER)')
         report['forum_window'] = forum_window(exe)

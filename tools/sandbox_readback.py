@@ -9,7 +9,7 @@ and what GitHub and MarVl make of one pull request (step 8 onwards):
         [--key "MarVl MVK1-… · owner/repo#1 @ 1a2b3c4"] [--out report.json] [--raw calls.jsonl] [--json]
 
 Only GET requests, without a token (public reads; 60 an hour per address, one run makes about
-fifteen), through ``marvl.workflow.github.Http``: GitHub's hosts only, bounded answers, no
+fifteen), through ``kykloma.workflow.github.Http``: GitHub's hosts only, bounded answers, no
 redirect. Nothing is written anywhere on GitHub, so it cannot show that GitHub *refuses* a merge,
 only that GitHub reports it blocked (``mergeable_state``); a refused merge is the owner's
 "Δημοσίευση" with approvals missing, or a write by the development session with the owner's
@@ -29,7 +29,7 @@ import sys
 import time
 import urllib.parse
 
-from marvl.workflow import github, key as keys, model, sandbox
+from kykloma.workflow import github, key as keys, model, sandbox
 
 PULL_URL = re.compile(r'https://github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100})/pull/([0-9]{1,9})(?:/(?:files|commits|checks))?/?(?:[#?].*)?')
 MERGEABLE_OK = ('clean', 'unstable', 'has_hooks')

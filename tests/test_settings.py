@@ -11,11 +11,11 @@ import threading
 import unittest
 from pathlib import Path
 
-from marvl.api.launcher import NATIVE_OMNIBOX, command, launch_switches
-from marvl.api.server import Server
-from marvl.api.settings import DRAFT_FILE, DraftStore, SettingsAPI, launch_options
-from marvl.core.settings import CURRENT_ID, default_settings, validate
-from marvl.library import Library, RevisionConflict, WorkspacePaths
+from kykloma.api.launcher import NATIVE_OMNIBOX, command, launch_switches
+from kykloma.api.server import Server
+from kykloma.api.settings import DRAFT_FILE, DraftStore, SettingsAPI, launch_options
+from kykloma.core.settings import CURRENT_ID, default_settings, validate
+from kykloma.library import Library, RevisionConflict, WorkspacePaths
 
 
 AT = chr(64)  # built at run time: the privacy gate rejects address-like literals
@@ -41,7 +41,7 @@ class SettingsContract(unittest.TestCase):
         self.assertEqual(value['workspace'], {'grouping': 'course', 'collapse_others': True, 'font': 'system', 'menu': [], 'menu_hidden': [], 'menu_only': False})  # USER D247/D249
 
     def test_a_value_saved_before_d249_moves_to_the_forum_window_once(self):
-        from marvl.core.settings import upgrade
+        from kykloma.core.settings import upgrade
         old = default_settings()
         del old['workspace']
         old['forum']['window'] = 'browser'  # the old default, or a choice: it cannot tell
@@ -59,7 +59,7 @@ class SettingsContract(unittest.TestCase):
         self.assertEqual(validate(upgrade(older))['forum']['window'], 'app')
 
     def test_a_value_saved_before_slice_4_reads_with_the_map_view(self):
-        from marvl.core.settings import upgrade
+        from kykloma.core.settings import upgrade
         old = default_settings()
         del old['course_list']['view']
         with self.assertRaises(ValueError):
@@ -68,7 +68,7 @@ class SettingsContract(unittest.TestCase):
         self.assertNotIn('view', old['course_list'])  # upgrade works on a copy
 
     def test_a_value_saved_before_u2_reads_with_every_button_shown(self):
-        from marvl.core.settings import upgrade
+        from kykloma.core.settings import upgrade
         old = changed(workspace__menu=['forum', 'home'])
         del old['workspace']['menu_hidden'], old['workspace']['menu_only']
         with self.assertRaises(ValueError):
@@ -101,7 +101,7 @@ class SettingsContract(unittest.TestCase):
             validate(changed(workspace__font=font))
         validate(changed(workspace__menu=['navigator', 'forum']))  # USER D250: the left menu's order
         validate(changed(workspace__menu=list(reversed(('home', 'help', 'features', 'reload', 'sync', 'cancel', 'planner', 'navigator', 'forum', 'discord', 'chat', 'inbox', 'docs', 'organize', 'github')))))
-        from marvl.core.settings import MENU_IDS  # U2 (D272): hide any buttons but one; show all or only the chosen
+        from kykloma.core.settings import MENU_IDS  # U2 (D272): hide any buttons but one; show all or only the chosen
         for only in (True, False):
             validate(changed(workspace__menu_hidden=['sync', 'cancel'], workspace__menu_only=only))
             validate(changed(workspace__menu_hidden=list(MENU_IDS[1:]), workspace__menu_only=only))
@@ -152,7 +152,7 @@ class SettingsContract(unittest.TestCase):
         source = (Path(__file__).resolve().parents[1] / 'web' / 'settings.js').read_text(encoding='utf-8')
         line = next(x for x in source.splitlines() if x.startswith('const SETTINGS_DEFAULTS='))
         self.assertEqual(json.loads(line.split('=', 1)[1].split('; //', 1)[0]), default_settings())
-        from marvl.core.settings import MENU_IDS  # USER D250: the menu's buttons, here and in the page
+        from kykloma.core.settings import MENU_IDS  # USER D250: the menu's buttons, here and in the page
         ids = next(x for x in source.splitlines() if x.startswith('const SETTINGS_MENU_IDS='))
         self.assertEqual(tuple(json.loads(ids.split('=', 1)[1].split('; //', 1)[0].replace("'", '"'))), MENU_IDS)
         page = (Path(__file__).resolve().parents[1] / 'web' / 'index.html').read_text(encoding='utf-8')
@@ -207,7 +207,7 @@ class SettingsService(unittest.TestCase):
 
 class NewViewKinds(unittest.TestCase):
     def test_navigator_and_forum_views_are_valid_layout_views(self):
-        from marvl.core.docking import default_layout, validate as validate_layout
+        from kykloma.core.docking import default_layout, validate as validate_layout
         layout = default_layout()
         for i, kind in enumerate(('navigator', 'forum')):
             layout['views'].append({'id': kind + '-1', 'kind': kind, 'ref': None, 'visible': True, 'year': '', 'period': '', 'page': 1, 'zoom': 100})

@@ -10,10 +10,10 @@ name: MarVl Navigator models
 # USER D223: GPU acceleration is a planned extension; this workflow measures the CPU only.
 on:
   push:
-    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
+    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
     paths:
-      - 'marvl/navigator_model.py'
-      - 'marvl/api/navigator_model_http.py'
+      - 'kykloma/navigator_model.py'
+      - 'kykloma/api/navigator_model_http.py'
       - 'web/navmodel.js'
       - 'web/navigator.js'
       - 'web/features.js'

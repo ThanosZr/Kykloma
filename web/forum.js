@@ -1,7 +1,7 @@
 'use strict';
 // R11/R43/R54 Forum view, links only (USER choice, iteration 10). The Forum address, its
 // optional search address ({q}) and the course -> discussion links are private settings
-// (forum section of marvl/core/settings.py), all on the Forum's own host. MarVl never reads,
+// (forum section of kykloma/core/settings.py), all on the Forum's own host. MarVl never reads,
 // indexes or posts to the Forum: a click asks the local backend to open the link in the
 // system browser (/api/open-external, only for that host), where the user's own Forum
 // sign-in is, and nothing of the Forum is loaded inside MarVl. R56 (iteration 11): with the
@@ -12,7 +12,7 @@ el:{title:'Forum',local:'Μόνο σύνδεσμοι: το MarVl δεν διαβ
 const fw=(k,n)=>{const s=(forumWords[typeof lang==='string'&&lang==='el'?'el':'en'][k])||k;return n===undefined?s:s.replace('{n}',String(n));};
 const forumPanels=new Set();
 let forumMessage='';
-// USER D180: the ΣΗΜΜΥ Discord in its own MarVl window (marvl/api/forum_window.py DiscordWindow):
+// USER D180: the ΣΗΜΜΥ Discord in its own MarVl window (kykloma/api/forum_window.py DiscordWindow):
 // the person signs in to Discord there with their own account; MarVl reads and posts nothing.
 Object.assign(forumWords.en,{d_title:'ΣΗΜΜΥ Discord',d_text:'The students’ Discord of the School, in its own MarVl window: sign in there with your Discord account as usual. MarVl does not read or post anything of Discord; your sign-in stays in that window’s own profile on this computer only if you choose so.',
     d_open:'Open the ΣΗΜΜΥ Discord',d_keep:'Stay signed in to Discord on this computer',d_forget:'Forget the Discord sign-in',d_opened:'The Discord window is open.',d_browser:'Discord opened in your browser.',d_forgot:'The Discord sign-in on this computer was deleted.',d_busy:'Close the Discord window first.',d_error:'Discord could not be opened.'});
@@ -42,7 +42,7 @@ function discordCard(root){
     if(discordMessage){const st=node('p',fw(discordMessage));st.className='discord-status';st.setAttribute('role','status');card.append(st);}
     root.append(card);
 }
-// Host of an https link without credentials (mirror of marvl.core.settings.forum_host).
+// Host of an https link without credentials (mirror of kykloma.core.settings.forum_host).
 function forumHost(url){
     if(typeof url!=='string'||url.length<9||url.length>500||/[\s\x00-\x1f\x7f]/.test(url))return null;
     const raw=url.match(/^https:\/\/([^/?#]*)/i);if(!raw)return null;

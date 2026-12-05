@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
-from marvl.sync import SOURCES, PublicCache, PublicTransport, Unavailable, git_hash
+from kykloma.sync import SOURCES, PublicCache, PublicTransport, Unavailable, git_hash
 
 
 class _Context:
@@ -69,5 +69,5 @@ class OfflineTransport(PublicTransport):
 @contextmanager
 def offline_public_sources():
     OfflineTransport.attempts_seen = 0
-    with patch('marvl.sync.PublicTransport', OfflineTransport):
+    with patch('kykloma.sync.PublicTransport', OfflineTransport):
         yield OfflineTransport

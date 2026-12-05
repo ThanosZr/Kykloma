@@ -46,7 +46,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from marvl.api.launcher import command, find_browser
+from kykloma.api.launcher import command, find_browser
 from tools.browser_e2e import running_server
 from tools.docking_e2e import distribution
 from tools.memory_infra import failed_dumps, memory_trend, slope_per_100

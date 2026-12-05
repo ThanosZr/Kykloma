@@ -4,7 +4,7 @@ import sys
 import tempfile
 import time
 import unittest
-from marvl.api.pdf_process import RenderCancelled, disconnected, supervise
+from kykloma.api.pdf_process import RenderCancelled, disconnected, supervise
 
 
 class PDFProcess(unittest.TestCase):

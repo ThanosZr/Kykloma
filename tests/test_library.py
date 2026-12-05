@@ -8,8 +8,8 @@ import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
-from marvl import portable
-from marvl.library import Library, Change, RevisionConflict, SCHEMA_VERSION, MIGRATIONS, connect, migrate, new_file
+from kykloma import portable
+from kykloma.library import Library, Change, RevisionConflict, SCHEMA_VERSION, MIGRATIONS, connect, migrate, new_file
 
 SOURCE = {'kind':'synthetic','url':'https://example.invalid/source','revision':'v1','locator':'row:1','year':'2026'}
 CID = 'ntua-ece:course:1234'
@@ -156,7 +156,7 @@ class LibraryTests(unittest.TestCase):
             pages = db.execute('PRAGMA page_count').fetchone()[0]
             db.execute(f'PRAGMA max_page_count={pages}')
             return db
-        with patch('marvl.library.connect', side_effect=capped):
+        with patch('kykloma.library.connect', side_effect=capped):
             with self.assertRaises(sqlite3.OperationalError):
                 self.lib.apply([Change('task','a',task('Edited'),a.revision),Change('draft','huge',{'title':'Demo','format':'text','text':'x'*200000,'sources':[]})])
         self.assertEqual(self.lib.get('task','a'),a)

@@ -12,10 +12,10 @@ import time
 import unittest
 from unittest import mock
 
-from marvl.api.chat import ChatAPI
-from marvl.community import chat as model
-from marvl.community import ed25519
-from marvl.community import lan
+from kykloma.api.chat import ChatAPI
+from kykloma.community import chat as model
+from kykloma.community import ed25519
+from kykloma.community import lan
 
 # RFC 8032 section 7.1, TEST 1 and TEST 2 (secret key, public key, message, signature); checked
 # against the `cryptography` library where it is installed (test_matches_cryptography).

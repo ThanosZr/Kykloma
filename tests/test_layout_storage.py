@@ -2,9 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from uuid import uuid4
-from marvl.api.layout import LayoutAPI
-from marvl.core.docking import CURRENT_ID, MAX_PRESETS, default_layout
-from marvl.library import Library, RevisionConflict
+from kykloma.api.layout import LayoutAPI
+from kykloma.core.docking import CURRENT_ID, MAX_PRESETS, default_layout
+from kykloma.library import Library, RevisionConflict
 
 
 class LayoutStorage(unittest.TestCase):

@@ -15,10 +15,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from tools.fake_github import FakeGitHub  # noqa: E402
-from marvl.documents import Documents  # noqa: E402
-from marvl.workflow import auth, key as keys, sandbox  # noqa: E402
-from marvl.workflow.auth import Credentials, MemoryStore  # noqa: E402
-from marvl.api.workflow import Problem, WorkflowAPI  # noqa: E402
+from kykloma.documents import Documents  # noqa: E402
+from kykloma.workflow import auth, key as keys, sandbox  # noqa: E402
+from kykloma.workflow.auth import Credentials, MemoryStore  # noqa: E402
+from kykloma.api.workflow import Problem, WorkflowAPI  # noqa: E402
 
 REPO = 'Org/Sandbox'
 PDF = b'%PDF-1.7\n% synthetic solution\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'
@@ -236,8 +236,8 @@ class Workflow(unittest.TestCase):
         self.assertEqual(a.login_start()['status'], 'waiting')
 
     def test_an_unwrapped_github_error_is_answered(self):
-        from marvl.api import workflow as route
-        from marvl.workflow.github import GitHubError
+        from kykloma.api import workflow as route
+        from kykloma.workflow.github import GitHubError
 
         class Handler:
             path = '/api/github/status'
@@ -277,7 +277,7 @@ class Workflow(unittest.TestCase):
 
     def test_setup_pages(self):
         from urllib.parse import parse_qs, urlsplit
-        from marvl.api.workflow import SETUP_PAGES, setup_page
+        from kykloma.api.workflow import SETUP_PAGES, setup_page
         web, repo = 'https://github.com', 'marvl-sandbox/marvl-solutions-sandbox'
         app = urlsplit(setup_page(web, 'new-app', repo))
         self.assertEqual(app.path, '/organizations/marvl-sandbox/settings/apps/new')
@@ -319,7 +319,7 @@ class Workflow(unittest.TestCase):
         self.assertEqual(windows, [(self.fake.base + '/login/device', False)])
         a.open_window = lambda url, keep: None
         self.assertEqual(a.open({'what': 'device'})['where'], 'browser')
-        from marvl.api.forum_window import ForumWindow, GitHubWindow
+        from kykloma.api.forum_window import ForumWindow, GitHubWindow
         w = GitHubWindow(self.root)
         self.assertEqual((w.kept_profile.name, w.PREFIX), ('github-profile', 'marvl-github-'))
         self.assertEqual(ForumWindow(self.root).kept_profile.name, 'forum-profile')

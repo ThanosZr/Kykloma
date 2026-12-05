@@ -8,7 +8,7 @@
 // (the PDF renderer, TeX, the offline assets, a packaged build, the chat relay, the Forum
 // address) is read from GET /api/features and the settings, never assumed. Nothing here runs a
 // change: "Open" opens a view, "Show me" highlights the screen step by step.
-// The file types come from the code: marvl/api/inbox.py `sniff` and marvl/api/file_view.py
+// The file types come from the code: kykloma/api/inbox.py `sniff` and kykloma/api/file_view.py
 // `describe` (tests/test_features.py checks every extension against them).
 const FEATURE_FORMATS = [
   { kind: 'pdf', ext: ['pdf'], en: 'pages in the sandboxed PDF viewer, with comments beside a page', el: 'σελίδες στον απομονωμένο viewer PDF, με σχόλια δίπλα σε κάθε σελίδα' },
@@ -32,7 +32,7 @@ const FEATURE_SECTIONS = [
 // A step of a tour: the element to light up (a CSS selector), the view to open first, the words.
 const FS = (target, view, en, el) => ({ target, view, en, el });
 // A feature: id, section, icon, title and one sentence (EN/EL); `open`: {view, section?} (a view
-// kind of marvl/core/docking.py, the Help section to focus) or {call} (a page function);
+// kind of kykloma/core/docking.py, the Help section to focus) or {call} (a page function);
 // `tour`: its own steps, or `guide`: an existing Navigator guide (no second copy);
 // `cues`: words of a "how do I…" question (the guide); `keys`: words that name the feature in
 // any request (a string, or an array whose words must all be there); `ask`: a request that

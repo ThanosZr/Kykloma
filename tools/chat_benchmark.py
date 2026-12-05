@@ -12,8 +12,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from marvl.api.chat import ChatAPI
-from marvl.community import chat as model
+from kykloma.api.chat import ChatAPI
+from kykloma.community import chat as model
 
 AUTHORS = ('1' * 32, '2' * 32, '3' * 32)
 

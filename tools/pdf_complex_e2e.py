@@ -2,7 +2,7 @@
 
 Renders every page of tools.pdf_complex_fixture (typeset structures) or, with
 --fixture scan, of tools.pdf_scan_fixture (exam-scan classes: large CCITT G4, JBIG2 MMR
-and arithmetic, Type 1 from a PFB, CJK) through `marvl.api.pdf_preview.render`,
+and arithmetic, Type 1 from a PFB, CJK) through `kykloma.api.pdf_preview.render`,
 the production entry point (Linux: sandboxed native pypdfium2 worker; Windows/macOS:
 supervised disposable WASM worker with the session-only compiled module, exactly as the
 server uses it), and checks the pixel/ink expectations of each page. With --wasm PATH it
@@ -117,15 +117,15 @@ def main(argv=None):
               'pages': module.PAGES, 'features': FEATURES[args.fixture]}
     production = None
     if not args.wasm_only:
-        from marvl.api.pdf_preview import render
+        from kykloma.api.pdf_preview import render
         kwargs = {}
         if sys.platform in ('win32', 'darwin'):
-            from marvl.api.pdf_compile_cache import CompiledPDF
+            from kykloma.api.pdf_compile_cache import CompiledPDF
             kwargs['compiled_cache'] = CompiledPDF()  # one session compile, as the server does
         timings, production = check_all(lambda page: render(data, page, 100, **kwargs)['png'], args.fixture)
         report['production'] = {'backend': production_backend(), 'pages': timings, 'checks': 'passed'}
     if args.wasm:
-        from marvl.api.pdf_wasm import check_artifact, compile_pinned, render_candidate
+        from kykloma.api.pdf_wasm import check_artifact, compile_pinned, render_candidate
         wasm = args.wasm.read_bytes()
         digest = check_artifact(wasm)
         started = time.perf_counter()

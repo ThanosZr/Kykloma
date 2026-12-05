@@ -63,7 +63,7 @@ class Audit(unittest.TestCase):
 
     def test_unknown_gpl_and_forbidden_files_stop_the_build(self):
         cases = ({'_internal/libseccomp.so.2': ELF}, {'_internal/libreadline.so.8': ELF},
-                 {'_internal/marvl/api/pdfium.wasm': b'\0asm'}, {'_internal/pdfium-notices/LICENSE.md': b'x'},
+                 {'_internal/kykloma/api/pdfium.wasm': b'\0asm'}, {'_internal/pdfium-notices/LICENSE.md': b'x'},
                  {'_internal/wasmtime/__init__.py': b''}, {'_internal/private/library.sqlite3': b'x'},
                  {'_internal/tests/test_x.py': b''}, {'_internal/fixtures/a.json': b'{}'})
         for files in cases:
@@ -143,8 +143,8 @@ class Spec(unittest.TestCase):
                     self.assertIn('console=%s' % (os_name == 'linux'), text)
                     self.assertIn('if %s:' % (os_name == 'macos'), text)
                     hidden = json.loads(re.search(r'hiddenimports=(\[.*?\])', text).group(1).replace("'", '"'))
-                    self.assertIn('marvl.api.server', hidden)
-                    self.assertIn('marvl.package_check', hidden)
+                    self.assertIn('kykloma.api.server', hidden)
+                    self.assertIn('kykloma.package_check', hidden)
                     for worker in b.WORKERS:
                         self.assertNotIn(worker, hidden)
                         self.assertIn(repr(worker), text)

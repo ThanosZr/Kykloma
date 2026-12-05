@@ -7,7 +7,7 @@ name: MarVl package build
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
+    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -61,7 +61,7 @@ jobs:
           python - <<'EOF'
           import cProfile, pstats, tempfile, time
           from pathlib import Path
-          from marvl.api.server import Server
+          from kykloma.api.server import Server
           for label, root in (('resolved', Path(tempfile.mkdtemp(prefix='marvl-prof-')).resolve()),
                               ('as given', Path(tempfile.mkdtemp(prefix='marvl-prof-')))):
               profile = cProfile.Profile()

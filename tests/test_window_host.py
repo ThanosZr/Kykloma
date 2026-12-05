@@ -12,9 +12,9 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
-from marvl.__main__ import main
-from marvl.api import embedded, launcher
-from marvl.api.server import Server
+from kykloma.__main__ import main
+from kykloma.api import embedded, launcher
+from kykloma.api.server import Server
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -105,7 +105,7 @@ class PageKnowsItsHost(unittest.TestCase):
                 self.assertTrue(server.host.startswith('127.0.0.1:'))  # the Host check is a different field
                 server.app_host = 'window'
                 handler = types.SimpleNamespace(server=server)
-                from marvl.api.server import Handler
+                from kykloma.api.server import Handler
                 self.assertEqual(Handler.mark_ready(handler)['host'], 'window')
             finally:
                 server.server_close()
@@ -116,7 +116,7 @@ class PageKnowsItsHost(unittest.TestCase):
         with redirect_stderr(err), self.assertRaises(SystemExit) as stop:
             main(['--window', '--browser'])
         self.assertEqual(stop.exception.code, 2)
-        with mock.patch('marvl.api.launcher.launch', return_value=0) as launch:
+        with mock.patch('kykloma.api.launcher.launch', return_value=0) as launch:
             self.assertEqual(main(['--window', '--smoke-browser', '--lang', 'el']), 0)
         launch.assert_called_once_with(False, 'el', True, window=True)
 

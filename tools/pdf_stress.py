@@ -5,8 +5,8 @@ import platform
 import statistics
 import struct
 import time
-from marvl.api.pdf_preview import describe_failure, render
-from marvl.api.pdf_process import RenderCancelled
+from kykloma.api.pdf_preview import describe_failure, render
+from kykloma.api.pdf_process import RenderCancelled
 
 
 def fixture(index):
@@ -60,7 +60,7 @@ def main(argv=None):
     renderer = partial(render, diagnostics=True)
     backend = 'native-sandboxed-worker'
     if sys.platform in ('win32', 'darwin') or args.portable:
-        from marvl.api.pdf_compile_cache import CompiledPDF
+        from kykloma.api.pdf_compile_cache import CompiledPDF
         renderer = partial(render, compiled_cache=CompiledPDF(), diagnostics=True,
                            portable=True if args.portable else None)
         backend = 'portable-wasm-worker'

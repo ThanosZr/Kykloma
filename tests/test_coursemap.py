@@ -4,9 +4,9 @@ Synthetic Flow Map and Exam Atlas texts in the real formats; no upstream bytes.
 """
 import unittest
 
-from marvl.api.workspace import MAP_ROWS, project
-from marvl.catalogue.model import Source
-from marvl.catalogue.ntua import reconcile
+from kykloma.api.workspace import MAP_ROWS, project
+from kykloma.catalogue.model import Source
+from kykloma.catalogue.ntua import reconcile
 
 FLOW = ('const RAW = `\n#Λ|Λογισμικό Η/Υ\n3.4.3901.8|Συνθετικό Λογισμικού\n'
         '#Κ|Κορμός 6ου–7ου εξαμήνου\n3.7.3902.7|Συνθετικός Κορμός\n'

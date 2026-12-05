@@ -5,7 +5,7 @@ name: MarVl foundation CI
 # A newer push to the same branch cancels the older run of this workflow.
 on:
   push:
-    branches: ['lab-kykloma-*', 'lab-marvl-*']  # USER D302: the branches renamed to KyKloMA
+    branches: ['lab-kykloma-*']  # USER D302: the branches renamed to KyKloMA; no lab-marvl-* is left (D310)
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -34,7 +34,7 @@ jobs:
       - name: Privacy gate (committed blobs)
         run: python tools/privacy_check.py --tracked
       - name: Syntax
-        run: python -m compileall -q marvl run.py tests tools
+        run: python -m compileall -q kykloma marvl run.py tests tools
       - name: JavaScript syntax
         run: |
           node --check web/app.js
@@ -99,7 +99,7 @@ jobs:
           python run.py --status
           python run.py --version
           python run.py --status --lang el
-          python -m marvl --version
+          python -m kykloma --version
       # D266 (S0): what «open the folder» does on a real Windows: its Explorer window found,
       # maximized, in front. Printed as an observation, not a gate: whether a runner's session
       # grants the foreground is the runner's; the owner's computer is the evidence.
@@ -114,7 +114,7 @@ jobs:
       - name: Read the system Chrome's files once (runner disk, OPT-001)
         if: runner.os == 'Linux'
         run: |
-          exe=$(python -c 'from marvl.api.launcher import find_browser; print(find_browser() or "")')
+          exe=$(python -c 'from kykloma.api.launcher import find_browser; print(find_browser() or "")')
           dir=$(dirname "$(readlink -f "$exe")")
           start=$(date +%s%N)
           bytes=$(find "$dir" -type f -exec cat {} + | wc -c)

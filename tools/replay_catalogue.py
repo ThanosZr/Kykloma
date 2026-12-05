@@ -6,9 +6,9 @@ from tempfile import TemporaryDirectory
 from collections import Counter
 from urllib.request import Request, urlopen
 
-from marvl.catalogue.adapters import flow_map, mplas, exam_atlas
-from marvl.catalogue.model import Source, title_key
-from marvl.catalogue.ntua import reconcile
+from kykloma.catalogue.adapters import flow_map, mplas, exam_atlas
+from kykloma.catalogue.model import Source, title_key
+from kykloma.catalogue.ntua import reconcile
 
 MPLAS = 'ece-ntua-exam-solutions/Problems-Solutions'
 FLOW = 'ThanosZr/semmy-flow-map'

@@ -1,6 +1,6 @@
 import copy
 import unittest
-from marvl.core.docking import default_layout, validate
+from kykloma.core.docking import default_layout, validate
 
 
 class DockingModel(unittest.TestCase):

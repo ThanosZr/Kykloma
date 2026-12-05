@@ -10,10 +10,10 @@ let checks = 0;
 const eq = (a, b, m) => { assert.deepEqual(JSON.parse(JSON.stringify(a)), b, m); checks++; };
 
 const B = 'b'.repeat(40), S = 'c'.repeat(64), D = 'doc-' + 'd'.repeat(32);
-// Keys: the same rule as marvl.core.annotations.key_of.
+// Keys: the same rule as kykloma.core.annotations.key_of.
 eq(run(`[annKey({snapshot:'a', path:'x.pdf', blob:'${B}'}), annKey({file:'${S}', name:'a.pdf'}), annKey({doc:'${D}', pdf:'${S}', name:'m.pdf'}), annKey({path:'x'}), annKey(null), annKey({blob:'XYZ'})]`),
   ['pdf:' + B, 'pdf:' + S, 'pdfdoc:' + D, null, null, null], 'keys by content; no key without one');
-const py = fs.readFileSync(path.join(__dirname, '../marvl/core/annotations.py'), 'utf8');
+const py = fs.readFileSync(path.join(__dirname, '../kykloma/core/annotations.py'), 'utf8');
 assert.ok(py.includes("KEY = re.compile(r'(?:pdf|img):(?:[0-9a-f]{40}|[0-9a-f]{64})|pdfdoc:doc-[0-9a-f]{32}')"), 'the Python key rule this test mirrors'); checks++;
 // T007 slice 7 (D133): images by content (img:), never a compiled document; media from the key.
 eq(run(`[annKey({snapshot:'a', path:'x.gif', blob:'${B}'}, 'image'), annKey({file:'${S}', name:'σχήμα.png'}, 'image'), annKey({doc:'${D}', pdf:'${S}', name:'m.pdf'}, 'image'), annKey({blob:'${B}'}, 'video')]`),

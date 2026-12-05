@@ -21,11 +21,11 @@ import threading
 import time
 import unittest
 
-from marvl.api.server import Server
-from marvl.documents import Documents, MAX_TEXT
-from marvl.documents import synctex
-from marvl.documents.latex import LatexRunner, find_tex
-from marvl.documents.templates import MARKDOWN_PREAMBLE, latex_from_markdown
+from kykloma.api.server import Server
+from kykloma.documents import Documents, MAX_TEXT
+from kykloma.documents import synctex
+from kykloma.documents.latex import LatexRunner, find_tex
+from kykloma.documents.templates import MARKDOWN_PREAMBLE, latex_from_markdown
 
 HAS_XELATEX = shutil.which('xelatex') is not None
 NODE = shutil.which('node')

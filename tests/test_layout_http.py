@@ -5,8 +5,8 @@ import tempfile
 import threading
 import unittest
 from pathlib import Path
-from marvl.api.server import Server
-from marvl.core.docking import CURRENT_ID, default_layout
+from kykloma.api.server import Server
+from kykloma.core.docking import CURRENT_ID, default_layout
 
 
 class LayoutHTTP(unittest.TestCase):

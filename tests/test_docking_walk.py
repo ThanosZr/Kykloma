@@ -8,7 +8,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from marvl.core.docking import validate
+from kykloma.core.docking import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = range(1, 25)

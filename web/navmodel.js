@@ -2,7 +2,7 @@
 // USER D222: the Navigator may use an optional local model, chosen by the person. The default is
 // the Navigator's own rules (no weights, ~1 ms, also in the executable); a model (E5 small is the
 // recommended one, E5 base and large are heavier) is downloaded only on a click, checked against
-// its pinned SHA-256 and run on this computer (marvl/navigator_model.py). It is asked only when
+// its pinned SHA-256 and run on this computer (kykloma/navigator_model.py). It is asked only when
 // the rules understand nothing: the request goes to the local service, which returns the nearest
 // features, guides, views and courses of the registry by meaning; the answer proposes them, with
 // "Open" and "Show me", and says that it came from the model. Nothing runs by itself and nothing

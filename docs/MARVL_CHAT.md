@@ -21,7 +21,7 @@ Branch `lab-marvl-0.9.0-workflow`, then `lab-marvl-0.14.0-package`. Status: **IM
 
 The private library database, the settings and the documents are not used or exported by the chat. The pseudonym's name and colour are in the log (`profile.set`, written with the first message), because others would need them.
 
-## The log (marvl/community/chat.py)
+## The log (kykloma/community/chat.py)
 An event is canonical JSON `{"v":1,"kind","author","lamport","at","body"}` (sorted keys, no spaces, UTF-8); its **id is the SHA-256 of those bytes**, and an object created by an event (category, channel, message) takes the event's id. On load every row is checked (id = hash, valid shape, canonical bytes); a damaged row is skipped and counted (`skipped`), never trusted.
 
 | Kind | Body | Applies when |
@@ -49,7 +49,7 @@ An event is canonical JSON `{"v":1,"kind","author","lamport","at","body"}` (sort
 - **Block** hides, on this computer only, the channels and categories a blocked pseudonym made (other people's channels inside such a category show at the end of General); their messages are not served and count no unread. The fold does not change.
 - **The relay** checks only signatures and shape; it stays as it is (no new kind, no deploy).
 
-## Routes (marvl/api/chat.py)
+## Routes (kykloma/api/chat.py)
 All `POST`, the session header and MarVl's exact Origin like every private route, strict JSON (no floats, no duplicate keys), exact fields, 32 KiB: `/api/chat/state {}`, `/api/chat/messages {ch, before, limit}`, `/api/chat/op {kind, body}` (returns the new state; 400 invalid, 409 inapplicable, 413 full), `/api/chat/prefs` (some of `follow`, `unfollow`, `read`, `collapsed`). The log is opened on the first chat request (nothing at startup); reads come from the fold in memory; each append is one SQLite transaction (insert, then apply; a failure re-folds from the disk).
 
 ## Peer-to-peer on the same network (USER D200, threat model D202, written before the code)
@@ -59,7 +59,7 @@ The owner chose "peer-to-peer on the same network": MarVl copies on one local ne
 
 **Protocol (v1).**
 - *Opt-in*: off until the person presses "Connect with fellow students on this network" in the chat; remembered in the private preferences (`lan`); the same place turns it off. Nothing listens or sends while it is off.
-- *Signing*: each person has an Ed25519 key made on first use (`marvl/community/ed25519.py`, plain Python, no dependency); the seed is in `private/chat.json` (0600). A v2 event is `{"v": 2, "kind", "author": <public key, 64 hex>, "lamport", "at", "body", "sig": <128 hex>}`; `sig` signs the canonical bytes of the event without `sig`; the id is the SHA-256 of the canonical bytes with it. The author-only rules of the fold (edit, delete, profile) then hold between copies.
+- *Signing*: each person has an Ed25519 key made on first use (`kykloma/community/ed25519.py`, plain Python, no dependency); the seed is in `private/chat.json` (0600). A v2 event is `{"v": 2, "kind", "author": <public key, 64 hex>, "lamport", "at", "body", "sig": <128 hex>}`; `sig` signs the canonical bytes of the event without `sig`; the id is the SHA-256 of the canonical bytes with it. The author-only rules of the fold (edit, delete, profile) then hold between copies.
 - *Discovery*: every 5 s a UDP datagram of at most 300 bytes to the multicast group 239.255.77.77 (TTL 1: it does not leave the local network) and to the IPv4 broadcast address, port 47647: `{"app": "marvl-chat", "v": 1, "peer": <random per run>, "port": <TCP port>, "events": n, "digest": <16 hex>}`. Received beacons fill a table of at most 32 peers, forgotten after 30 s.
 - *Replication*: a separate, read-only HTTP server on an ephemeral TCP port of all interfaces, apart from MarVl's loopback server (no session, no private route). `GET /marvl-chat/v1/summary` (count and 256 bucket digests of the event ids), `GET /marvl-chat/v1/bucket/<00..ff>` (the ids of a bucket), `GET /marvl-chat/v1/events?ids=…` (at most 64 events). Pull only: a copy asks for what it lacks from a peer whose digest differs; nothing is ever pushed into a copy.
 - *Checks on every received event*: at most 16 KiB, canonical JSON, the id is its SHA-256, a valid v2 event with a valid signature of its author, not of a blocked author; then stored, and the state folded again in (lamport, author, id) order, so copies converge.
@@ -93,7 +93,7 @@ For people on different networks the owner chose an always-on relay on his own C
 | Forged messages, edits, deletions or name changes | Signatures checked by the Worker and again by every MarVl copy before it stores an event | The relay can hide or delay events (withholding); peers on one network still exchange directly |
 | Spam and flooding from anywhere on the internet | Per-address rate limit (Workers rate-limiting binding: 30 pushes and 300 reads per minute), 64 events per push, 16 KiB per event, the log's cap (`MAX_EVENTS`, default 100 000), an owner block list of author keys (`BLOCKED_AUTHORS`, applied to new pushes and to what is served), the person's Block | No moderators yet; a flood of new keys within the limits remains possible; the owner can empty the store |
 | Unlawful content on the owner's account | Text only, bounded; the owner's block list; the store can be emptied | The owner is the operator; Cloudflare's terms apply |
-| Interception | HTTPS only (the client refuses `http://` except loopback for tests); the system's CA roots (marvl.tls in a package) | — |
+| Interception | HTTPS only (the client refuses `http://` except loopback for tests); the system's CA roots (kykloma.tls in a package) | — |
 | Cost and availability | Free plan: the client polls every 20 s only while it is on, and the Worker answers summaries from a per-bucket table | Cloudflare's free daily request limits; when they are reached the relay refuses until the next day and the chat stays local/peer-to-peer |
 
 ## Not done, and what the transport needs (OPEN)

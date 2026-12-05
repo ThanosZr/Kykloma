@@ -40,7 +40,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from marvl.api.launcher import find_browser
+from kykloma.api.launcher import find_browser
 from tools.startup_benchmark import measure_start
 
 

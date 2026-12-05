@@ -3,7 +3,7 @@
 // pages of a PDF, in every PDF view (exam files, private files, compiled documents). A comment
 // belongs to a page and optionally to a point on it (a numbered pin over the page); the list
 // shows this page or all pages, a page number goes to that page. One private record per PDF
-// (/api/annotations, marvl/core/annotations.py), keyed by the file's content; the course folders
+// (/api/annotations, kykloma/core/annotations.py), keyed by the file's content; the course folders
 // get a Markdown copy (Σχόλια/). Nothing leaves this computer.
 // T007 slice 7 (D133): the same comments on images (scanned old exam statements, Inbox and
 // attached pictures) in the image viewer (file_viewer.js): one page, points in the image's own

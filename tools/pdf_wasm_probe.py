@@ -7,7 +7,7 @@ import struct
 import time
 from urllib.request import urlopen
 
-from marvl.api.pdf_wasm import check_artifact, compile_pinned, instantiate, render_candidate, SIZE
+from kykloma.api.pdf_wasm import check_artifact, compile_pinned, instantiate, render_candidate, SIZE
 from tools.pdf_stress import fixture
 from tools.pdf_fidelity import fixture as fidelity_fixture, check_wasm_png
 

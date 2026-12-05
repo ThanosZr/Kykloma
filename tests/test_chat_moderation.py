@@ -4,7 +4,7 @@ channels belong to nobody; one author has at most 10 live channels and 3 live ca
 person's v1 id from before signing stays the person's; Block hides what a pseudonym made.
 
 Two authors are real Ed25519 keys where the events travel between copies (forged changes, any
-arrival order), as marvl.community.lan and .relay hand them to `ChatAPI.merge`; v1 events of a
+arrival order), as kykloma.community.lan and .relay hand them to `ChatAPI.merge`; v1 events of a
 second author are written into one copy's log where only the fold is under test.
 """
 import json
@@ -15,9 +15,9 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from marvl.api.chat import ChatAPI
-from marvl.community import chat as model
-from marvl.community import ed25519
+from kykloma.api.chat import ChatAPI
+from kykloma.community import chat as model
+from kykloma.community import ed25519
 
 ME, OTHER, LEGACY = 'a' * 32, 'b' * 32, 'c' * 32
 SEED_A, SEED_B = bytes(range(32)), bytes(range(32, 64))

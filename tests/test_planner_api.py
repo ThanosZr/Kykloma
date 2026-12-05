@@ -3,8 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from marvl.api.planner import PlannerAPI
-from marvl.library import RevisionConflict
+from kykloma.api.planner import PlannerAPI
+from kykloma.library import RevisionConflict
 from test_planner_projection import catalogue, Exam
 
 

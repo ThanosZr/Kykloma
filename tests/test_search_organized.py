@@ -6,10 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from marvl.api.inbox import Inbox
-from marvl.documents import Documents
-from marvl.library import Library
-from marvl.search.index import LocalIndex, organized
+from kykloma.api.inbox import Inbox
+from kykloma.documents import Documents
+from kykloma.library import Library
+from kykloma.search.index import LocalIndex, organized
 
 SIG = 'ntua-ece:course:3008'
 LIN = 'ntua-ece:course:1001'
@@ -196,7 +196,7 @@ class Comments(unittest.TestCase):
         exam = {'snapshot': '5' * 64, 'path': self.cat['artifacts'][0]['path'], 'blob': BLOB_A}
         db.save('annotation', 'pdf:' + BLOB_A, {'ref': exam, 'name': 'scan.pdf', 'course_id': SIG, 'notes': [self.note(1, 1, 'καλό σχόλιο')]})
         from unittest.mock import patch
-        with patch('marvl.core.annotations.validate', side_effect=ValueError('bad')):
+        with patch('kykloma.core.annotations.validate', side_effect=ValueError('bad')):
             self.assertEqual(self.index.search('σχολιο', kinds=['comment'])['results'], [])
         self.assertEqual(len(self.index.search('σχολιο', kinds=['comment'])['results']), 1)
 
@@ -234,10 +234,10 @@ class Performance(unittest.TestCase):
 
 
 class Server(unittest.TestCase):
-    """The server's index reads the person's organization record (marvl/api/search.py)."""
+    """The server's index reads the person's organization record (kykloma/api/search.py)."""
 
     def test_server_index_uses_the_organization(self):
-        from marvl.api.server import Server as MarvlServer
+        from kykloma.api.server import Server as MarvlServer
         from tools.synthetic_cache import seed
         with tempfile.TemporaryDirectory() as root:
             refs = seed(root)

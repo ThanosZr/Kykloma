@@ -12,9 +12,9 @@ import subprocess
 import sys
 import unittest
 
-from marvl.api import pdf_preview
-from marvl.api.pdf_preview import RenderFailure, describe_failure, parse_record, render
-from marvl.api.pdf_process import RenderCancelled, RenderTimeout
+from kykloma.api import pdf_preview
+from kykloma.api.pdf_preview import RenderFailure, describe_failure, parse_record, render
+from kykloma.api.pdf_process import RenderCancelled, RenderTimeout
 
 API = Path(pdf_preview.__file__).parent
 WORKER = API / 'pdf_wasm_worker.py'
@@ -88,7 +88,7 @@ class Records(unittest.TestCase):
 
     def test_server_counts_redacted_failure_keys(self):
         import tempfile
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         with tempfile.TemporaryDirectory() as root:
             server = Server(Path(root))
             try:
@@ -131,7 +131,7 @@ class RealWorker(unittest.TestCase):
         self.assertEqual(parse_record(loud.stderr.strip()), {'stage': 'guest', 'error': 'ValueError', 'reason': 'pdf_rejected'})
 
     def test_render_failure_carries_the_category(self):
-        from marvl.api.pdf_compile_cache import CompiledPDF
+        from kykloma.api.pdf_compile_cache import CompiledPDF
         cache = CompiledPDF()
         with self.assertRaises(RenderFailure) as caught:
             render(self.CORRUPT, 1, 100, compiled_cache=cache, diagnostics=True, portable=True)

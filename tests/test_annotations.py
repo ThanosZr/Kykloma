@@ -7,9 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from marvl.api.annotations import AnnotationsAPI, markdown
-from marvl.core.annotations import key_of, media_of, validate
-from marvl.library import RevisionConflict
+from kykloma.api.annotations import AnnotationsAPI, markdown
+from kykloma.core.annotations import key_of, media_of, validate
+from kykloma.library import RevisionConflict
 
 BLOB, SHA = 'b' * 40, 'c' * 64
 PUBLIC = {'snapshot': 'a' * 64, 'path': '1o_Εξάμηνο/X/2024/ΚΑΝ/θέματα.pdf', 'blob': BLOB}
@@ -114,7 +114,7 @@ class Store(unittest.TestCase):
 
 class FoldersAndRoutes(unittest.TestCase):
     def setUp(self):
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         from tools.synthetic_cache import seed
         self.temp = tempfile.TemporaryDirectory()
         self.root = self.temp.name
@@ -128,7 +128,7 @@ class FoldersAndRoutes(unittest.TestCase):
         self.temp.cleanup()
 
     def test_comments_in_the_course_folders_follow_a_moved_file(self):
-        from marvl.api.workspace import read_catalogue
+        from kykloma.api.workspace import read_catalogue
         cat = read_catalogue(self.root)
         ref = dict(self.refs[0])
         course = next(a['course_id'] for a in cat['artifacts'] if a['path'] == ref['path'])
@@ -149,7 +149,7 @@ class FoldersAndRoutes(unittest.TestCase):
 
     def test_image_comments_in_the_course_folder(self):
         """D133: an image's comments get their own file in Σχόλια/, a single list, no pages."""
-        from marvl.api.workspace import read_catalogue
+        from kykloma.api.workspace import read_catalogue
         cat = read_catalogue(self.root)
         course = next(a['course_id'] for a in cat['artifacts'] if a['path'] == self.refs[0]['path'])
         ref = {'file': SHA, 'name': 'alpha.png'}  # same stem as the PDF alpha.pdf of the course

@@ -3,8 +3,8 @@ import json
 import tempfile
 import unittest
 
-from marvl.api.layout import LayoutAPI
-from marvl.core.docking import CURRENT_ID, MAX_FLOATS, MAX_WINDOWS, default_layout, migrate, validate
+from kykloma.api.layout import LayoutAPI
+from kykloma.core.docking import CURRENT_ID, MAX_FLOATS, MAX_WINDOWS, default_layout, migrate, validate
 
 
 def view(ident, kind='course', ref='synthetic:course', anchor='left', **extra):

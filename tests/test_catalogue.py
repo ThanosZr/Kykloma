@@ -2,10 +2,10 @@ import json
 from pathlib import Path
 import unittest
 from dataclasses import replace
-from marvl.catalogue.model import Alias, Catalogue, Course, Source, course_id, exam_id, search_key, title_key
-from marvl.catalogue.adapters import exam_atlas, flow_map, mplas, official_guide
-from marvl.catalogue.ntua import core_courses, historical_conflicts, reviewed_aliases
-from marvl.portable import loads, dumps, MAX_BYTES
+from kykloma.catalogue.model import Alias, Catalogue, Course, Source, course_id, exam_id, search_key, title_key
+from kykloma.catalogue.adapters import exam_atlas, flow_map, mplas, official_guide
+from kykloma.catalogue.ntua import core_courses, historical_conflicts, reviewed_aliases
+from kykloma.portable import loads, dumps, MAX_BYTES
 
 ROOT = Path(__file__).resolve().parents[1]
 

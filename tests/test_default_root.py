@@ -3,7 +3,7 @@
 `launch()` builds `Server(None)`; every other test passes an explicit folder, which hid that
 the course folders called `PublicCache(None)` (`Path(None)`, a 400 for "Course folder"). Here
 the default root is moved into a temporary folder through the environment that
-`marvl.library.default_root` reads on each system (LOCALAPPDATA, HOME, XDG_DATA_HOME)."""
+`kykloma.library.default_root` reads on each system (LOCALAPPDATA, HOME, XDG_DATA_HOME)."""
 import http.client
 import json
 import os
@@ -21,13 +21,13 @@ class DefaultRoot(unittest.TestCase):
         self.env = patch.dict(os.environ, {'LOCALAPPDATA': str(base), 'HOME': str(base), 'USERPROFILE': str(base),
                                            'XDG_DATA_HOME': str(base)})
         self.env.start()
-        from marvl.library import default_root
+        from kykloma.library import default_root
         self.root = default_root()
         self.assertTrue(str(self.root).startswith(str(base)), self.root)
         self.root.mkdir(parents=True)
         from tools.synthetic_cache import seed
         self.refs = seed(self.root)
-        from marvl.api.server import Server
+        from kykloma.api.server import Server
         self.server = Server(None)  # as launch() makes it
         self.opened = []
         self.server.inbox.revealer = self.opened.append

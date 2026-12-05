@@ -2,7 +2,7 @@
 // T007 slice 4 (USER D111(b), D120–D121): the courses of the left panel organized like the
 // Exam Atlas tool, with a course map (rows × semesters, as in the Flow Map) as the primary
 // view and the list as a secondary one. Rows come from the catalogue projection
-// (`map_row`, marvl/api/workspace.py): Κ core, the ten flows, the groups Φ Μ Ρ, Α
+// (`map_row`, kykloma/api/workspace.py): Κ core, the ten flows, the groups Φ Μ Ρ, Α
 // humanities, Γ foreign languages, ? without a category. The filters are one shared session
 // state for the left panel and the large map view (kind `coursemap`); only the choice
 // map/list is a private setting (course_list.view). Nothing here calls the network.

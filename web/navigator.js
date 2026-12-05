@@ -39,7 +39,7 @@ const NAV_STOP=new Set('και η ο οι το τα τη της την τον τ
 function navNorm(s){return String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
 function navTokens(s){return navNorm(s).split(' ').filter(Boolean);}
 // T007 slice 2 (D106): the Latin "skeleton" of a word, the same for Greek script and greeklish
-// (γραμμική / grammiki / grammikh -> gramiki). Same rules as marvl/search/__init__.py, checked
+// (γραμμική / grammiki / grammikh -> gramiki). Same rules as kykloma/search/__init__.py, checked
 // against one shared table (fixtures/search_normalization.json).
 const NAV_GREEK={'α':'a','β':'v','γ':'g','δ':'d','ε':'e','ζ':'z','η':'i','θ':'8','ι':'i','κ':'k','λ':'l','μ':'m','ν':'n','ξ':'x','ο':'o','π':'p','ρ':'r','σ':'s','τ':'t','υ':'y','φ':'f','χ':'x','ψ':'ps','ω':'o'};
 const NAV_PAIRS=[['ks','x'],['ou','U'],['oy','U'],['au','av'],['ay','av'],['af','av'],['eu','ev'],['ey','ev'],['ef','ev'],['ai','e'],['ei','i'],['oi','i'],['mp','b'],['nt','d'],['gk','g'],['gg','g'],['ng','g']];
@@ -329,7 +329,7 @@ navigatorRegister({id:'doc_new',score:q=>navHas(q,NAV_CUE.create)&&(navHas(q,NAV
     if(cands.length>1)return navWhich(cands,make);const c=cands[0];
     return {text:nw(key,c.title),items:[navCourseItem(c)],actions:make(c),why:navWhy(q)};}});
 // T007 slice 2 (USER D105): your documents, the Inbox, a document's statement, compile, and
-// search across this workspace (POST /api/search, marvl/search: local index, nothing leaves
+// search across this workspace (POST /api/search, kykloma/search: local index, nothing leaves
 // the device). Every change is still only proposed and runs on "Do it".
 NAV_CUE.docs=['λυσ','solution','προχειρ','draft','εγγραφ','document','latex','markdown','διπλωματικ','thesis'];
 NAV_CUE.my=['μου','my','δικ','mine'];
@@ -341,7 +341,7 @@ NAV_CUE.compile=['μεταγλωττ','compile','build pdf','βγαλε pdf','φ
 NAV_CUE.find=['ψαξ','ψαχν','βρες','αναζητ','search','find','look for','where is','που ειναι','που εχω'];
 NAV_CUE.notes=['σημειωσ','note'];
 // T007 slice 2 (USER D108): courses by semester, year of study, flow (ροή), category and
-// season, read from the catalogue projection (flows, category, taught; marvl/api/workspace.py).
+// season, read from the catalogue projection (flows, category, taught; kykloma/api/workspace.py).
 const NAV_ORDINALS={'πρωτο':1,'πρωτου':1,'δευτερο':2,'δευτερου':2,'τριτο':3,'τριτου':3,'τεταρτο':4,'τεταρτου':4,'πεμπτο':5,'πεμπτου':5,'εκτο':6,'εκτου':6,'εβδομο':7,'εβδομου':7,
     'ογδοο':8,'ογδοου':8,'ενατο':9,'ενατου':9,'εννατο':9,'εννατου':9,'δεκατο':10,'δεκατου':10,first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10};
 // Flow letters typed in Latin letters ("flow L") and the reviewed name words of each flow.

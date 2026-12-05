@@ -7,12 +7,12 @@ import shutil
 import sys
 import unittest
 
-from marvl.library.records import encode
+from kykloma.library.records import encode
 import hashlib
 
-from marvl.workflow import forum, key as keys, model, package, qr, sandbox
-from marvl.workflow.auth import token_link, valid_client_id, valid_token
-from marvl.workflow.store import validate_config, validate_outbox
+from kykloma.workflow import forum, key as keys, model, package, qr, sandbox
+from kykloma.workflow.auth import token_link, valid_client_id, valid_token
+from kykloma.workflow.store import validate_config, validate_outbox
 
 H1, H2 = 'a' * 40, 'b' * 40
 
@@ -152,7 +152,7 @@ class Keys(unittest.TestCase):
         self.assertEqual(keys.git_blob_sha(b'hello\n'), 'ce013625030ba8dba906f756967f9e9ca394464a')
 
 
-# The key of a fixed input, computed once with marvl.workflow.key.compute (its first 8 characters
+# The key of a fixed input, computed once with kykloma.workflow.key.compute (its first 8 characters
 # also worked out by hand from the SHA-256 65406877fc… in Crockford base32) and kept so a change of
 # the algorithm cannot pass unnoticed: Forum posts keep their keys.
 KEY_VECTOR = 'CN06-GXZW-JT3W-H0SE'
@@ -310,7 +310,7 @@ class Auth(unittest.TestCase):
 
 
 class QR(unittest.TestCase):
-    """The PR link's QR code (marvl.workflow.qr). The fixed matrices were decoded back to their text
+    """The PR link's QR code (kykloma.workflow.qr). The fixed matrices were decoded back to their text
     with OpenCV's QRCodeDetector (and QRCodeDetectorAruco) when they were fixed: 180 codes, versions
     1–10, every mask, all decoded exactly (local check, 28/11/2026; OpenCV is not needed here)."""
     FIXED = {'https://github.com/ThanosZr/marvl-solutions-sandbox/pull/1': (33, '51f71184924a3fc91c4b23113be15f1a4d3d8f0ce3265308c9415a027d7548ca'),
@@ -359,7 +359,7 @@ class Stores(unittest.TestCase):
     test name of its own so no real credential is touched."""
 
     def round_trip(self, store):
-        from marvl.workflow.auth import Credentials
+        from kykloma.workflow.auth import Credentials
         c = Credentials(store)
         try:
             c.set({'method': 'token', 'access': 'github_pat_' + 'A1_' * 20, 'refresh': None, 'expires_at': None, 'refresh_expires_at': None,
@@ -371,9 +371,9 @@ class Stores(unittest.TestCase):
         self.assertFalse(Credentials(store).public()['signed_in'])
 
     def test_memory(self):
-        from marvl.workflow.auth import MemoryStore
+        from kykloma.workflow.auth import MemoryStore
         store = MemoryStore()
-        from marvl.workflow.auth import Credentials
+        from kykloma.workflow.auth import Credentials
         c = Credentials(store)
         c.set({'method': 'token', 'access': 'github_pat_' + 'A1_' * 20, 'refresh': None, 'expires_at': None, 'refresh_expires_at': None,
                'login': 'Someone', 'client_id': None})
@@ -384,7 +384,7 @@ class Stores(unittest.TestCase):
 
     @unittest.skipUnless(sys.platform == 'win32', 'Windows Credential Manager')
     def test_windows_credential_manager(self):
-        from marvl.workflow.auth import WindowsStore
+        from kykloma.workflow.auth import WindowsStore
         store = WindowsStore('MarVl/test-' + secrets.token_hex(6))
         try:
             store.save('probe')
@@ -397,7 +397,7 @@ class Stores(unittest.TestCase):
 
     @unittest.skipUnless(sys.platform.startswith('linux') and shutil.which('secret-tool'), 'secret-tool')
     def test_secret_service(self):
-        from marvl.workflow.auth import CommandStore, system_store
+        from kykloma.workflow.auth import CommandStore, system_store
         if system_store().name != 'secret-tool':
             self.skipTest('no Secret Service answering')
         self.round_trip(CommandStore('secret-tool', shutil.which('secret-tool'), 'test-' + secrets.token_hex(6)))

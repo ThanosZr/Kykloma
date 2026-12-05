@@ -6,10 +6,10 @@ import time
 import unittest
 from pathlib import Path
 
-from marvl import __version__
-from marvl.api.launcher import command, find_browser, smoke_data_root
-from marvl.api.server import Server
-from marvl.workers.scheduler import Busy, Scheduler, TERMINAL, demo
+from kykloma import __version__
+from kykloma.api.launcher import command, find_browser, smoke_data_root
+from kykloma.api.server import Server
+from kykloma.workers.scheduler import Busy, Scheduler, TERMINAL, demo
 from tools.privacy_check import inspect
 
 
@@ -192,14 +192,14 @@ class API(unittest.TestCase):
         # pinned asset is what is missing; the installer itself checks the bytes (below).
         from unittest.mock import patch
         self.assertEqual(self.req('/api/ready', 'POST', '{}', self.auth())[0], 200)
-        with patch('marvl.api.server.renderer_missing', return_value=None):
+        with patch('kykloma.api.server.renderer_missing', return_value=None):
             self.assertEqual(self.req('/api/pdf-renderer/install', 'POST', '{}', self.auth())[0], 409)
         for missing in ('seccomp', 'package'):  # T014-A: nothing is installed into a packaged build
-            with patch('marvl.api.server.renderer_missing', return_value=missing):
+            with patch('kykloma.api.server.renderer_missing', return_value=missing):
                 self.assertEqual(self.req('/api/pdf-renderer/install', 'POST', '{}', self.auth())[0], 409)
-        with patch('marvl.api.server.renderer_missing', return_value='asset'):
+        with patch('kykloma.api.server.renderer_missing', return_value='asset'):
             self.assertEqual(self.req('/api/pdf-renderer/install', 'POST', '{"url":"https://evil.example.org/"}', self.auth())[0], 400)
-            with patch('marvl.api.pdf_wasm_install.install', return_value='a' * 64) as install:
+            with patch('kykloma.api.pdf_wasm_install.install', return_value='a' * 64) as install:
                 status, _, body = self.req('/api/pdf-renderer/install', 'POST', '{}', self.auth())
                 self.assertEqual(status, 202)
                 key = json.loads(body)['id']
@@ -208,7 +208,7 @@ class API(unittest.TestCase):
         self.assertEqual(json.loads(self.req('/api/jobs/' + key, headers=self.auth())[2])['result'], {'sha256': 'a' * 64})
 
     def test_pdf_renderer_installer_writes_nothing_unchecked(self):
-        from marvl.api import pdf_wasm_install as installer
+        from kykloma.api import pdf_wasm_install as installer
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             served = []
@@ -249,7 +249,7 @@ class LaunchPrivacy(unittest.TestCase):
                     smoke_data_root({'MARVL_SMOKE_DATA_ROOT': bad}, True)
 
     def test_privacy_positive_negative(self):
-        self.assertFalse(inspect('marvl/example.py', b'print(42)'))
+        self.assertFalse(inspect('kykloma/example.py', b'print(42)'))
         for path, data in [('private/x.md', b'x'), ('web/a.png', b'x'), ('../x.py', b'x'), ('docs/a.md', b'\0'),
                            ('docs/a.md', ('gh'+'p_'+'x'*36).encode()), ('docs/a.md', ('sample'+'@'+'example.invalid').encode()),
                            ('docs/a.md', ('AM'+'KA: 12345678901').encode())]:

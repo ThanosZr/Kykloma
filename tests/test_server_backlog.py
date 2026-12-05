@@ -10,7 +10,7 @@ import time
 import unittest
 from pathlib import Path
 
-from marvl.api.server import Server
+from kykloma.api.server import Server
 
 BURST = 32  # more than a window load plus rasters from two Chromium socket groups
 

@@ -1,11 +1,11 @@
 'use strict';
 // R56 downloads Inbox (T006-A iteration 11, USER choice). One private folder that the MarVl
 // Forum window downloads into, and that a person can drop or import files into. MarVl lists
-// it (marvl/api/inbox.py) and never opens or runs a file by itself: each action is explicit:
+// it (kykloma/api/inbox.py) and never opens or runs a file by itself: each action is explicit:
 // preview a PDF in the sandboxed renderer, attach a file to a course (a private copy), or
 // discard it. File names are shown as text only. Polling is bounded: every 3 s while the
 // Forum window is open, every 10 s while an Inbox view is shown, otherwise not at all.
-const INBOX_MAX=64*1024*1024; // = marvl.api.inbox.MAX_FILE
+const INBOX_MAX=64*1024*1024; // = kykloma.api.inbox.MAX_FILE
 const inboxWords={en:{title:'Inbox',intro:'Files you download in the MarVl Forum window, or drop here. MarVl never opens or runs a file by itself: preview a PDF, attach a file to a course, or discard it.',
     drop:'Drop files here, or choose files…',dropHint:'You can also drop files anywhere in MarVl.',choose:'Choose files',folder:'Folder',reveal:'Show folder',refresh:'Refresh',empty:'The Inbox is empty.',
     modeBrowser:'Forum links open in your browser. Files you download there can be dropped here.',useWindow:'Use the MarVl Forum window',
@@ -183,7 +183,7 @@ function inboxEntry(e){
     if(usable&&inboxForm?.key===key)row.append(inboxForm.mode==='attach'?inboxAttachForm(e):inboxDocForm(e));
     return row;
 }
-const INBOX_ASSET=16*1024*1024,INBOX_TEXT=1024*1024; // = marvl.documents.MAX_ASSET, MAX_TEXT
+const INBOX_ASSET=16*1024*1024,INBOX_TEXT=1024*1024; // = kykloma.documents.MAX_ASSET, MAX_TEXT
 function inboxFigureOk(e){return (e.media==='image'||e.media==='pdf')&&e.warning!=='mismatch'&&/\.(png|jpe?g|pdf)$/i.test(e.name)&&e.size<=INBOX_ASSET;}
 function inboxTextOk(e){return e.media==='text'&&/\.(md|markdown|txt)$/i.test(e.name)&&e.size<=INBOX_TEXT;}
 function inboxDocForm(e){

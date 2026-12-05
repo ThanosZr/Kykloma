@@ -13,7 +13,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from marvl.api.server import Server
+from kykloma.api.server import Server
 
 
 def burst(backlog, count=32, timeout=1.0):
