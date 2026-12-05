@@ -54,6 +54,7 @@ from kykloma.workers.scheduler import Busy, Scheduler, demo
 ASSETS = {'/': ('index.html', 'text/html; charset=utf-8'), '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
           '/app.css': ('app.css', 'text/css; charset=utf-8'),
           '/theme.css': ('theme.css', 'text/css; charset=utf-8'),  # D2: the colours of the light and dark themes
+          '/shell.css': ('shell.css', 'text/css; charset=utf-8'),  # D3: the new KyKloMA shell, a choice beside MarVl's own
           '/planner.js': ('planner.js', 'text/javascript; charset=utf-8'),
           '/planner.css': ('planner.css', 'text/css; charset=utf-8'),
           '/docking.js': ('docking.js', 'text/javascript; charset=utf-8'),
